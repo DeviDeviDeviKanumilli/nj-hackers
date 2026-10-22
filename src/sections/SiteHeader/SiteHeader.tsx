@@ -27,8 +27,8 @@ export function SiteHeader() {
   return (
     <header className="site-header theme-dark">
       <div className="site-header__inner">
-        <a className="site-header__brand" href="#top" translate="no">
-          <img className="site-header__seal" src="/art/seal-512.webp" alt="" width={40} height={40} decoding="async" />
+        <a className="site-header__brand notranslate" href="#top" translate="no">
+          <img className="site-header__seal" src="/art/seal-80.webp" srcSet="/art/seal-80.webp 2x, /art/seal-120.webp 3x" alt="" width={40} height={40} decoding="async" />
           <span>{site.name}</span>
         </a>
 

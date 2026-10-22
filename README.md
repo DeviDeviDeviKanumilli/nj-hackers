@@ -38,9 +38,22 @@ Refreshing a component overwrites local edits. Every file we changed starts with
 
 ## Artwork
 
-- `public/art/nj-board-*.webp`: New Jersey cut from a public-domain board photo (Evan-Amos, Wikimedia Commons), graded to the logo palette. Regenerate with `python3 -I tools/photo_nj.py <photo.jpg> tools/nj.geojson public/art/nj-board-1800.webp 1800` (and `1100` for phones). Swap in any top-down board photo the same way.
+- `public/art/nj-board-*.webp`: New Jersey cut from a public-domain board photo (Evan-Amos, Wikimedia Commons), graded to the logo palette. Regenerate with `python3 -I tools/photo_nj.py <photo.jpg> tools/nj.geojson public/art/nj-board-1800.webp 1800` (and `1100` for phones). Swap in any top-down board photo the same way. The hero serves `nj-board-480.webp`, a small flattened copy: the photo is drawn blurred under a vector mask, so it looks the same and costs 7 KB instead of 27 to 57 KB. Re-make it from the 1800 version if the photo changes.
 - `public/art/nj-shape.svg`: the state outline as a vector. It trims the board photo so the edge stays sharp, and the hero's electric outline traces it.
-- `public/art/seal-512.webp`: the round logo (steel disc, the board-cut state and the blue blackletter NJ) as one image, for the sticker and the badge.
+- `public/art/seal-512.webp`: the round logo (steel disc, the board-cut state and the blue blackletter NJ) as one image, for the sticker and the badge. The header uses `seal-80.webp` and `seal-120.webp` (it's drawn at 40px).
 - `public/art/menlo-park-lab-*.webp`: the interior of Edison's Menlo Park lab (Frank Leslie's Illustrated Newspaper, January 10, 1880; Library of Congress, LCCN 89714482, public domain).
 - `tools/board.py`: the older all-vector board generator, kept for reference.
-- `public/fonts/`: Pirata One (headlines: gothic but easy to read), UnifrakturMaguntia (only the NJ monogram), Archivo (everything else) and IBM Plex Mono (the terminal and the departure board). Latin subsets, SIL Open Font License.
+- `public/fonts/`: Pirata One (headlines: gothic but easy to read), UnifrakturMaguntia (only the NJ monogram), Archivo (everything else) and IBM Plex Mono (the terminal and the departure board). Trimmed to basic Latin plus the punctuation the copy uses (the blackletter to just "N" and "J") by `tools/subset_fonts.py`, from the full fonts in `tools/fonts/`. If you add text with an accented letter or a new symbol, add it to `EXTRA` in that script and re-run it, or it will show in a fallback font. SIL Open Font License.
+
+## Performance
+
+The first screen needs only the HTML: it carries the page's CSS inline, the header and hero arrive in the first ~11 KB (compressed), and the app script starts after the page's `load` event, so it never competes with the HTML, fonts and hero image. Every effect still loads through `<Enhance>` after that, near the viewport. On a throttled phone (slow 4G, 4x CPU) that put first paint at about 0.3 s and the hero at about 0.5 s, down from 0.75 s and 1.1 s.
+
+What makes that work, so it isn't undone by accident:
+
+- **Preact instead of React at runtime.** `vite.config.ts` aliases `react` and `react-dom` to `preact/compat` (about 4 KB instead of about 60 KB, gzipped). The code and its types are still React's. Two things differ from React: `useSyncExternalStore` has no server snapshot (so `useMediaQuery` in `src/lib/media.ts` uses state and an effect), and `translate="no"` isn't prerendered (the header brand also has the `notranslate` class).
+- **No `motion` library at runtime.** The three components that import `motion/react` (ScrollVelocity, CircularText, DecryptedText) get `src/lib/motion-lite.tsx` instead, through the same alias. It covers only what they use. If you add a component that needs more of motion, remove that alias and the library comes back.
+- **`scripts/prerender.mjs`** inlines the stylesheet and defers the app script, as well as prerendering.
+- **Small images and fonts:** see Artwork above.
+- **Data saver:** visitors with the browser's or phone's data saver on, or on a 2G connection, get every effect's static version (`saveData()` in `src/lib/media.ts`).
+

@@ -9,7 +9,7 @@ const HalftoneReveal = lazy(() => import("../../components/reactbits/HalftoneRev
 const ScrollReveal = lazy(() => import("../../components/reactbits/ScrollReveal/ScrollReveal"));
 
 // The engraving is a 2000 x 1105 grayscale scan; phones get the 1200 px copy.
-const ART_SRCSET = "/art/menlo-park-lab-1200.webp 1200w, /art/menlo-park-lab-2000.webp 2000w";
+const ART_SRCSET = "/art/menlo-park-lab-800.webp 800w, /art/menlo-park-lab-1200.webp 1200w, /art/menlo-park-lab-2000.webp 2000w";
 const ART_SIZES = "(min-width: 1000px) 54vw, 100vw";
 
 // The halftone print starts from the exact file the <img> already loaded (no second download),

@@ -134,6 +134,9 @@ export function GetInvolved() {
                 columns={4}
                 labels="none"
                 plate="tilt"
+                // A shallow turn keeps the coloured plate behind the whole glass; at the default 30
+                // degrees half the glass sat over the dark background and read as a dark smear.
+                tilt={8}
                 hover="lift"
                 theme="dark"
                 iconColor={brand.snow}

@@ -1,5 +1,5 @@
 import { Component, Suspense, useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
-import { useMounted, useReducedMotion } from "./media";
+import { saveData, useMounted, useReducedMotion } from "./media";
 
 // Every React Bits effect on the page goes through <Enhance>. The `fallback` is the real,
 // accessible content (or a still image of the effect): it's what the prerendered HTML, screen
@@ -45,7 +45,7 @@ export function Enhance({
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const [near, setNear] = useState(when === "mount");
-  const allowed = mounted && enabled && !(motion && reduced);
+  const allowed = mounted && enabled && !(motion && reduced) && !saveData();
 
   useEffect(() => {
     if (!allowed || when !== "visible" || !ref.current) return;

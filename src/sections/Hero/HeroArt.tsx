@@ -23,9 +23,9 @@ export function HeroArt() {
       <div className="hero-art__silhouette" aria-hidden="true" />
       <img
         className="hero-art__board"
-        src="/art/nj-board-1800.webp"
-        srcSet="/art/nj-board-1100.webp 583w, /art/nj-board-1800.webp 954w"
-        sizes="(min-width: 1000px) 46svh, min(25svh, 234px)"
+        // NJ Hackers perf: the photo is drawn blurred (5px) under a vector mask, so a 480px copy
+        // (7 KB) looks the same as the full-size one at any screen density.
+        src="/art/nj-board-480.webp"
         width={954}
         height={1800}
         alt={hero.art}

@@ -1,17 +1,19 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 
 // Media queries as React state. The server (prerender) and the first client render use
 // `serverValue`, so hydration always matches; the real value arrives right after.
+// NJ Hackers perf: state + effect rather than useSyncExternalStore, whose server snapshot
+// Preact's compat layer doesn't support.
 export function useMediaQuery(query: string, serverValue = false): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const list = matchMedia(query);
-      list.addEventListener("change", onChange);
-      return () => list.removeEventListener("change", onChange);
-    },
-    () => matchMedia(query).matches,
-    () => serverValue,
-  );
+  const [matches, setMatches] = useState(serverValue);
+  useEffect(() => {
+    const list = matchMedia(query);
+    const update = () => setMatches(list.matches);
+    update();
+    list.addEventListener("change", update);
+    return () => list.removeEventListener("change", update);
+  }, [query]);
+  return matches;
 }
 
 // Until we know better, assume motion is unwanted: static first, effects after.
@@ -40,6 +42,14 @@ function probeWebGL2(): boolean {
 export function useWebGL2(): boolean {
   const mounted = useMounted();
   return mounted && probeWebGL2();
+}
+
+// NJ Hackers perf: true when the visitor has asked to save data (the browser's or OS's data
+// saver) or is on a 2G-class connection. <Enhance> then keeps every effect's static version,
+// so the page costs only its HTML, fonts and images.
+export function saveData(): boolean {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return !!connection && (connection.saveData === true || /(^|-)2g$/.test(connection.effectiveType ?? ""));
 }
 
 // False on the server and during hydration, true once the page is live in a browser.
