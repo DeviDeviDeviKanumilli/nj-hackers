@@ -1,0 +1,109 @@
+/* Closing: graphite band. Left, the headline as loose type standing on a bench line, then the
+   note. Right, the desk: the seal as a sticker, with a slowly turning ring marking its home. */
+.closing-grid {
+  display: grid;
+  row-gap: clamp(40px, 7vh, 72px);
+}
+
+.closing-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The physics floor is the stage's bottom edge, drawn as a hairline (the bench). The stage is
+   the headline plus room to fall, so it can never be shorter than the text it holds. */
+.closing-stage {
+  font-size: clamp(56px, 7.2vw, 108px);
+  color: var(--fg);
+}
+.falling-text.closing-fall {
+  --falling-text-accent: var(--filament);
+  height: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-bottom: clamp(64px, 12vh, 132px);
+  border-bottom: 1px solid var(--line);
+}
+.closing-fall .falling-text__text {
+  padding: 0;
+  line-height: 1.08;
+  text-align: left;
+}
+/* Pirata One has one weight; never let the browser fake a bold one. */
+.closing-fall .falling-text__piece[data-highlight] { font-weight: inherit; }
+
+/* Loose type: before the fall, the word under the pointer tips a little, like an unlocked sort. */
+.closing-fall[data-trigger]:not([data-phase]) .falling-text__piece {
+  transition: rotate 260ms var(--ease-out), translate 260ms var(--ease-out);
+}
+.closing-fall[data-trigger]:not([data-phase]) .falling-text__piece:hover {
+  rotate: -2.5deg;
+  translate: 0 -.04em;
+}
+.closing-fall[data-trigger]:not([data-phase]) .falling-text__piece:nth-child(even):hover {
+  rotate: 2deg;
+}
+
+.closing-note { margin-top: clamp(20px, 3vh, 28px); }
+
+/* The desk. Both layers fill it; the sticker's own hit area is the only thing it catches. */
+.closing-desk {
+  --seal: 168px;
+  --ring: 256px;
+  --ring-font: 11px;
+  position: relative;
+  min-height: calc(var(--ring) + 64px);
+}
+.closing-ring,
+.closing-sticker {
+  position: absolute;
+  inset: 0;
+}
+.closing-ring {
+  display: grid;
+  place-items: center;
+}
+.closing-sticker { pointer-events: none; }
+
+/* CircularText sizes itself inline in px; these follow the breakpoints instead. */
+.closing-ring .circular-text.closing-ring__text {
+  width: var(--ring) !important;
+  height: var(--ring) !important;
+  font-size: var(--ring-font) !important;
+  margin: 0;
+  font-family: var(--mono);
+  line-height: 1;
+  cursor: default;
+  text-shadow: 0 0 10px rgb(255 184 119 / .3);
+}
+
+.closing-seal {
+  position: absolute;
+  inset: 0;
+  width: var(--seal);
+  height: auto;
+  margin: auto;
+  rotate: -8deg;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / .5));
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 421px) {
+  .closing-desk {
+    --seal: 232px;
+    --ring: 344px;
+    --ring-font: 13px;
+  }
+}
+
+/* On touch the sticker only peels while pressed, so a scroll that starts on it still scrolls. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .closing-desk .sticker-peel-hit { touch-action: pan-y pinch-zoom; }
+}
+
+@media (min-width: 1000px) {
+  .closing-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(40px, 5vw, 88px);
+  }
+}

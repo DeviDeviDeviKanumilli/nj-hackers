@@ -2,3 +2,6 @@
 .openai/*.tar.gz
 node_modules/
 .vercel
+dist/
+.ssr/
+.playwright-mcp/

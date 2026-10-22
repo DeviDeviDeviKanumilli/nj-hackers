@@ -1,0 +1,16 @@
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+// Base styles first, so section styles can override them.
+import "./styles/base.css";
+import App from "./App";
+
+const root = document.getElementById("root")!;
+const app = (
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+
+// The production build ships the page prerendered (scripts/prerender.mjs); pick it up where it is.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

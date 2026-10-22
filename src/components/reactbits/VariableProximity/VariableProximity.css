@@ -1,0 +1,5 @@
+/* NJ Hackers: removed the Google Fonts (Roboto Flex) @import and the duplicate global .sr-only
+   (base.css has one); the text inherits our self-hosted variable Archivo instead. */
+.variable-proximity {
+  font-family: inherit;
+}

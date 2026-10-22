@@ -1,0 +1,101 @@
+/* FAQ: paper band. Title and note on the left (sticky on desktop), questions on the right as
+   native <details>, ruled like a newspaper column: a heavy ink rule on top, hairlines between. */
+.faq {
+  /* Lets the answer panel animate to its natural height where supported (Chromium). */
+  interpolate-size: allow-keywords;
+}
+
+.faq-grid {
+  display: grid;
+  row-gap: clamp(36px, 6vh, 56px);
+}
+
+.faq-lead .note { max-width: 26em; }
+
+.faq-list {
+  border-top: 2px solid var(--fg);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-q {
+  display: grid;
+  /* The icon has its own fixed column, so letters swelling under the pointer never push it. */
+  grid-template-columns: minmax(0, 1fr) 20px;
+  align-items: center;
+  column-gap: 24px;
+  min-height: 64px;
+  padding-block: 16px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--fg);
+  font: 500 18px/1.3 var(--sans);
+  letter-spacing: -.01em;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q::marker { content: ""; }
+.faq-q:focus-visible { outline-offset: 2px; }
+
+.faq-q-text {
+  display: block;
+  min-width: 0;
+}
+
+/* Plus that turns to a cross when the answer is open. */
+.faq-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  transition: rotate 320ms var(--ease-out);
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: currentColor;
+}
+.faq-icon::before { width: 16px; height: 1.5px; }
+.faq-icon::after { width: 1.5px; height: 16px; }
+.faq-item[open] .faq-icon { rotate: 45deg; }
+
+/* The answer panel opens smoothly where ::details-content is supported; elsewhere it snaps open. */
+.faq-item::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size 360ms var(--ease-out), content-visibility 360ms allow-discrete;
+}
+.faq-item[open]::details-content { block-size: auto; }
+
+.faq-a {
+  padding: 0 44px 24px 0;
+}
+.faq-a p {
+  max-width: var(--measure);
+  color: var(--fg-soft);
+}
+
+@media (min-width: 700px) {
+  .faq-q {
+    min-height: 68px;
+    padding-block: 18px;
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .faq-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(48px, 6vw, 112px);
+    align-items: start;
+  }
+  .faq-lead {
+    position: sticky;
+    top: calc(var(--header) + clamp(28px, 6vh, 56px));
+  }
+  /* Optical alignment: the list's top rule sits on the title's cap line. */
+  .faq-list { margin-top: .9em; }
+}

@@ -1,0 +1,20 @@
+/* ClickSpark draws each burst on a canvas inside its last child, a layer with an inline
+   z-index of 1, which would put sparks under the sticky header (50). Lift it above the header
+   and keep it below the skip link (100). It never takes pointer events. */
+.fx-sparks > span[aria-hidden="true"]:last-child {
+  z-index: 60 !important;
+  pointer-events: none;
+}
+
+/* The grain blends from its fixed root. Noise puts the blend on an inner layer, but a fixed
+   element is its own stacking context, which would isolate that blend: the grain would lay a
+   flat grey film over the page instead of mixing into it. Soft light keeps every band's colour. */
+.fx-grain.noise { mix-blend-mode: soft-light; }
+
+@media print {
+  .fx-sparks > span[aria-hidden="true"]:last-child,
+  .fx-grain.noise { display: none !important; }
+}
+@media (forced-colors: active) {
+  .fx-grain.noise { display: none !important; }
+}

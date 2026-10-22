@@ -1,0 +1,54 @@
+.made__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(32px, 5vh, 56px); }
+/* The odometer: rolls to the year of the plate you point at. */
+.made__year {
+  font-family: var(--gothic); font-synthesis: none; font-size: clamp(64px, 11vw, 168px); line-height: .9;
+  color: var(--filament); filter: drop-shadow(0 0 18px rgb(255 184 119 / .35));
+}
+.made__year .counter__digit { min-width: .431em; }
+
+/* Four plates, square-cornered like printed plates, with hairline gaps. */
+.made__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.made-tile {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  min-height: clamp(420px, 38vw, 560px);
+  background: radial-gradient(70% 55% at 72% 0%, rgb(91 103 255 / .14), transparent 70%), var(--graphite);
+}
+.made-tile--lightning { background: radial-gradient(70% 60% at 40% 10%, rgb(91 103 255 / .18), transparent 70%), var(--graphite); }
+.made-tile__fx { position: absolute; inset: 0; z-index: 0; }
+.made-tile__fx > * { width: 100%; height: 100%; }
+.made-tile__prompt { position: relative; z-index: 1; margin: 20px 20px 0; min-height: 1.4em; font: 400 15px/1.4 var(--mono); color: var(--snow); }
+.made-tile__text {
+  position: relative; z-index: 1; margin-top: auto;
+  padding: 72px 22px 24px;
+  background: linear-gradient(to top, rgb(14 16 19 / .94) 55%, rgb(14 16 19 / 0));
+}
+.made-tile__year { display: block; font: 400 clamp(44px, 4.2vw, 60px)/1 var(--gothic); font-synthesis: none; color: var(--snow); }
+.made-tile h3 { margin-top: 10px; }
+.made-tile__place { margin-top: 2px; font-size: 14px; color: var(--mist); }
+.made-tile__detail { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--mist); max-width: 30em; }
+
+.made-still { position: absolute; inset: 0; }
+.made-still--bolt { background: radial-gradient(18% 40% at 40% 30%, rgb(255 184 119 / .32), transparent 70%); }
+.made-still--grid {
+  background:
+    linear-gradient(rgb(192 122 62 / .16) 1px, transparent 1px) 50% 50% / 28px 28px,
+    linear-gradient(90deg, rgb(192 122 62 / .16) 1px, transparent 1px) 50% 50% / 28px 28px;
+}
+.made-still--radar {
+  background:
+    conic-gradient(from 20deg at 68% 40%, rgb(91 103 255 / .35), transparent 25%),
+    repeating-radial-gradient(circle at 68% 40%, transparent 0 53px, rgb(238 241 243 / .14) 54px 55px);
+}
+.made-still--terminal {
+  background:
+    repeating-linear-gradient(transparent 0 3px, rgb(91 103 255 / .08) 3px 4px),
+    radial-gradient(80% 60% at 50% 30%, rgb(91 103 255 / .25), transparent 70%);
+}
+
+@media (max-width: 1099px) { .made__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .made__tiles { grid-template-columns: minmax(0, 1fr); }
+  .made-tile { min-height: 380px; }
+  .made__head { flex-direction: column; align-items: flex-start; }
+}

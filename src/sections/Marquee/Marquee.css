@@ -1,0 +1,19 @@
+.marquee {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(14px, 2.4vw, 28px);
+  overflow: hidden;
+  border-block: 1px solid rgb(211 217 220 / .14);
+}
+.marquee__row { position: relative; overflow: hidden; }
+.marquee__row--still { white-space: nowrap; }
+.marquee__line {
+  display: flex; align-items: center; white-space: nowrap;
+  font-family: var(--gothic); font-weight: 400; font-synthesis: none;
+  font-size: clamp(48px, 7vw, 104px); line-height: 1.2; letter-spacing: .01em;
+  will-change: transform;
+}
+.marquee__spark {
+  display: inline-block; flex: none; width: .34em; height: .34em; margin-inline: .45em;
+  fill: var(--filament);
+}

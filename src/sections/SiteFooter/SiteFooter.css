@@ -1,0 +1,97 @@
+/* Site footer: graphite, set a shade deeper at its top edge so it reads as the base the page
+   stands on. The loop of the page's two lines arcs across it, then the small print. */
+.site-footer {
+  position: relative;
+  background: linear-gradient(#090a0c, var(--graphite) clamp(120px, 16vw, 220px));
+  border-top: 1px solid #050607;
+  color: var(--fg);
+}
+
+/* ---- The loop ---- */
+.site-footer__loop {
+  overflow: clip;
+  padding-block: clamp(48px, 7vw, 104px) clamp(20px, 3.4vw, 48px);
+  color: var(--steel);
+  /* Fades in and out at the sides; the same mask for the live loop and its still. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+}
+/* CurvedLoop's CSS loads after ours, hence the doubled scope. Its jacket defaults to 100vh tall. */
+.site-footer .site-footer__loop .curved-loop-jacket,
+.site-footer__jacket {
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.site-footer .site-footer__loop .curved-loop-svg,
+.site-footer__arc {
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 100 / 12;
+  overflow: visible;
+  fill: currentColor;
+  font-family: var(--gothic);
+  font-synthesis: none;
+  text-transform: none;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---- The small print ---- */
+.site-footer__base {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(28px, 4vw, 40px);
+}
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+.site-footer__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.site-footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.site-footer__nav a:hover {
+  text-decoration-line: underline;
+  text-decoration-color: var(--filament);
+}
+.site-footer__meta { color: var(--fg-soft); font-size: 14px; }
+.site-footer__credit {
+  max-width: 60em;
+  padding-top: 4px;
+  color: var(--fg-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Phones: the arc is drawn twice as wide and centred, so the words stay a readable size and
+   the visible stretch of wire is a gentle curve rather than a flat line. */
+@media (max-width: 699.98px) {
+  .site-footer .site-footer__loop .curved-loop-svg,
+  .site-footer__arc { width: 190%; }
+  .site-footer__row { padding-block: 12px 8px; }
+  .site-footer__nav ul { gap: 0 22px; }
+}
+
+@media (forced-colors: active) {
+  .site-footer__loop { -webkit-mask-image: none; mask-image: none; }
+}
