@@ -1,10 +1,10 @@
-import { lazy, useEffect } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 import { Enhance } from "../../lib/Enhance";
 import { brand } from "../../lib/brand";
 import { useWebGL2 } from "../../lib/media";
 import { hero } from "../../content";
 import { HeroTitle } from "./HeroTitle";
-import { HeroArt } from "./HeroArt";
+import { HeroArt, HeroOutline } from "./HeroArt";
 import { HeroCta } from "./HeroCta";
 import { markPowerOn } from "./power-on";
 import "./Hero.css";
@@ -17,10 +17,13 @@ const DotGrid = lazy(() => import("../../components/reactbits/DotGrid/DotGrid"))
 // After that it only answers the pointer.
 export function Hero() {
   const webgl2 = useWebGL2();
+  const heroRef = useRef<HTMLElement>(null);
+  const artRef = useRef<HTMLElement>(null);
+  const [lit, setLit] = useState(false);
   useEffect(markPowerOn, []);
 
   return (
-    <section id="top" className="band theme-dark hero" aria-labelledby="hero-heading">
+    <section ref={heroRef} id="top" className="band theme-dark hero" aria-labelledby="hero-heading">
       <Enhance
         className="hero__field"
         aria-hidden
@@ -55,12 +58,13 @@ export function Hero() {
 
       <div className="hero__inner">
         <HeroTitle />
-        <HeroArt />
+        <HeroArt artRef={artRef} lit={lit} />
         <div className="hero__side">
           <p className="hero__lede">{hero.lede}</p>
           <HeroCta />
         </div>
       </div>
+      <HeroOutline artRef={artRef} interactionRef={heroRef} onLit={setLit} />
     </section>
   );
 }

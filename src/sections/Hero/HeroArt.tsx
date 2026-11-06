@@ -1,4 +1,4 @@
-import { lazy, useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, type RefObject } from "react";
 import { Enhance } from "../../lib/Enhance";
 import { brand } from "../../lib/brand";
 import { useWebGL2 } from "../../lib/media";
@@ -14,12 +14,9 @@ const ElectricLogo = lazy(() => import("../../components/reactbits/ElectricLogo/
 //   still outline (a static glowing coastline: what prerender, reduced motion and no-WebGL get)
 //   live outline (ElectricLogo; the still outline fades out under it once it draws)
 //   NJ monogram (real SVG text, crisp above the glow)
-export function HeroArt() {
-  const webgl2 = useWebGL2();
-  const [lit, setLit] = useState(false);
-
+export function HeroArt({ artRef, lit = false }: { artRef?: RefObject<HTMLElement | null>; lit?: boolean }) {
   return (
-    <figure className="hero-art" data-lit={lit || undefined}>
+    <figure ref={artRef} className="hero-art" data-lit={lit || undefined}>
       <div className="hero-art__silhouette" aria-hidden="true" />
       <img
         className="hero-art__board"
@@ -34,9 +31,6 @@ export function HeroArt() {
       <svg className="hero-art__still" viewBox={NJ_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={NJ_PATH} />
       </svg>
-      <Enhance className="hero-art__fx" aria-hidden when="mount" keep enabled={webgl2} fallback={null}>
-        {() => <LiveOutline onLit={setLit} />}
-      </Enhance>
       <svg className="hero-art__mono" viewBox={NJ_VIEWBOX} aria-hidden="true" focusable="false">
         <text x="268" y="566" textAnchor="middle">
           NJ
@@ -46,10 +40,24 @@ export function HeroArt() {
   );
 }
 
-// The coastline as a live wire: a filament-hot core with an arc-blue glow. It fills a bleed box
-// (inset -14% -45% around the board) so the glow and the arcs have room; at scale 0.773 the
-// traced outline sits on the photo's masked edge (0.9897 x board height / bleed height).
-function LiveOutline({ onLit }: { onLit: (lit: boolean) => void }) {
+type OutlineProps = {
+  artRef: RefObject<HTMLElement | null>;
+  interactionRef: RefObject<HTMLElement | null>;
+  onLit: (lit: boolean) => void;
+};
+
+// Draw across the whole hero, while keeping the coastline anchored to the artwork.
+// Pointer input comes from that same hero, including the text and button above the canvas.
+export function HeroOutline(props: OutlineProps) {
+  const webgl2 = useWebGL2();
+  return (
+    <Enhance className="hero__electric-field" aria-hidden when="mount" keep enabled={webgl2} fallback={null}>
+      {() => <LiveOutline {...props} />}
+    </Enhance>
+  );
+}
+
+function LiveOutline({ artRef, interactionRef, onLit }: OutlineProps) {
   const drawn = useRef(false);
   // If the effect goes away (say reduced motion was switched on), bring the still outline back.
   useEffect(
@@ -62,7 +70,9 @@ function LiveOutline({ onLit }: { onLit: (lit: boolean) => void }) {
   return (
     <ElectricLogo
       src="/art/nj-shape.svg"
-      scale={0.773}
+      anchorRef={artRef}
+      interactionRef={interactionRef}
+      scale={0.9897}
       color={brand.filament}
       glowColor={brand.arc}
       theme="dark"

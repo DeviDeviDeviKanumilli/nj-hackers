@@ -1,0 +1,145 @@
+[
+  {
+    "id": "community-01",
+    "alt": "A team presenting its project at a podium.",
+    "caption": "Sharing what we made.",
+    "width": 1290,
+    "height": 868,
+    "src": "/photos/community-01-1200.webp",
+    "large": "/photos/community-01-1800.webp",
+    "srcSet": "/photos/community-01-640.webp 640w, /photos/community-01-1200.webp 1200w, /photos/community-01-1800.webp 1290w",
+    "sourceFile": "oct24-03-IMG_9409.png"
+  },
+  {
+    "id": "community-02",
+    "alt": "Builders working at computers around a shared table.",
+    "caption": "A table full of ideas.",
+    "width": 2880,
+    "height": 2160,
+    "src": "/photos/community-02-1200.webp",
+    "large": "/photos/community-02-1800.webp",
+    "srcSet": "/photos/community-02-640.webp 640w, /photos/community-02-1200.webp 1200w, /photos/community-02-1800.webp 1800w",
+    "sourceFile": "oct21-a-07-IMG_0129.jpg"
+  },
+  {
+    "id": "community-03",
+    "alt": "A four-legged robot on the floor at an event.",
+    "caption": "Things that move.",
+    "width": 2160,
+    "height": 2880,
+    "src": "/photos/community-03-1200.webp",
+    "large": "/photos/community-03-1800.webp",
+    "srcSet": "/photos/community-03-640.webp 640w, /photos/community-03-1200.webp 1200w, /photos/community-03-1800.webp 1800w",
+    "sourceFile": "nov02-03-IMG_8369.jpg"
+  },
+  {
+    "id": "community-04",
+    "alt": "Community members presenting to a room of people.",
+    "caption": "Learning from each other.",
+    "width": 690,
+    "height": 590,
+    "src": "/photos/community-04-1200.webp",
+    "large": "/photos/community-04-1800.webp",
+    "srcSet": "/photos/community-04-640.webp 640w, /photos/community-04-1800.webp 690w",
+    "sourceFile": "nov02-02-IMG_8620.png"
+  },
+  {
+    "id": "community-05",
+    "alt": "A group posing together in a classroom.",
+    "caption": "Good company.",
+    "width": 2880,
+    "height": 2160,
+    "src": "/photos/community-05-1200.webp",
+    "large": "/photos/community-05-1800.webp",
+    "srcSet": "/photos/community-05-640.webp 640w, /photos/community-05-1200.webp 1200w, /photos/community-05-1800.webp 1800w",
+    "sourceFile": "nov02-05-IMG_7852.jpg"
+  },
+  {
+    "id": "community-06",
+    "alt": "A laptop showing code beside markers in a classroom.",
+    "caption": "Work in progress.",
+    "width": 2160,
+    "height": 2880,
+    "src": "/photos/community-06-1200.webp",
+    "large": "/photos/community-06-1800.webp",
+    "srcSet": "/photos/community-06-640.webp 640w, /photos/community-06-1200.webp 1200w, /photos/community-06-1800.webp 1800w",
+    "sourceFile": "nov02-06-IMG_7847.jpg"
+  },
+  {
+    "id": "community-07",
+    "alt": "Two community members outside a theater with an innovation event on its marquee.",
+    "caption": "Out in the community.",
+    "width": 1290,
+    "height": 1558,
+    "src": "/photos/community-07-1200.webp",
+    "large": "/photos/community-07-1800.webp",
+    "srcSet": "/photos/community-07-640.webp 640w, /photos/community-07-1200.webp 1200w, /photos/community-07-1800.webp 1290w",
+    "sourceFile": "IMG_8615.png"
+  },
+  {
+    "id": "community-08",
+    "alt": "An audience watching a presentation on a theater screen.",
+    "caption": "At the presentations.",
+    "width": 2885,
+    "height": 2160,
+    "src": "/photos/community-08-1200.webp",
+    "large": "/photos/community-08-1800.webp",
+    "srcSet": "/photos/community-08-640.webp 640w, /photos/community-08-1200.webp 1200w, /photos/community-08-1800.webp 1800w",
+    "sourceFile": "nov02-09-discord-temp-AFC22032-FD9A-465F-9F55-480BCD071C01.jpg"
+  },
+  {
+    "id": "community-09",
+    "alt": "A team explaining its project beside a presentation screen.",
+    "caption": "Time for the demo.",
+    "width": 1290,
+    "height": 867,
+    "src": "/photos/community-09-1200.webp",
+    "large": "/photos/community-09-1800.webp",
+    "srcSet": "/photos/community-09-640.webp 640w, /photos/community-09-1200.webp 1200w, /photos/community-09-1800.webp 1290w",
+    "sourceFile": "oct24-02-IMG_9411.png"
+  },
+  {
+    "id": "community-10",
+    "alt": "A classroom whiteboard covered in handwritten ideas.",
+    "caption": "Start with an idea.",
+    "width": 2160,
+    "height": 2880,
+    "src": "/photos/community-10-1200.webp",
+    "large": "/photos/community-10-1800.webp",
+    "srcSet": "/photos/community-10-640.webp 640w, /photos/community-10-1200.webp 1200w, /photos/community-10-1800.webp 1800w",
+    "sourceFile": "nov02-07-IMG_7846.jpg"
+  },
+  {
+    "id": "community-11",
+    "alt": "A community member sitting across a chessboard.",
+    "caption": "Between builds.",
+    "width": 2160,
+    "height": 2880,
+    "src": "/photos/community-11-1200.webp",
+    "large": "/photos/community-11-1800.webp",
+    "srcSet": "/photos/community-11-640.webp 640w, /photos/community-11-1200.webp 1200w, /photos/community-11-1800.webp 1800w",
+    "sourceFile": "nov02-04-IMG_3563.jpg"
+  },
+  {
+    "id": "community-12",
+    "alt": "Event participants posing with a certificate.",
+    "caption": "Something to take home.",
+    "width": 1290,
+    "height": 1714,
+    "src": "/photos/community-12-1200.webp",
+    "large": "/photos/community-12-1800.webp",
+    "srcSet": "/photos/community-12-640.webp 640w, /photos/community-12-1200.webp 1200w, /photos/community-12-1800.webp 1290w",
+    "sourceFile": "oct24-08-IMG_5819.png"
+  },
+  {
+    "id": "community-13",
+    "alt": "A community member taking a break at a table during an event.",
+    "caption": "A moment to recharge.",
+    "width": 2160,
+    "height": 2880,
+    "src": "/photos/community-13-1200.webp",
+    "large": "/photos/community-13-1800.webp",
+    "srcSet": "/photos/community-13-640.webp 640w, /photos/community-13-1200.webp 1200w, /photos/community-13-1800.webp 1800w",
+    "sourceFile": "oct24-07-IMG_8023.jpg"
+  }
+]

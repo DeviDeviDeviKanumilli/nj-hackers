@@ -1,7 +1,9 @@
+// NJ Hackers: separate the artwork anchor and pointer surface from the canvas bounds,
+// so the hero can draw and respond across its full area without moving the logo.
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import { Renderer, Program, Mesh, Triangle, Texture } from 'ogl';
 
 import './ElectricLogo.css';
@@ -19,6 +21,10 @@ const PIXEL_BUDGET = 4e6;
 type Rgb = [number, number, number];
 
 export interface ElectricLogoProps {
+  /** Optional artwork bounds within a larger canvas. */
+  anchorRef?: RefObject<HTMLElement | null>;
+  /** Optional pointer surface; defaults to the effect's own container. */
+  interactionRef?: RefObject<HTMLElement | null>;
   src?: string;
   color?: string;
   glowColor?: string;
@@ -42,7 +48,7 @@ export interface ElectricLogoProps {
   style?: CSSProperties;
 }
 
-type Settings = Required<Omit<ElectricLogoProps, 'src' | 'className' | 'style' | 'onRender'>> &
+type Settings = Required<Omit<ElectricLogoProps, 'src' | 'className' | 'style' | 'onRender' | 'anchorRef' | 'interactionRef'>> &
   Pick<ElectricLogoProps, 'onRender'>;
 
 interface Shape {
@@ -656,6 +662,8 @@ void main() {
 `;
 
 const ElectricLogo = ({
+  anchorRef,
+  interactionRef,
   src = BOLT,
   color = '#ecc7ff',
   glowColor = '#ad6dff',
@@ -841,6 +849,7 @@ const ElectricLogo = ({
     let time = 0;
     let width = 1;
     let height = 1;
+    const anchor = { x: 0, y: 0, width: 1, height: 1 };
     let raf = 0;
     let last = performance.now();
     let visible = true;
@@ -858,11 +867,11 @@ const ElectricLogo = ({
     };
 
     const place = (shape: Shape, s: Settings) => {
-      const fit = Math.max(1e-4, Math.min((width * s.scale) / shape.logoWidth, (height * s.scale) / shape.logoHeight));
+      const fit = Math.max(1e-4, Math.min((anchor.width * s.scale) / shape.logoWidth, (anchor.height * s.scale) / shape.logoHeight));
       return {
         fit,
-        ox: width / 2 - (shape.pad + shape.logoWidth / 2) * fit,
-        oy: height / 2 - (shape.pad + shape.logoHeight / 2) * fit,
+        ox: anchor.x + anchor.width / 2 - (shape.pad + shape.logoWidth / 2) * fit,
+        oy: anchor.y + anchor.height / 2 - (shape.pad + shape.logoHeight / 2) * fit,
         unit: (Math.max(shape.logoWidth, shape.logoHeight) * fit) / 100
       };
     };
@@ -870,6 +879,11 @@ const ElectricLogo = ({
     const resize = () => {
       width = Math.max(1, container.clientWidth);
       height = Math.max(1, container.clientHeight);
+      const rect = container.getBoundingClientRect();
+      const art = anchorRef?.current?.getBoundingClientRect();
+      Object.assign(anchor, art
+        ? { x: art.left - rect.left, y: art.top - rect.top, width: art.width, height: art.height }
+        : { x: 0, y: 0, width, height });
       renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
       renderer.setSize(width, height);
       uniforms.uResolution.value = [width, height];
@@ -1051,13 +1065,16 @@ const ElectricLogo = ({
     const onLeave = () => {
       pointer.over = false;
     };
-    container.addEventListener('pointermove', onMove);
-    container.addEventListener('pointerdown', onDown);
-    container.addEventListener('pointerleave', onLeave);
-    container.addEventListener('pointercancel', onLeave);
+    const interaction = interactionRef?.current ?? container;
+    interaction.addEventListener('pointermove', onMove, { passive: true });
+    interaction.addEventListener('pointerdown', onDown, { passive: true });
+    interaction.addEventListener('pointerleave', onLeave);
+    interaction.addEventListener('pointercancel', onLeave);
+    window.addEventListener('blur', onLeave);
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
+    if (anchorRef?.current) resizeObserver.observe(anchorRef.current);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       start();
@@ -1072,14 +1089,15 @@ const ElectricLogo = ({
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      container.removeEventListener('pointermove', onMove);
-      container.removeEventListener('pointerdown', onDown);
-      container.removeEventListener('pointerleave', onLeave);
-      container.removeEventListener('pointercancel', onLeave);
+      interaction.removeEventListener('pointermove', onMove);
+      interaction.removeEventListener('pointerdown', onDown);
+      interaction.removeEventListener('pointerleave', onLeave);
+      interaction.removeEventListener('pointercancel', onLeave);
+      window.removeEventListener('blur', onLeave);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
-  }, []);
+  }, [anchorRef, interactionRef]);
 
   return <div ref={containerRef} className={`electric-logo ${className}`.trim()} style={style} />;
 };

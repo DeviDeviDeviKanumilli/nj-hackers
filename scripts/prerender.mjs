@@ -1,38 +1,42 @@
-// Renders the app to HTML once at build time and writes it into dist/index.html, so the
-// page arrives complete (content, headings, links) before any JavaScript runs.
-// Runs after `vite build` and `vite build --ssr src/entry-server.tsx --outDir .ssr`.
-//
-// NJ Hackers perf: it also arranges the page so the first screen needs nothing but the HTML:
-// - the stylesheet is inlined into <head>, so there's no second request before first paint;
-// - the app script starts after the page's `load` event, so it never competes with the HTML,
-//   fonts and hero image for bandwidth. Until then the prerendered page is complete and its
-//   links work; the effects switch on once the script arrives.
-import { readFile, rm, writeFile } from "node:fs/promises";
+// Prerender each route as a complete static document. Links work without JavaScript.
+import { readFile, rm, mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, ".ssr");
-const page = join(dist, "index.html");
+const { render, pages } = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
+let template = await readFile(join(dist, "index.html"), "utf8");
+if (!template.includes("<!--app-->")) throw new Error("Missing app placeholder");
 
-const { render } = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
-let html = await readFile(page, "utf8");
-if (!html.includes("<!--app-->")) throw new Error("dist/index.html has no <!--app--> placeholder");
-html = html.replace("<!--app-->", render());
-
-const css = html.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
-if (!css) throw new Error("dist/index.html has no stylesheet link to inline");
+const css = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+if (!css) throw new Error("Missing stylesheet");
 const styles = (await readFile(join(dist, css[1]), "utf8")).trim();
-html = html.replace(css[0], () => `<style>${styles}</style>`);
+template = template.replace(css[0], () => `<style>${styles}</style>`);
 
-const js = html.match(/<script type="module"[^>]*src="(\/assets\/[^"]+\.js)"[^>]*><\/script>/);
-if (!js) throw new Error("dist/index.html has no module script to defer");
+const js = template.match(/<script type="module"[^>]*src="(\/assets\/[^"]+\.js)"[^>]*><\/script>/);
+if (!js) throw new Error("Missing module script");
 const loader =
   `<script>addEventListener("load",function(){var s=document.createElement("script");` +
   `s.type="module";s.src=${JSON.stringify(js[1])};document.head.appendChild(s)},{once:true})</script>`;
-html = html.replace(js[0], "").replace("</body>", () => `${loader}</body>`);
+template = template.replace(js[0], "").replace("</body>", () => `${loader}</body>`);
 
-await writeFile(page, html);
+const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const documents = [...pages, { path: "/404/", title: "Page not found | NJ Hackers", description: "Find your way back to NJ Hackers." }];
+for (const page of documents) {
+  let html = template.replace("<!--app-->", () => render(page.path));
+  html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(page.title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, () => `<meta name="description" content="${escape(page.description)}"`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, () => `<meta property="og:title" content="${escape(page.title)}"`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, () => `<meta property="og:description" content="${escape(page.description)}"`);
+  // Only the homepage uses the circuit-board art and display fonts.
+  if (page.path !== "/") {
+    html = html.replace(/\s*<link rel="preload" href="\/(art\/nj-board-480.webp|fonts\/pirata-one-latin.woff2|fonts\/unifraktur-maguntia-latin.woff2)"[^>]*>/g, "");
+  }
+  const output = page.path === "/404/" ? join(dist, "404.html") : join(dist, page.path.slice(1), "index.html");
+  await mkdir(dirname(output), { recursive: true });
+  await writeFile(output, html);
+  console.log(`prerendered ${page.path}`);
+}
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`prerendered dist/index.html (styles inlined, ${js[1]} starts after load)`);

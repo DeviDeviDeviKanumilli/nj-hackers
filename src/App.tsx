@@ -1,31 +1,22 @@
 import { SiteHeader } from "./sections/SiteHeader/SiteHeader";
 import { Hero } from "./sections/Hero/Hero";
-import { Marquee } from "./sections/Marquee/Marquee";
-import { Why } from "./sections/Why/Why";
-import { MadeInNJ } from "./sections/MadeInNJ/MadeInNJ";
-import { HowItWorks } from "./sections/HowItWorks/HowItWorks";
-import { GetInvolved } from "./sections/GetInvolved/GetInvolved";
-import { Faq } from "./sections/Faq/Faq";
-import { Closing } from "./sections/Closing/Closing";
 import { SiteFooter } from "./sections/SiteFooter/SiteFooter";
 import { GlobalEffects } from "./sections/GlobalEffects/GlobalEffects";
+import { ContentPage } from "./pages/ContentPage";
+import { Photos } from "./pages/Photos";
+import { getPage } from "./pages/routes";
 
-export default function App() {
-  return (
-    <GlobalEffects>
+export default function App({ path = "/" }: { path?: string }) {
+  const page = getPage(path);
+  const content = (
+    <div className="site-shell">
       <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader />
+      <SiteHeader activeHref={page.path === "/" ? "" : page.path} />
       <main id="main">
-        <Hero />
-        <Marquee />
-        <Why />
-        <MadeInNJ />
-        <HowItWorks />
-        <GetInvolved />
-        <Faq />
-        <Closing />
+        {page.path === "/" ? <Hero /> : page.path === "/photos/" ? <Photos /> : <ContentPage page={page} />}
       </main>
       <SiteFooter />
-    </GlobalEffects>
+    </div>
   );
+  return page.path === "/" ? <GlobalEffects>{content}</GlobalEffects> : content;
 }

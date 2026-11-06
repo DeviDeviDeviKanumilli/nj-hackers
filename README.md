@@ -1,6 +1,6 @@
 # NJ Hackers
 
-The website for NJ Hackers, a nonprofit that runs hackathons in New Jersey. React 19, Vite and TypeScript, with animated components from [React Bits](https://reactbits.dev). The page is prerendered at build time, so the full content, headings and links are in the HTML before any JavaScript runs; the effects load afterwards. No analytics and no third-party requests; the four fonts are self-hosted.
+The website for NJ Hackers, a New Jersey nonprofit and community for builders that hosts events and partners with other hackathons. React 19, Vite and TypeScript, with animated components from [React Bits](https://reactbits.dev). Each page is prerendered at build time, so its content, headings and links are in the HTML before JavaScript runs. The homepage keeps the original animated hero; the other pages use simple text layouts. No analytics and no third-party requests; the four fonts are self-hosted.
 
 ## Run locally
 
@@ -17,8 +17,12 @@ npm run preview    # serve dist/ the way it will be deployed
 
 ## Edit
 
-- `src/content.ts`: every word on the page. Nothing is announced yet, so the hero has no event details; when an event is set, add its date, place and sign-up link there (the Get involved and FAQ copy say where they appear).
-- `src/sections/<Section>/`: one folder per band of the page (markup and its CSS). `src/App.tsx` puts them in order.
+- `src/pages/routes.ts`: page paths, titles, and search/social descriptions.
+- `src/pages/ContentPage.tsx` and `pages.css`: the minimal About, Hackathons, Get involved, and FAQ pages.
+- `src/pages/Photos.tsx` and `Photos.css`: the photo gallery and keyboard-accessible image viewer. The Photos page is linked from the shared navigation and About page.
+- `src/content.ts`: shared copy, navigation, and event status. The Hackathons page explains what a hackathon is. No event is announced yet; add event details to the Get involved page when ready.
+- `src/sections/Hero/`: the original homepage artwork, headline, and effects. The header and a small footer are shared across pages.
+- `src/App.tsx`: selects the page by URL. Native links navigate between complete documents, including with JavaScript disabled.
 - `src/styles/base.css`: fonts, colour tokens (sampled from the logo), type scale and the light/dark band themes. Canvas and WebGL effects can't read CSS variables, so the same colours are in `src/lib/brand.ts` as hex.
 - `src/lib/Enhance.tsx`: every effect goes through `<Enhance>`. Its `fallback` is the real content or a still of the effect: that's what the prerendered HTML, screen readers, visitors who prefer reduced motion and browsers without WebGL get. The effect itself loads only in the browser, when it's near the viewport, and unmounts when it's far away.
 - `public/art/`, `public/fonts/`: images and fonts, served as-is.
@@ -35,6 +39,19 @@ npm run reactbits -- --list            # list what's vendored
 ```
 
 Refreshing a component overwrites local edits. Every file we changed starts with a `// NJ Hackers:` comment saying what changed and why; re-apply those after a refresh. Most are small WebGL fixes so effects release their GPU context when they unmount.
+
+## Community photos
+
+Downloaded source images are kept outside the site in `../photos/discord/`. The website uses a selected set of community and event photos; personal snapshots and duplicates stay in the source folder.
+
+To add a photo, put its source file in that folder and add its filename, descriptive alt text, and caption to `SELECTED` in `tools/prepare_photos.py`. Then run:
+
+```sh
+python3 tools/prepare_photos.py   # needs Pillow
+npm run build
+```
+
+The script writes optimized WebP sizes to `public/photos/` and the gallery data to `src/photos.json`. Small screens download smaller images; photos below the fold load lazily. Selecting a photo opens a native dialog with Previous/Next controls and arrow-key navigation. Escape closes it and returns focus to the selected photo. With JavaScript disabled, photo links still open the larger images.
 
 ## Artwork
 
@@ -53,7 +70,7 @@ What makes that work, so it isn't undone by accident:
 
 - **Preact instead of React at runtime.** `vite.config.ts` aliases `react` and `react-dom` to `preact/compat` (about 4 KB instead of about 60 KB, gzipped). The code and its types are still React's. Two things differ from React: `useSyncExternalStore` has no server snapshot (so `useMediaQuery` in `src/lib/media.ts` uses state and an effect), and `translate="no"` isn't prerendered (the header brand also has the `notranslate` class).
 - **No `motion` library at runtime.** The three components that import `motion/react` (ScrollVelocity, CircularText, DecryptedText) get `src/lib/motion-lite.tsx` instead, through the same alias. It covers only what they use. If you add a component that needs more of motion, remove that alias and the library comes back.
-- **`scripts/prerender.mjs`** inlines the stylesheet and defers the app script, as well as prerendering.
+- **`scripts/prerender.mjs`** writes an index document for every route plus `404.html`, inlines the stylesheet, and defers the app script.
 - **Small images and fonts:** see Artwork above.
 - **Data saver:** visitors with the browser's or phone's data saver on, or on a 2G connection, get every effect's static version (`saveData()` in `src/lib/media.ts`).
 

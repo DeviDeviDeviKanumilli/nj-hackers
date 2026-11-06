@@ -2,12 +2,9 @@ import type { CSSProperties } from "react";
 // PillNav is prerendered as-is (complete, working links with JS off), so it is imported directly,
 // not lazily: a lazy component would leave the desktop nav out of the prerendered HTML.
 import PillNav, { type PillNavItem } from "../../components/reactbits/PillNav/PillNav";
-import { Enhance } from "../../lib/Enhance";
-import { useDesktop } from "../../lib/media";
 import { brand } from "../../lib/brand";
 import { nav, site } from "../../content";
-import { useScrollSpy } from "./useScrollSpy";
-import { MenuFallback, MobileMenu } from "./MobileMenu";
+import { MenuFallback } from "./MobileMenu";
 import "./SiteHeader.css";
 
 const NAV_ITEMS: PillNavItem[] = nav.map(({ href, label }) => ({ href, label }));
@@ -21,13 +18,11 @@ const PILL_VARS = {
   "--pn-x": "17px",
 } as CSSProperties;
 
-export function SiteHeader() {
-  const active = useScrollSpy();
-  const desktop = useDesktop();
+export function SiteHeader({ activeHref = "" }: { activeHref?: string }) {
   return (
     <header className="site-header theme-dark">
       <div className="site-header__inner">
-        <a className="site-header__brand notranslate" href="#top" translate="no">
+        <a className="site-header__brand notranslate" href="/" translate="no" aria-label="NJ Hackers home">
           <img className="site-header__seal" src="/art/seal-80.webp" srcSet="/art/seal-80.webp 2x, /art/seal-120.webp 3x" alt="" width={40} height={40} decoding="async" />
           <span>{site.name}</span>
         </a>
@@ -35,7 +30,7 @@ export function SiteHeader() {
         <div className="site-header__desktop">
           <PillNav
             items={NAV_ITEMS}
-            activeHref={active}
+            activeHref={activeHref}
             ariaLabel="Primary"
             theme="dark"
             size="md"
@@ -53,9 +48,7 @@ export function SiteHeader() {
           />
         </div>
 
-        <Enhance when="mount" motion={false} enabled={!desktop} className="site-header__mobile" fallback={<MenuFallback />}>
-          {() => <MobileMenu />}
-        </Enhance>
+        <div className="site-header__mobile"><MenuFallback activeHref={activeHref} /></div>
       </div>
     </header>
   );

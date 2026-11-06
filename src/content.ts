@@ -1,25 +1,24 @@
-// Every word on the page lives here, so copy edits never touch layout code.
-// Nothing is announced yet: when the first event is set, add its date, place and sign-up
-// link to `event` below and to the hero; the Get involved and FAQ copy say where.
+// Shared copy and navigation. Event announcements belong on the Get involved page.
 
 export const site = {
   name: "NJ Hackers",
   description:
-    "NJ Hackers is a nonprofit that runs hackathons in New Jersey: weekends where people team up, learn fast, and build something real.",
+    "NJ Hackers is a New Jersey nonprofit and community for builders. We host events and partner with hackathons to help people learn, connect, and make things together.",
 };
 
 export const nav = [
-  { href: "#why", label: "About" },
-  { href: "#how-it-works", label: "Hackathons" },
-  { href: "#get-involved", label: "Get involved" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/about/", label: "About" },
+  { href: "/hackathons/", label: "Hackathons" },
+  { href: "/photos/", label: "Photos" },
+  { href: "/get-involved/", label: "Get involved" },
+  { href: "/faq/", label: "FAQ" },
 ] as const;
 
 export const hero = {
   lead: "Hack the",
   title: "Garden State.",
-  lede: "NJ Hackers is a nonprofit that runs hackathons: weekends where people team up, learn fast, and build something real.",
-  cta: { href: "#get-involved", label: "Get involved" },
+  lede: "A community for builders in New Jersey. We bring people together to make things, host our own events, and partner with other hackathons.",
+  cta: { href: "/get-involved/", label: "Get involved" },
   art: "New Jersey cut from a photo of a circuit board.",
 };
 
@@ -28,7 +27,7 @@ export const marquee = ["Hack the Garden State", "Build something real", "Come a
 export const why = {
   title: "Your turn.",
   statement:
-    "A lot of modern technology was invented in New Jersey. NJ Hackers runs hackathons so more people here get to build things of their own.",
+    "NJ Hackers brings together people who like making things: developers, designers, makers, artists, and anyone curious enough to try. Bring your interests, share what you know, and build with people around you.",
   art: "Edison’s laboratory at Menlo Park: long work tables covered in apparatus, shelves of bottles, men at work.",
   caption: "Edison’s lab at Menlo Park, drawn for Frank Leslie’s Illustrated Newspaper, January 10, 1880.",
 };
@@ -76,7 +75,7 @@ export const madeInNJ: Invention[] = [
 
 export const howItWorks = {
   title: "How a hackathon works",
-  note: "A hackathon is a short, focused stretch of building, usually a weekend. You show up, find a team, and make something real by the end.",
+  note: "A hackathon is an event where people team up to design and build a project in a short time, usually a weekend. You learn as you go and share what you made at the end.",
   steps: [
     { title: "Pick a problem", body: "Pitch an idea or join someone else’s. Teams form at the start, so you can come alone." },
     { title: "Build it together", body: "That’s most of the weekend. Code, design, test, break it, fix it. Mentors are around when you’re stuck." },
@@ -93,12 +92,13 @@ export const howItWorks = {
 
 export const getInvolved = {
   title: "Get involved",
-  note: "Nothing is scheduled yet. Sign-ups open when the first event is announced, and they’ll be posted on this page.",
+  note: "Bring an idea, help someone else build theirs, or team up with us on an event. There’s a place for you here.",
   board: { label: "Next event", status: "To be announced" },
   roles: [
-    { title: "Hackers", body: "Students and anyone else who wants to build something. You don’t need experience.", status: "Opens with events" },
-    { title: "Mentors & volunteers", body: "Help teams get unstuck during the event, or help us run it.", status: "Coming soon" },
-    { title: "Sponsors & partners", body: "Back an event with space, food, prizes, or funding.", status: "Coming soon" },
+    { title: "Builders", body: "Developers, designers, makers, artists, and people with an idea. Come to learn, share a project, or find people to build with.", status: "All experience levels" },
+    { title: "Mentors & volunteers", body: "Share what you know, help a project along, or lend a hand at a community event.", status: "Build with the community" },
+    { title: "Hackathon partners", body: "Organizing a hackathon? We partner with other organizers to bring our community together around more opportunities to build.", status: "Let’s collaborate" },
+    { title: "Sponsors & supporters", body: "Help make community events possible with space, food, equipment, prizes, or funding.", status: "Support local builders" },
   ],
   needsTitle: "What it takes to run a hackathon",
   needs: [
@@ -107,20 +107,23 @@ export const getInvolved = {
     { title: "Mentors", body: "People who’ve built things and can help." },
     { title: "Prizes", body: "Something for teams to aim for." },
   ],
-  badge: { org: "NJ Hackers", role: "Hacker", line: "Hack the Garden State" },
+  badge: { org: "NJ Hackers", role: "Builder", line: "Hack the Garden State" },
 };
 
 export const faq = {
   title: "Questions",
-  note: "Details like dates, location, and eligibility will be added here once the first event is set.",
+  note: "Dates, locations, and eligibility depend on the event. Check the details from each organizer before signing up.",
   items: [
+    { q: "Who is NJ Hackers for?", a: "Builders of all kinds. Our community includes developers, designers, makers, artists, and people who are just starting to explore an idea. You don’t need to call yourself a hacker to belong here." },
+    { q: "Do you only run hackathons?", a: "We’re a community for people who like making things. We host our own events and also partner with other hackathons, bringing builders together to meet, learn, and collaborate." },
     { q: "What is a hackathon?", a: "An event where people form small teams and build a project, often software, over a short stretch of time, usually a weekend. It ends with teams showing what they made." },
     { q: "Do I need to know how to code?", a: "No. Teams need designers, writers, researchers, and people who ask good questions. A hackathon is also one of the fastest ways to learn." },
     { q: "Do I need a team or an idea?", a: "No. Many people arrive without either. There’s time at the start to share ideas and form teams." },
     { q: "Who can come?", a: "Eligibility will be posted with each event." },
     { q: "What should I bring?", a: "A laptop and a charger. Anything else will be listed with the event details." },
-    { q: "When is the next NJ Hackers event?", a: "Nothing is announced yet. Dates, location, eligibility, and registration will be posted on this page first." },
-    { q: "How can my organization support NJ Hackers?", a: "We’re putting together sponsorship and partnership options. Details will be shared here soon." },
+    { q: "Where can I find upcoming events?", a: "Check the Get involved page for event updates. For partner hackathons, registration and eligibility are set by the event’s organizers." },
+    { q: "Can another hackathon partner with NJ Hackers?", a: "Yes. We partner with other hackathons as well as hosting our own events. If you’re an organizer, connect with the community about working together." },
+    { q: "How can my organization support NJ Hackers?", a: "You can support our community with venues, food, equipment, mentorship, prizes, or funding. Hackathon organizers can also collaborate with us as event partners." },
   ],
 };
 

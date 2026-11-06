@@ -19,7 +19,7 @@
 }
 
 .hero__inner {
-  position: relative; z-index: 1;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--art-w) minmax(0, 1fr);
   column-gap: clamp(32px, 4vw, 72px);
@@ -66,8 +66,9 @@
   transition: opacity 600ms ease;
 }
 .hero-art[data-lit] .hero-art__still { opacity: 0; }
-/* The live wire needs room around the coast for its glow and arcs. */
-.hero-art__fx { inset: -14% -45%; width: auto; height: auto; }
+/* The live wire and cursor glow span the hero. The image and text keep their own layers,
+   so the monogram stays crisp and all links remain clickable above the effect. */
+.hero__electric-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .hero-art__mono { overflow: visible; pointer-events: none; z-index: 2; }
 .hero-art__mono text {
   font-family: var(--blackletter); font-size: 318px; letter-spacing: -6px;
@@ -91,7 +92,6 @@
   .hero__inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .hero-title { justify-self: start; font-size: clamp(52px, 14vw, 104px); }
   .hero-art { justify-self: center; }
-  .hero-art__fx { inset: -14% -20%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-cta__link { box-shadow: 0 0 0 1px var(--copper), 0 0 18px rgb(255 184 119 / .35); }
