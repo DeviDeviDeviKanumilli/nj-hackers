@@ -62,7 +62,8 @@ const surface = {
   "--spotlight-card-shadow": "none",
 } as CSSProperties;
 
-function Role({ title, body, status }: (typeof getInvolved.roles)[number]) {
+function Role({ title, body, action }: (typeof getInvolved.roles)[number]) {
+  const status = action.label;
   const fine = useFinePointer();
   const open = status === "Opens with events";
   const content = (

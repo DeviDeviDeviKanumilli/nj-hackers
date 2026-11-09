@@ -31,6 +31,11 @@
   --paper: #d3d9dc;
   --steel: #95a2a9;
   --ink: #111111;
+  /* The logo's ink blue: the only colour on the site. "NJ" letters and the main button. */
+  --blue: #02097f;
+  --blue-deep: #010560;
+  /* The headline's second colour: "Garden State." flips to it on every other glitch. */
+  --pink: #f2388f;
   --arc: #555555;
   --copper: #c07a3e;
   --filament: #ffb877;
@@ -75,7 +80,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-::selection { background: var(--ink); color: #fff; }
+::selection { background: var(--pink); color: var(--ink); }
 a { color: inherit; }
 a, summary, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
@@ -133,7 +138,9 @@ h3 { font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -.01e
   font: 600 16px/1 var(--sans); text-decoration: none; cursor: pointer;
   transition: background-color 180ms ease, transform 180ms var(--ease-out);
 }
+.button--blue { background: var(--blue); }
 .button:hover { background: #333333; }
+.button--blue:hover { background: var(--blue-deep); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

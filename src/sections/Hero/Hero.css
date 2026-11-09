@@ -35,26 +35,49 @@
   line-height: .92; letter-spacing: .005em; color: var(--ink);
 }
 .hero-title__visual { display: block; }
-.hero-title__lead { display: block; margin-bottom: .08em; font: 600 .46em/1 var(--sans); letter-spacing: -.035em; color: var(--fg-soft); }
+.hero-title__lead { display: block; margin-bottom: .08em; font: 600 .46em/1 var(--sans); letter-spacing: -.035em; color: var(--ink); }
 .hero-title__main { display: block; }
 .hero-title__part { display: inline-block; }
 @media (min-width: 1000px) {
-  .hero-title__main .hero-title__part { display: block; }
+  .hero-title__main .hero-title__part { display: block; width: fit-content; }
 }
 
 /* The art. Every layer fills the same 954:1800 box. */
 .hero-art { position: relative; margin: 0; height: var(--art-h); aspect-ratio: 954 / 1800; justify-self: center; }
 .hero-art > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* The crisp SVG remains visible while the lightweight lightning sleeps. */
+/* The state as a sheet of paper lifted off the perfboard: a soft offset shadow, no halo. */
 .hero-art__still {
   overflow: visible;
-  fill: #f7f7f7; stroke: var(--ink); stroke-width: 1.2px; vector-effect: non-scaling-stroke;
+  fill: #fafafa; stroke: none;
+  filter: drop-shadow(0 1px 0 rgb(17 17 17 / .10)) drop-shadow(0 16px 18px rgb(17 17 17 / .07));
 }
-/* The live wire spans the hero. The artwork and text keep their own layers,
-   so the monogram stays crisp and all links remain clickable above the effect. */
-.hero__electric-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* County map: four paper greys and hairline borders. The outer edge is drawn by .hero-art__edge. */
+.hero-art__counties { pointer-events: none; }
+.hero-art__counties path { fill: #fdfdfd; stroke: rgb(17 17 17 / .34); stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hero-art__counties path[data-tone="1"] { fill: #f1f1f1; }
+.hero-art__counties path[data-tone="2"] { fill: #e6e6e6; }
+.hero-art__counties path[data-tone="3"] { fill: #dadada; }
+.hero-art__edge { overflow: visible; z-index: 2; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* Lightning: an electric-blue current running along the black outline's own path, all the time. A soft
+   glow trails it, and a thin arc crackles around it. The outline itself stays black. */
+.hero-art__bolt { overflow: visible; z-index: 2; pointer-events: none; animation: bolt-in 300ms ease both; }
+.hero-art__bolt path {
+  fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
+  animation: bolt-run var(--lap) linear infinite;
+}
+/* The bolt flips to pink with "Garden State." (see .hero[data-title-pink] below). */
+.hero-art__bolt { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
+.hero[data-title-pink] .hero-art__bolt { --bolt-glow: #ff5fae; --bolt-arc: #f2388f; --bolt-core: #d8156f; }
+.hero-art__bolt path { transition: stroke 120ms linear; }
+.hero-art__bolt-glow { stroke: var(--bolt-glow); stroke-width: 7px; stroke-opacity: .16; stroke-dasharray: 170 830; }
+.hero-art__bolt-arc { stroke: var(--bolt-arc); stroke-width: 1.4px; stroke-dasharray: 190 810; }
+.hero-art__bolt-core { stroke: var(--bolt-core); stroke-width: 2.2px; stroke-dasharray: 120 880; }
+@keyframes bolt-run { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+@keyframes bolt-in { from { opacity: 0; } }
 .hero-art__mono { overflow: visible; pointer-events: none; z-index: 2; }
-.hero-art__mono text {
+/* The letters take the pointer (they trigger the glitch); the rest of this layer lets it through. */
+.hero-art__mono text { pointer-events: auto;
   font-family: var(--blackletter); font-size: 318px; letter-spacing: -6px;
   fill: var(--ink); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
@@ -72,6 +95,14 @@
   .hero__inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .hero-title { justify-self: start; font-size: clamp(52px, 14vw, 104px); }
   .hero-art { justify-self: center; }
+  /* The paragraph is not distorted here (see useGlitch), so its pink flip gets a short fade. */
+  .hero__lede { transition: color 180ms ease; }
 }
-.hero-art[data-lit] .hero-art__still { stroke: transparent; }
 .hero__field { opacity: .45; }
+
+/* Glitch bursts: the filter is only attached for a few frames at a time (see useGlitch). */
+.hero__glitch-defs { position: absolute; width: 0; height: 0; }
+.hero:is([data-glitch="art"], [data-glitch="all"], [data-glitch="both"]) .hero-art,
+.hero:is([data-glitch="title"], [data-glitch="all"], [data-glitch="both"]) .hero-title__main { filter: url(#hero-glitch); }
+.hero[data-glitch="lede"] .hero__lede, .hero[data-glitch="all"] .hero__lede { filter: url(#hero-glitch-soft); }
+.hero[data-title-pink] .hero-title__main, .hero[data-title-pink] .hero__lede { color: var(--pink); }

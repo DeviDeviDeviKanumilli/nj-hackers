@@ -6,6 +6,12 @@ export const site = {
     "NJ Hackers is a New Jersey nonprofit and community for builders. We host events and partner with hackathons to help people learn, connect, and make things together.",
 };
 
+// TODO(owner): placeholders. Replace with the real sign-up link and email before deploying.
+export const links = {
+  updates: "https://example.com/nj-hackers-updates",
+  email: "hello@example.com",
+};
+
 export const nav = [
   { href: "/about/", label: "About" },
   { href: "/hackathons/", label: "Hackathons" },
@@ -20,6 +26,32 @@ export const hero = {
   lede: "A community for builders in New Jersey. We bring people together to make things, host our own events, and partner with other hackathons.",
   cta: { href: "/get-involved/", label: "Get involved" },
   art: "New Jersey outline with the NJ Hackers monogram.",
+};
+
+// Home page, after the landing: the mission, then our partners.
+export const mission = {
+  title: "Our mission",
+  statement:
+    "NJ Hackers brings together people who like making things: developers, designers, makers, artists, and anyone curious enough to try.",
+  points: [
+    { title: "Bring builders together", body: "Come alone and leave with a team. Share what you know and build with the people around you." },
+    { title: "Host our own events", body: "Events in New Jersey for builders of all kinds, including people who are just starting out." },
+    { title: "Partner with other hackathons", body: "We work with other organizers so our community has more chances to build." },
+  ],
+  link: { href: "/about/", label: "About NJ Hackers" },
+};
+
+export type Partner = { name: string; href?: string; logo?: { src: string; width: number; height: number } };
+
+// TODO(owner): add real partners here. Only organizations that have agreed to be listed.
+// Logos go in public/partners/. While this list is empty the home page shows the invitation only.
+export const partners: Partner[] = [];
+
+export const partnersBand = {
+  title: "Our partners",
+  note: "We partner with other hackathons and organizations to bring our community together around more chances to build.",
+  invite: "Organizing a hackathon, or want to support one? Work with us.",
+  cta: { href: "/get-involved/#partners", label: "Partner with us" },
 };
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];
@@ -95,10 +127,10 @@ export const getInvolved = {
   note: "Bring an idea, help someone else build theirs, or team up with us on an event. There’s a place for you here.",
   board: { label: "Next event", status: "To be announced" },
   roles: [
-    { title: "Builders", body: "Developers, designers, makers, artists, and people with an idea. Come to learn, share a project, or find people to build with.", status: "All experience levels" },
-    { title: "Mentors & volunteers", body: "Share what you know, help a project along, or lend a hand at a community event.", status: "Build with the community" },
-    { title: "Hackathon partners", body: "Organizing a hackathon? We partner with other organizers to bring our community together around more opportunities to build.", status: "Let’s collaborate" },
-    { title: "Sponsors & supporters", body: "Help make community events possible with space, food, equipment, prizes, or funding.", status: "Support local builders" },
+    { title: "Builders", body: "Developers, designers, makers, artists, and people with an idea. Come to learn, share a project, or find people to build with.", action: { label: "Get event updates", href: "updates" } },
+    { title: "Mentors & volunteers", body: "Share what you know, help a project along, or lend a hand at a community event.", action: { label: "Offer to help", href: "mailto", subject: "Mentoring or volunteering" } },
+    { title: "Hackathon partners", body: "Organizing a hackathon? We partner with other organizers to bring our community together around more opportunities to build.", action: { label: "Propose a partnership", href: "mailto", subject: "Hackathon partnership" } },
+    { title: "Sponsors & supporters", body: "Help make community events possible with space, food, equipment, prizes, or funding.", action: { label: "Talk to us about support", href: "mailto", subject: "Supporting NJ Hackers" } },
   ],
   needsTitle: "What it takes to run a hackathon",
   needs: [

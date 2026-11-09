@@ -1,30 +1,61 @@
-import { lazy, useEffect, useRef, type RefObject } from "react";
-import { Enhance } from "../../lib/Enhance";
-import { useWebGL2 } from "../../lib/media";
-import { brand } from "../../lib/brand";
+import { useEffect, useState, type RefObject } from "react";
 import { hero } from "../../content";
+import { useFinePointer } from "../../lib/media";
 import { NJ_PATH, NJ_VIEWBOX } from "./nj-path";
+import { NJ_COUNTIES } from "./nj-counties";
 
-const ElectricLogo = lazy(() => import("../../components/reactbits/ElectricLogo/ElectricLogo"));
+const LAP = 2600; // ms for the current to travel once around the state
 
-export function HeroArt({ artRef, lit = false }: { artRef: RefObject<HTMLElement | null>; lit?: boolean }) {
+// The lightning is drawn on the exact path of the black outline, so it can never drift off it.
+// It runs while the map is on screen and the tab is in front; never for reduced motion.
+function useBolt(artRef: RefObject<HTMLElement | null>): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = artRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let inView = false;
+    const update = () => setOn(inView && !document.hidden);
+    const io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); });
+    io.observe(el);
+    document.addEventListener("visibilitychange", update);
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", update); };
+  }, [artRef]);
+  return on;
+}
+
+export function HeroArt({ artRef }: { artRef: RefObject<HTMLElement | null> }) {
+  const bolt = useBolt(artRef);
+  // The crackle is a live turbulence filter: worth it with a mouse on a big screen, too heavy for phones.
+  const crackle = useFinePointer();
   return (
-    <figure ref={artRef} className="hero-art" role="img" aria-label={hero.art} data-lit={lit || undefined}>
+    <figure ref={artRef} className="hero-art" role="img" aria-label={hero.art}>
       <svg className="hero-art__still" viewBox={NJ_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={NJ_PATH} /></svg>
+      {/* A real map: the 21 counties, shaded so no two neighbours match, like an old atlas plate. */}
+      <svg className="hero-art__counties" viewBox={NJ_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs><clipPath id="hero-nj-clip"><path d={NJ_PATH} /></clipPath></defs>
+        <g clipPath="url(#hero-nj-clip)">
+          {NJ_COUNTIES.map((county) => <path key={county.name} data-tone={county.tone} d={county.d} />)}
+        </g>
+      </svg>
+      <svg className="hero-art__edge" viewBox={NJ_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={NJ_PATH} /></svg>
+      {bolt && (
+        <svg className="hero-art__bolt" viewBox={NJ_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false" style={{ ["--lap" as string]: `${LAP}ms` }}>
+          {crackle && (
+            <defs>
+              <filter id="hero-crackle" x="-4%" y="-4%" width="108%" height="108%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="2">
+                  <animate attributeName="seed" values="2;7;3;9;5;1;8;4" dur="0.6s" calcMode="discrete" repeatCount="indefinite" />
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+          )}
+          <path className="hero-art__bolt-glow" d={NJ_PATH} pathLength={1000} />
+          <path className="hero-art__bolt-arc" d={NJ_PATH} pathLength={1000} filter={crackle ? "url(#hero-crackle)" : undefined} />
+          <path className="hero-art__bolt-core" d={NJ_PATH} pathLength={1000} />
+        </svg>
+      )}
       <svg className="hero-art__mono" viewBox={NJ_VIEWBOX} aria-hidden="true" focusable="false"><text x="268" y="566" textAnchor="middle">NJ</text></svg>
     </figure>
   );
-}
-
-type OutlineProps = { artRef: RefObject<HTMLElement | null>; interactionRef: RefObject<HTMLElement | null>; onLit: (lit: boolean) => void };
-
-export function HeroOutline(props: OutlineProps) {
-  const webgl = useWebGL2();
-  return <Enhance className="hero__electric-field" aria-hidden when="mount" enabled={webgl} fallback={null}>{() => <LiveOutline {...props} />}</Enhance>;
-}
-
-function LiveOutline({ artRef, interactionRef, onLit }: OutlineProps) {
-  const drawn = useRef(false);
-  useEffect(() => () => { drawn.current = false; onLit(false); }, [onLit]);
-  return <ElectricLogo src="/art/nj-shape.svg" anchorRef={artRef} interactionRef={interactionRef} scale={0.9897} color={brand.ink} glowColor={brand.arc} theme="light" intensity={0.72} glow={0.1} thickness={1} strands={2} bend={0.3} crackle={0.8} arcs={0.8} flicker={0.4} speed={1.6} fill={0} cursorIntensity={0.6} cursorRadius={90} maxFps={30} pixelBudget={1_500_000} idleAfter={2200} onRender={() => { if (!drawn.current) { drawn.current = true; onLit(true); } }} />;
 }

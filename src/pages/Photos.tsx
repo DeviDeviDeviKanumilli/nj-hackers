@@ -57,7 +57,6 @@ export function Photos() {
   return (
     <article className="content-page photos-page">
       <header className="page-intro">
-        <p className="eyebrow">Photos</p>
         <h1>Made together.</h1>
         <p className="page-intro__note">A few moments from our community. Projects, presentations, and the people we meet along the way.</p>
       </header>

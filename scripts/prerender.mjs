@@ -30,9 +30,9 @@ for (const page of documents) {
     .replace(/(<meta name="description" content=")[^"]*(")/, () => `<meta name="description" content="${escape(page.description)}"`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, () => `<meta property="og:title" content="${escape(page.title)}"`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, () => `<meta property="og:description" content="${escape(page.description)}"`);
-  // Only the homepage uses the circuit-board art and display fonts.
+  // Every page title is set in Pirata One; only the homepage uses the board art and the blackletter monogram.
   if (page.path !== "/") {
-    html = html.replace(/\s*<link rel="preload" href="\/(art\/nj-board-480.webp|fonts\/pirata-one-latin.woff2|fonts\/unifraktur-maguntia-latin.woff2)"[^>]*>/g, "");
+    html = html.replace(/\s*<link rel="preload" href="\/(art\/nj-board-480.webp|fonts\/unifraktur-maguntia-latin.woff2)"[^>]*>/g, "");
   }
   const output = page.path === "/404/" ? join(dist, "404.html") : join(dist, page.path.slice(1), "index.html");
   await mkdir(dirname(output), { recursive: true });
