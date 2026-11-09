@@ -1,6 +1,6 @@
 # NJ Hackers
 
-The website for NJ Hackers, a New Jersey nonprofit and community for builders that hosts events and partners with other hackathons. React 19, Vite and TypeScript, with animated components from [React Bits](https://reactbits.dev). Each page is prerendered at build time, so its content, headings and links are in the HTML before JavaScript runs. The homepage keeps the original animated hero; the other pages use simple text layouts. No analytics and no third-party requests; the four fonts are self-hosted.
+The website for NJ Hackers, a New Jersey nonprofit and community for builders that hosts events and partners with other hackathons. React 19 source, Vite, TypeScript, and a small Preact runtime. The public pages use native HTML/CSS and interactive lightning and the dot ripple; the vendored React Bits components remain available for development. Each page is prerendered at build time, so its content, headings and links are in the HTML before JavaScript runs. The homepage keeps the original NJ artwork with lightning and the dot ripple; the other pages use simple text layouts. No analytics and no third-party requests; the four fonts are self-hosted.
 
 ## Run locally
 
@@ -21,9 +21,9 @@ npm run preview    # serve dist/ the way it will be deployed
 - `src/pages/ContentPage.tsx` and `pages.css`: the minimal About, Hackathons, Get involved, and FAQ pages.
 - `src/pages/Photos.tsx` and `Photos.css`: the photo gallery and keyboard-accessible image viewer. The Photos page is linked from the shared navigation and About page.
 - `src/content.ts`: shared copy, navigation, and event status. The Hackathons page explains what a hackathon is. No event is announced yet; add event details to the Get involved page when ready.
-- `src/sections/Hero/`: the original homepage artwork, headline, and effects. The header and a small footer are shared across pages.
+- `src/sections/Hero/`: the homepage artwork, headline, static dot pattern, and lightweight pointer-driven lightning. The header and a small footer are shared across pages.
 - `src/App.tsx`: selects the page by URL. Native links navigate between complete documents, including with JavaScript disabled.
-- `src/styles/base.css`: fonts, colour tokens (sampled from the logo), type scale and the light/dark band themes. Canvas and WebGL effects can't read CSS variables, so the same colours are in `src/lib/brand.ts` as hex.
+- `src/styles/base.css`: fonts, colour tokens (sampled from the logo), type scale and the shared black-on-white theme. Canvas and WebGL effects can't read CSS variables, so the same colours are in `src/lib/brand.ts` as hex.
 - `src/lib/Enhance.tsx`: every effect goes through `<Enhance>`. Its `fallback` is the real content or a still of the effect: that's what the prerendered HTML, screen readers, visitors who prefer reduced motion and browsers without WebGL get. The effect itself loads only in the browser, when it's near the viewport, and unmounts when it's far away.
 - `public/art/`, `public/fonts/`: images and fonts, served as-is.
 
@@ -55,7 +55,7 @@ The script writes optimized WebP sizes to `public/photos/` and the gallery data 
 
 ## Artwork
 
-- `public/art/nj-board-*.webp`: New Jersey cut from a public-domain board photo (Evan-Amos, Wikimedia Commons), graded to the logo palette. Regenerate with `python3 -I tools/photo_nj.py <photo.jpg> tools/nj.geojson public/art/nj-board-1800.webp 1800` (and `1100` for phones). Swap in any top-down board photo the same way. The hero serves `nj-board-480.webp`, a small flattened copy: the photo is drawn blurred under a vector mask, so it looks the same and costs 7 KB instead of 27 to 57 KB. Re-make it from the 1800 version if the photo changes.
+- `public/art/nj-board-*.webp`: legacy circuit-board artwork retained for reuse. The optimized homepage uses the inline New Jersey SVG instead and does not request these photos.
 - `public/art/nj-shape.svg`: the state outline as a vector. It trims the board photo so the edge stays sharp, and the hero's electric outline traces it.
 - `public/art/seal-512.webp`: the round logo (steel disc, the board-cut state and the blue blackletter NJ) as one image, for the sticker and the badge. The header uses `seal-80.webp` and `seal-120.webp` (it's drawn at 40px).
 - `public/art/menlo-park-lab-*.webp`: the interior of Edison's Menlo Park lab (Frank Leslie's Illustrated Newspaper, January 10, 1880; Library of Congress, LCCN 89714482, public domain).
@@ -64,13 +64,10 @@ The script writes optimized WebP sizes to `public/photos/` and the gallery data 
 
 ## Performance
 
-The first screen needs only the HTML: it carries the page's CSS inline, the header and hero arrive in the first ~11 KB (compressed), and the app script starts after the page's `load` event, so it never competes with the HTML, fonts and hero image. Every effect still loads through `<Enhance>` after that, near the viewport. On a throttled phone (slow 4G, 4x CPU) that put first paint at about 0.3 s and the hero at about 0.5 s, down from 0.75 s and 1.1 s.
+Pages arrive as complete HTML with inline styles, self-hosted fonts, and working native links. The navigation, headline, and button use HTML/CSS; they no longer download GSAP, Shuffle, Magnet, ElectricBorder, or Noise. The photo gallery keeps responsive WebP images and lazy loading.
 
-What makes that work, so it isn't undone by accident:
+The homepage retains the ElectricLogo lightning, expanding tap pulses, and ripple through the DotGrid background in black and gray. Pointer input spans the full hero, including on smaller screens. The lightning is capped at 30 rendered frames per second and 1.5 million canvas pixels; it sleeps 2.2 seconds after activity and pauses offscreen or when the tab is hidden. The separate ClickSpark cursor burst is disabled. The background dots already stop rendering when their motion settles; their pixel ratio is capped at 1.25. Reduced-motion and data-saving visitors keep the static SVG.
 
-- **Preact instead of React at runtime.** `vite.config.ts` aliases `react` and `react-dom` to `preact/compat` (about 4 KB instead of about 60 KB, gzipped). The code and its types are still React's. Two things differ from React: `useSyncExternalStore` has no server snapshot (so `useMediaQuery` in `src/lib/media.ts` uses state and an effect), and `translate="no"` isn't prerendered (the header brand also has the `notranslate` class).
-- **No `motion` library at runtime.** The three components that import `motion/react` (ScrollVelocity, CircularText, DecryptedText) get `src/lib/motion-lite.tsx` instead, through the same alias. It covers only what they use. If you add a component that needs more of motion, remove that alias and the library comes back.
-- **`scripts/prerender.mjs`** writes an index document for every route plus `404.html`, inlines the stylesheet, and defers the app script.
-- **Small images and fonts:** see Artwork above.
-- **Data saver:** visitors with the browser's or phone's data saver on, or on a 2G connection, get every effect's static version (`saveData()` in `src/lib/media.ts`).
+The built JavaScript is about 136 KB (47 KB gzipped), compared with 322 KB (119 KB gzipped) before this optimization pass: about 61% less compressed JavaScript while preserving the original tap interaction. This is a bundle-size comparison; network and device load times vary.
 
+Unused React Bits components remain available for development but are excluded from the production build. `scripts/prerender.mjs` generates each route and `404.html`; Vercel caches hashed assets and fonts for repeat visits.

@@ -2,13 +2,17 @@
 // custom properties (a var() colour silently turns black, white or transparent), so they take
 // these. Keep in step with the tokens at the top of src/styles/base.css.
 export const brand = {
+  background: "#ffffff",
+  surface: "#f2f2f2",
+  text: "#111111",
+  dot: "#d2d2d2",
   graphite: "#0e1013",
   night: "#1a1d22",
   nightUp: "#23272e",
   paper: "#d3d9dc",
   steel: "#95a2a9",
-  ink: "#02097f",
-  arc: "#5b67ff",
+  ink: "#111111",
+  arc: "#555555",
   copper: "#c07a3e",
   filament: "#ffb877",
   snow: "#eef1f3",

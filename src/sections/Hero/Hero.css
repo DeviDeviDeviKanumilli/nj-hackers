@@ -7,14 +7,14 @@
   min-height: calc(100svh - var(--header));
   display: grid;
   overflow: clip;
-  background: radial-gradient(60% 70% at 50% 50%, var(--night), var(--graphite) 70%);
+  background: var(--bg);
 }
 
 /* The perfboard behind everything. The still is the same 24px pitch in CSS. */
 .hero__field { position: absolute; inset: 0; z-index: 0; }
 .hero__field-still, .hero__field-live { position: absolute; inset: 0; }
 .hero__field-still {
-  background: radial-gradient(circle, #2a3038 1.3px, transparent 1.6px) 0 0 / 24px 24px;
+  background: radial-gradient(circle, #d2d2d2 1.3px, transparent 1.6px) 0 0 / 24px 24px;
   mask: radial-gradient(75% 80% at 50% 50%, #000 40%, transparent 100%);
 }
 
@@ -32,59 +32,39 @@
   position: relative; z-index: 3; justify-self: end;
   font-family: var(--gothic); font-weight: 400; font-synthesis: none;
   font-size: clamp(56px, min(8.2vw, 14.9svh), 150px);
-  line-height: .92; letter-spacing: .005em; color: var(--snow);
+  line-height: .92; letter-spacing: .005em; color: var(--ink);
 }
 .hero-title__visual { display: block; }
-.hero-title__lead { display: block; margin-bottom: .08em; font: 600 .46em/1 var(--sans); letter-spacing: -.035em; color: var(--mist); }
+.hero-title__lead { display: block; margin-bottom: .08em; font: 600 .46em/1 var(--sans); letter-spacing: -.035em; color: var(--fg-soft); }
 .hero-title__main { display: block; }
 .hero-title__part { display: inline-block; }
 @media (min-width: 1000px) {
   .hero-title__main .hero-title__part { display: block; }
 }
-/* Shuffle ships with a pixel font, capitals and a hidden start: none of that here. */
-.hero-title .shuffle-parent { font: inherit; text-transform: none; visibility: visible; line-height: inherit; }
 
 /* The art. Every layer fills the same 954:1800 box. */
 .hero-art { position: relative; margin: 0; height: var(--art-h); aspect-ratio: 954 / 1800; justify-self: center; }
 .hero-art > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-art__silhouette {
-  background: #0b0d10;
-  mask: url("/art/nj-shape.svg") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 24px 40px rgb(0 0 0 / .55));
-}
-.hero-art__board {
-  object-fit: fill;
-  filter: blur(5px) brightness(1.25);
-  mask: url("/art/nj-shape.svg") center / 100% 100% no-repeat;
-}
-/* The still coastline: what prerender, reduced motion and no-WebGL see, and what shows until
-   the live wire draws its first frame. */
+/* The crisp SVG remains visible while the lightweight lightning sleeps. */
 .hero-art__still {
   overflow: visible;
-  fill: none; stroke: #ffd9b3; stroke-width: 1.6px; vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 3px var(--filament)) drop-shadow(0 0 14px rgb(91 103 255 / .6));
-  transition: opacity 600ms ease;
+  fill: #f7f7f7; stroke: var(--ink); stroke-width: 1.2px; vector-effect: non-scaling-stroke;
 }
-.hero-art[data-lit] .hero-art__still { opacity: 0; }
-/* The live wire and cursor glow span the hero. The image and text keep their own layers,
+/* The live wire spans the hero. The artwork and text keep their own layers,
    so the monogram stays crisp and all links remain clickable above the effect. */
 .hero__electric-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .hero-art__mono { overflow: visible; pointer-events: none; z-index: 2; }
 .hero-art__mono text {
   font-family: var(--blackletter); font-size: 318px; letter-spacing: -6px;
-  fill: var(--ink); stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
-  filter: drop-shadow(0 14px 20px rgb(0 0 0 / .6));
+  fill: var(--ink); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
 
 .hero__side { position: relative; z-index: 3; display: grid; gap: 32px; justify-items: start; max-width: 440px; }
-.hero__lede { font-size: clamp(17px, min(1.4vw, 2.3svh), 21px); line-height: 1.55; color: var(--mist); max-width: 22em; }
+.hero__lede { font-size: clamp(17px, min(1.4vw, 2.3svh), 21px); line-height: 1.55; color: var(--fg-soft); max-width: 22em; }
 
-/* The button. Its electric frame overhangs by ~64px; keep room and never clip it. */
-.hero-cta { display: inline-flex; }
-.hero-cta__magnet { display: inline-flex; }
-.hero-cta__frame { display: inline-flex; }
-.electric-border__canvas, .hero-cta canvas { max-width: none; }
-.hero-cta__link:focus-visible { outline: 2px solid var(--snow); outline-offset: 6px; }
+/* A normal link needs no animation library or extra canvas. */
+.hero-cta { display: inline-flex; gap: 18px; }
+.hero-cta__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 
 /* Phones and small tablets: headline, art, intro, one column, left aligned. */
 @media (max-width: 999px) {
@@ -93,6 +73,5 @@
   .hero-title { justify-self: start; font-size: clamp(52px, 14vw, 104px); }
   .hero-art { justify-self: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-cta__link { box-shadow: 0 0 0 1px var(--copper), 0 0 18px rgb(255 184 119 / .35); }
-}
+.hero-art[data-lit] .hero-art__still { stroke: transparent; }
+.hero__field { opacity: .45; }

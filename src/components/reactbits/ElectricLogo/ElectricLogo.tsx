@@ -1,5 +1,6 @@
 // NJ Hackers: separate the artwork anchor and pointer surface from the canvas bounds,
 // so the hero can draw and respond across its full area without moving the logo.
+// Optional frame/pixel limits and idle sleeping retain the original tap pulses at lower cost.
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -25,6 +26,10 @@ export interface ElectricLogoProps {
   anchorRef?: RefObject<HTMLElement | null>;
   /** Optional pointer surface; defaults to the effect's own container. */
   interactionRef?: RefObject<HTMLElement | null>;
+  maxFps?: number;
+  pixelBudget?: number;
+  /** Milliseconds after interaction to sleep; 0 preserves continuous animation. */
+  idleAfter?: number;
   src?: string;
   color?: string;
   glowColor?: string;
@@ -48,7 +53,7 @@ export interface ElectricLogoProps {
   style?: CSSProperties;
 }
 
-type Settings = Required<Omit<ElectricLogoProps, 'src' | 'className' | 'style' | 'onRender' | 'anchorRef' | 'interactionRef'>> &
+type Settings = Required<Omit<ElectricLogoProps, 'src' | 'className' | 'style' | 'onRender' | 'anchorRef' | 'interactionRef' | 'maxFps' | 'pixelBudget' | 'idleAfter'>> &
   Pick<ElectricLogoProps, 'onRender'>;
 
 interface Shape {
@@ -664,6 +669,9 @@ void main() {
 const ElectricLogo = ({
   anchorRef,
   interactionRef,
+  maxFps = 60,
+  pixelBudget = PIXEL_BUDGET,
+  idleAfter = 0,
   src = BOLT,
   color = '#ecc7ff',
   glowColor = '#ad6dff',
@@ -689,6 +697,7 @@ const ElectricLogo = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<Settings | null>(null);
   const shapeRef = useRef<Shape | null>(null);
+  const wakeRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     settingsRef.current = {
@@ -726,7 +735,10 @@ const ElectricLogo = ({
       } catch {
         traced = null;
       }
-      if (traced) shapeRef.current = traced;
+      if (traced) {
+        shapeRef.current = traced;
+        wakeRef.current();
+      }
     };
     image.src = src || BOLT;
     return () => {
@@ -852,6 +864,9 @@ const ElectricLogo = ({
     const anchor = { x: 0, y: 0, width: 1, height: 1 };
     let raf = 0;
     let last = performance.now();
+    let lastDraw = 0;
+    let activeUntil = last + idleAfter;
+    const frameInterval = 1000 / Math.max(1, Math.min(60, maxFps));
     let visible = true;
 
     const load = (slot: Slot, next: Shape) => {
@@ -884,13 +899,17 @@ const ElectricLogo = ({
       Object.assign(anchor, art
         ? { x: art.left - rect.left, y: art.top - rect.top, width: art.width, height: art.height }
         : { x: 0, y: 0, width, height });
-      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(Math.max(1, pixelBudget) / (width * height)));
       renderer.setSize(width, height);
       uniforms.uResolution.value = [width, height];
+      wake();
     };
 
     const frame = (now: number) => {
       raf = 0;
+      if (!visible || document.hidden) { canvas.dataset.animating = 'false'; return; }
+      if (now - lastDraw < frameInterval - 1) { raf = requestAnimationFrame(frame); return; }
+      lastDraw = now;
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
@@ -1037,23 +1056,33 @@ const ElectricLogo = ({
         uniforms.uFill.value = s.fill;
         uniforms.uInk.value = ink;
         renderer.render({ scene: mesh });
+        canvas.dataset.animating = 'true';
+        canvas.dataset.pulses = String(pulses.length);
         s.onRender?.(canvas);
       }
 
-      if (visible) raf = requestAnimationFrame(frame);
+      if (!idleAfter || now < activeUntil || (shapeRef.current && progress < 1) || morph < 1 || pending) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        canvas.dataset.animating = 'false';
+      }
     };
 
     const start = () => {
-      if (raf || !visible) return;
+      if (raf || !visible || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
+    const wake = () => { activeUntil = performance.now() + idleAfter; start(); };
+    const pause = () => { cancelAnimationFrame(raf); raf = 0; canvas.dataset.animating = 'false'; };
+    wakeRef.current = wake;
 
     const onMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
       pointer.over = true;
+      wake();
     };
     const onDown = (e: PointerEvent) => {
       onMove(e);
@@ -1064,20 +1093,25 @@ const ElectricLogo = ({
     };
     const onLeave = () => {
       pointer.over = false;
+      wake();
     };
+    const onUp = (e: PointerEvent) => { if (e.pointerType !== 'mouse') onLeave(); };
+    const onVisibility = () => { if (document.hidden) pause(); else wake(); };
     const interaction = interactionRef?.current ?? container;
     interaction.addEventListener('pointermove', onMove, { passive: true });
     interaction.addEventListener('pointerdown', onDown, { passive: true });
     interaction.addEventListener('pointerleave', onLeave);
     interaction.addEventListener('pointercancel', onLeave);
+    interaction.addEventListener('pointerup', onUp);
     window.addEventListener('blur', onLeave);
+    document.addEventListener('visibilitychange', onVisibility);
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     if (anchorRef?.current) resizeObserver.observe(anchorRef.current);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      start();
+      if (visible) wake(); else pause();
     });
     intersectionObserver.observe(container);
 
@@ -1087,17 +1121,20 @@ const ElectricLogo = ({
     return () => {
       visible = false;
       cancelAnimationFrame(raf);
+      wakeRef.current = () => {};
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       interaction.removeEventListener('pointermove', onMove);
       interaction.removeEventListener('pointerdown', onDown);
       interaction.removeEventListener('pointerleave', onLeave);
       interaction.removeEventListener('pointercancel', onLeave);
+      interaction.removeEventListener('pointerup', onUp);
       window.removeEventListener('blur', onLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
-  }, [anchorRef, interactionRef]);
+  }, [anchorRef, interactionRef, maxFps, pixelBudget, idleAfter]);
 
   return <div ref={containerRef} className={`electric-logo ${className}`.trim()} style={style} />;
 };

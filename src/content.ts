@@ -19,7 +19,7 @@ export const hero = {
   title: "Garden State.",
   lede: "A community for builders in New Jersey. We bring people together to make things, host our own events, and partner with other hackathons.",
   cta: { href: "/get-involved/", label: "Get involved" },
-  art: "New Jersey cut from a photo of a circuit board.",
+  art: "New Jersey outline with the NJ Hackers monogram.",
 };
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];

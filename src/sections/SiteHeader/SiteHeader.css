@@ -1,7 +1,7 @@
 /* The original seal, wordmark and desktop navigation. */
 .site-header {
   position: sticky; top: 0; z-index: 50; height: var(--header);
-  background: var(--graphite); border-bottom: 1px solid var(--line); color: var(--fg);
+  background: var(--bg); border-bottom: 1px solid var(--line); color: var(--fg);
 }
 .site-header__inner {
   display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 100%;
@@ -9,21 +9,26 @@
 }
 .site-header__brand {
   position: relative; z-index: 2; display: inline-flex; flex: none; align-items: center;
-  gap: 12px; min-height: 44px; color: var(--snow); font: 700 18px/1 var(--sans);
+  gap: 12px; min-height: 44px; color: var(--fg); font: 700 18px/1 var(--sans);
   letter-spacing: -.02em; text-decoration: none;
 }
-.site-header__seal { width: 40px; height: 40px; border-radius: 50%; transition: box-shadow 220ms ease; }
+.site-header__seal { width: 40px; height: 40px; border-radius: 50%; filter: grayscale(1); transition: box-shadow 220ms ease; }
 .site-header__brand:hover .site-header__seal {
-  box-shadow: 0 0 0 2px var(--graphite), 0 0 0 3px var(--filament), 0 0 14px 2px rgb(255 184 119 / .3);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent), 0 0 14px 2px rgb(17 17 17 / .12);
 }
 .site-header .site-header__desktop { display: flex; align-items: center; }
-.site-header .pill-nav__item { font-weight: 500; }
-.site-header .pill-nav__dot { box-shadow: 0 0 6px 1px rgb(255 184 119 / .55); }
+/* Native links keep navigation instant, including before hydration. */
+.site-nav ul { display: flex; align-items: center; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #f5f5f5; }
+.site-nav a { position: relative; display: flex; align-items: center; min-height: 40px; padding: 0 17px; border-radius: 999px; color: var(--fg-soft); font-size: 15px; font-weight: 500; text-decoration: none; transition: color 150ms ease, background-color 150ms ease; }
+.site-nav a:hover { color: #fff; background: #111; }
+.site-nav a[aria-current="page"] { color: #111; }
+.site-nav a[aria-current="page"]::after { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: currentColor; left: calc(50% - 2px); bottom: 3px; }
+.site-nav a[aria-current="page"]:hover { color: #fff; }
 
 .site-header__mobile { margin-right: -12px; }
 .site-menu-toggle {
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px;
-  color: var(--snow); font: 500 14px/1 var(--sans); cursor: pointer; list-style: none;
+  color: var(--fg); font: 500 14px/1 var(--sans); cursor: pointer; list-style: none;
 }
 .site-menu-toggle::-webkit-details-marker { display: none; }
 .site-menu-toggle__icon { position: relative; width: 14px; height: 14px; }
@@ -31,17 +36,17 @@
   content: ""; position: absolute; top: 6px; left: 0; width: 14px; height: 1px; background: currentColor;
 }
 .site-menu-toggle__icon::after { transform: rotate(90deg); }
-.site-menu-nojs[open] .site-menu-toggle { color: var(--filament); }
+.site-menu-nojs[open] .site-menu-toggle { color: var(--accent); }
 .site-menu-nojs[open] .site-menu-toggle__icon::after { transform: none; }
 .site-menu-nojs__panel {
   position: absolute; top: 100%; left: 0; right: 0;
-  padding: 16px var(--gutter) 24px; background: var(--graphite); border-bottom: 1px solid var(--line);
+  padding: 16px var(--gutter) 24px; background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .site-menu-nojs__panel a {
   display: flex; align-items: center; min-height: 48px; padding: 8px 0;
-  color: var(--mist); font: 400 17px/1.4 var(--sans); text-decoration: none;
+  color: var(--fg-soft); font: 400 17px/1.4 var(--sans); text-decoration: none;
 }
-.site-menu-nojs__panel a:hover, .site-menu-nojs__panel a[aria-current="page"] { color: var(--filament); }
+.site-menu-nojs__panel a:hover, .site-menu-nojs__panel a[aria-current="page"] { color: var(--accent); }
 @media (max-width: 999.98px) { .site-header .site-header__desktop { display: none; } }
 @media (min-width: 1000px) { .site-header .site-header__mobile { display: none; } }
 @media (max-width: 379.98px) { .site-header__brand { gap: 10px; font-size: 17px; } }

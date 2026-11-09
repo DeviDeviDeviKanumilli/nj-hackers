@@ -1,7 +1,6 @@
 import { SiteHeader } from "./sections/SiteHeader/SiteHeader";
 import { Hero } from "./sections/Hero/Hero";
 import { SiteFooter } from "./sections/SiteFooter/SiteFooter";
-import { GlobalEffects } from "./sections/GlobalEffects/GlobalEffects";
 import { ContentPage } from "./pages/ContentPage";
 import { Photos } from "./pages/Photos";
 import { getPage } from "./pages/routes";
@@ -18,5 +17,5 @@ export default function App({ path = "/" }: { path?: string }) {
       <SiteFooter />
     </div>
   );
-  return page.path === "/" ? <GlobalEffects>{content}</GlobalEffects> : content;
+  return content;
 }
