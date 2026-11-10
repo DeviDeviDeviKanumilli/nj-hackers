@@ -1,12 +1,11 @@
 import { useEffect, useRef } from "react";
 import { nav, site } from "../../content";
-import { MenuFallback } from "./MobileMenu";
 import "./SiteHeader.css";
 
 export function SiteHeader({ activeHref = "" }: { activeHref?: string }) {
   const ref = useRef<HTMLElement>(null);
   // The bar slides away while you scroll down and comes back the moment you scroll up. It stays
-  // put near the top of the page, while the phone menu is open, and while a link in it has focus.
+  // put near the top of the page and while a link in it has focus.
   useEffect(() => {
     const header = ref.current;
     if (!header) return;
@@ -15,7 +14,7 @@ export function SiteHeader({ activeHref = "" }: { activeHref?: string }) {
     const update = () => {
       queued = false;
       const y = window.scrollY;
-      const pinned = y < 120 || !!header.querySelector("details[open]") || header.contains(document.activeElement);
+      const pinned = y < 120 || header.contains(document.activeElement);
       if (pinned || y < last - 4) delete header.dataset.hidden;
       else if (y > last + 4) header.dataset.hidden = "";
       last = y;
@@ -33,8 +32,9 @@ export function SiteHeader({ activeHref = "" }: { activeHref?: string }) {
           <img className="site-header__seal" src="/art/mark-nj-gothic.svg" alt="" width={40} height={40} decoding="async" />
           <span>{site.name}</span>
         </a>
-        <nav className="site-header__desktop site-nav" aria-label="Primary"><ul>{nav.map(({href,label}) => <li key={href}><a href={href} aria-current={href === activeHref ? "page" : undefined}>{label}</a></li>)}</ul></nav>
-        <div className="site-header__mobile"><MenuFallback activeHref={activeHref} /></div>
+        {/* Every link always on show, no menu to open: beside the name on wider screens, on a
+            row of its own under it on phones. */}
+        <nav className="site-header__nav site-nav" aria-label="Primary"><ul>{nav.map(({href,label}) => <li key={href}><a href={href} aria-current={href === activeHref ? "page" : undefined}>{label}</a></li>)}</ul></nav>
       </div>
     </header>
   );
