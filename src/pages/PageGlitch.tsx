@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import "./glitch.css";
+import { blockBurst, stopBlocks } from "./blockGlitch";
 
 // The home page's glitch, brought to the other pages with a misprinted-comic twist: for a few
 // frames, horizontal slices of the title and the art jump sideways while a pink copy and a cyan
@@ -48,9 +49,12 @@ export function GlitchBand({ className, children }: { className: string; childre
     const rand = (min: number, max: number) => min + Math.random() * (max - min);
     const gain = (el: SVGElement) => Number(el.dataset.gain) || 1;
     let frameTimer = 0;
+    // The mascot art breaks into blocks instead of tearing like the title.
+    const blockArt = band.querySelector<HTMLElement>('.page-art__float[data-glitch-style="blocks"]');
 
     const burst = (target: "title" | "art" | "all", frames: number) => {
       window.clearTimeout(frameTimer);
+      if (blockArt && target !== "title") blockBurst(blockArt, full.matches ? 1 : 0.7, frames + 1);
       if (target !== "art") {
         if (band.dataset.pink) delete band.dataset.pink;
         else band.dataset.pink = "1";
@@ -77,7 +81,7 @@ export function GlitchBand({ className, children }: { className: string; childre
     };
 
     const title = band.querySelector("h1");
-    const art = band.querySelector(".page-art img");
+    const art = band.querySelector(".page-art__float");
     const onTitle = () => burst("title", 5);
     const onArt = () => burst("art", 5);
     title?.addEventListener("pointerenter", onTitle);
@@ -92,6 +96,7 @@ export function GlitchBand({ className, children }: { className: string; childre
       art?.removeEventListener("pointerenter", onArt);
       delete band.dataset.glitch;
       delete band.dataset.pink;
+      if (blockArt) stopBlocks(blockArt);
     };
   }, []);
   return (
@@ -107,10 +112,10 @@ export function GlitchBand({ className, children }: { className: string; childre
 }
 
 // Glitches further down the page: every couple of seconds, and every so often while you scroll,
-// one thing on screen (a heading, a step number, an island, a photo) takes a short burst. Scrolling
+// one thing on screen (a heading, a step number, an island) takes a short burst. Scrolling
 // faster makes the tear bigger. It uses its own copy of the filters so it never fights the title band.
 const SPOT_TEXT = ".page-body .page-h2, .role h2, .steps__number, .page-close h2, .faq-aside .page-h2";
-const SPOT_ART = ".item-art, .state-art";
+const SPOT_ART = ".item-art, .state-art, .faq-mascot .page-art__float";
 
 export function SpotGlitch() {
   const ref = useRef<SVGSVGElement>(null);
@@ -145,6 +150,7 @@ export function SpotGlitch() {
       if (!choices.length) return;
       stop();
       const [el, kind] = choices[Math.floor(Math.random() * choices.length)];
+      if (el.dataset.glitchStyle === "blocks") { blockBurst(el, Math.min(strength, 1.6), 5); return; }
       current = el;
       const small = !full.matches;
       let left = 4;

@@ -1,10 +1,28 @@
-import { mission, partners, partnersBand } from "../../content";
+import { mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, type Partner } from "../../content";
 import photos from "../../photos.json";
 import "./HomeBands.css";
 
 const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
 
-// The home page under the landing: what we are for, and who we work with. No effects.
+// A row of logo tiles, each on its logo's own background colour.
+function Logos({ items }: { items: (Partner & { placeholder?: boolean })[] }) {
+  return (
+    <ul className="home-logos">
+      {items.map((item, index) => {
+        if (item.placeholder) return <li key={index} className="is-empty"><span>{item.name}</span></li>;
+        const mark = item.logo
+          ? <img src={item.logo.src} alt={item.name} width={item.logo.width} height={item.logo.height} loading="lazy" decoding="async" />
+          : <span>{item.name}</span>;
+        const square = item.logo && item.logo.width / item.logo.height < 1.4;
+        return <li key={item.name} className={square ? "is-square" : undefined} style={item.tile ? { ["--tile" as string]: item.tile } : undefined}>{item.href ? <a href={item.href} target="_blank" rel="noopener">{mark}</a> : mark}</li>;
+      })}
+    </ul>
+  );
+}
+
+const initials = (name: string) => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+
+// The home page under the landing: what we are for, who we work with, who backs us, and who we are. No effects.
 export function HomeBands() {
   // Two columns of photos for the reel, dealt out alternately so each gets a mix.
   const columns = [photos.filter((_, index) => index % 2 === 0), photos.filter((_, index) => index % 2 === 1)];
@@ -52,23 +70,43 @@ export function HomeBands() {
             <h2 id="partners-heading" className="home-title">{partnersBand.title}</h2>
             <p>{partnersBand.note}</p>
           </div>
-          {partners.length > 0 && (
-            <ul className="home-partners__list">
-              {partners.map((partner) => {
-                const mark = partner.logo
-                  ? <img src={partner.logo.src} alt={partner.name} width={partner.logo.width} height={partner.logo.height} loading="lazy" decoding="async" />
-                  : <span>{partner.name}</span>;
-                const square = partner.logo && partner.logo.width / partner.logo.height < 1.4;
-                return <li key={partner.name} className={square ? "is-square" : undefined} style={partner.tile ? { ["--tile" as string]: partner.tile } : undefined}>{partner.href ? <a href={partner.href} target="_blank" rel="noopener">{mark}</a> : mark}</li>;
-              })}
-            </ul>
-          )}
-          <div className="home-partners__invite">
-            <p>{partnersBand.invite}</p>
-            <a className="button button--blue" href={partnersBand.cta.href}>{partnersBand.cta.label}<Arrow /></a>
-          </div>
+          {partners.length > 0 && <Logos items={partners} />}
         </div>
       </section>
+
+      {sponsors.length > 0 && (
+        <section className="home-band home-sponsors" aria-labelledby="sponsors-heading">
+          <div className="wrap">
+            <div className="home-band__head">
+              <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
+              <p>{sponsorsBand.note}</p>
+            </div>
+            <Logos items={sponsors} />
+          </div>
+        </section>
+      )}
+
+      {team.length > 0 && (
+        <section className="home-band home-team" aria-labelledby="team-heading">
+          <div className="wrap">
+            <div className="home-band__head">
+              <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
+              <p>{teamBand.note}</p>
+            </div>
+            <ul className="home-team__list">
+              {team.map((member, index) => (
+                <li key={index} className={member.placeholder ? "is-empty" : undefined}>
+                  <div className="home-team__photo">
+                    {member.photo ? <img src={member.photo} alt="" width={400} height={400} loading="lazy" decoding="async" /> : <span aria-hidden="true">{member.placeholder ? "" : initials(member.name)}</span>}
+                  </div>
+                  <h3>{member.href ? <a href={member.href} target="_blank" rel="noopener">{member.name}</a> : member.name}</h3>
+                  <p>{member.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </>
   );
 }

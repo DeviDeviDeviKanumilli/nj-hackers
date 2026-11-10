@@ -1,16 +1,77 @@
+import { useEffect, useRef } from "react";
 import { NJ_PATH, NJ_VIEWBOX } from "../sections/Hero/nj-path";
 import { NJ_COUNTIES } from "../sections/Hero/nj-counties";
 
-// Art for the inner pages: a toon-shaded tiny New Jersey and small floating islands, rendered
-// from tools/planet (see tools/planet/planet.js). Decoration, so the images have empty alt text.
-const PLANETS = { build: "planet-hack", plug: "planet-town", ask: "planet-shore" } as const;
+// Art for the inner pages, from tools/planet and tools/mascot. Hackathons and the 404 get the
+// toon-shaded tiny planet; Get involved the floating New Jersey, which glitches in blocks
+// (blockGlitch.ts) rather than tearing. FAQ gets a mascot sticker: a cel-shaded, brush-inked
+// character in front of a tagged poster wall, which turns a little as the page scrolls; the
+// other mascot stands in FAQ's "Still wondering?" column. Decoration, so alt text is empty.
+const WORLD = {
+  build: { name: "planet-hack", height: 939, blocks: false },
+  lost: { name: "planet-shore", height: 939, blocks: false },
+  island: { name: "island-plug", height: 961, blocks: true },
+} as const;
+const MASCOTS = { plug: { height: 1392 }, ask: { height: 1399 } } as const;
+const TURNS = [0, 10, 20, 30, 40];
+export type ArtScene = keyof typeof WORLD | "ask";
 
-export function PageArt({ scene }: { scene: keyof typeof PLANETS }) {
-  const name = PLANETS[scene];
+export function PageArt({ scene }: { scene: ArtScene }) {
+  if (scene === "ask") return <MascotArt scene="ask" />;
+  const { name, height, blocks } = WORLD[scene];
   return (
     <figure className="page-art" aria-hidden="true">
-      <img src={`/art/world/${name}-560.webp`} srcSet={`/art/world/${name}-560.webp 560w, /art/world/${name}-1000.webp 1000w`}
-        sizes="(max-width: 899px) 90vw, 660px" alt="" width={1000} height={939} decoding="async" fetchPriority="high" />
+      {/* The drift lives on this wrapper, so a glitch canvas laid over the picture moves with it. */}
+      <div className="page-art__float" data-glitch-style={blocks ? "blocks" : undefined}>
+        <img src={`/art/world/${name}-560.webp`} srcSet={`/art/world/${name}-560.webp 560w, /art/world/${name}-1000.webp 1000w`}
+          sizes="(max-width: 899px) 90vw, 660px" alt="" width={1000} height={height} decoding="async" fetchPriority="high" />
+      </div>
+    </figure>
+  );
+}
+
+// The mascot turns as you scroll: one held frame at a time, like drawn animation on twos, never a
+// smooth spin. In a title band it turns as the band scrolls away; elsewhere (`inSection`) as the
+// section around it passes up the screen.
+export function MascotArt({ scene, inSection = false, className = "" }: { scene: keyof typeof MASCOTS; inSection?: boolean; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const host = ref.current;
+    if (!host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frames = Array.from(host.querySelectorAll<HTMLImageElement>("img"));
+    let shown = 0, queued = 0;
+    const update = () => {
+      queued = 0;
+      let progress: number;
+      if (inSection) {
+        const box = (host.closest("section, .faq-layout") ?? host).getBoundingClientRect();
+        progress = (window.innerHeight * 0.75 - box.top) / Math.max(300, box.height * 0.8);
+      } else {
+        const band = host.closest("header");
+        progress = Math.max(0, window.scrollY) / Math.max(240, (band?.offsetHeight ?? 600) * 0.75);
+      }
+      const next = Math.min(frames.length - 1, Math.max(0, Math.round(progress * (frames.length - 1))));
+      if (next === shown) return;
+      frames[shown].removeAttribute("data-on");
+      frames[next].setAttribute("data-on", "");
+      shown = next;
+    };
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(queued); };
+  }, [inSection]);
+  const { height } = MASCOTS[scene];
+  return (
+    <figure className={`page-art page-art--mascot ${className}`} aria-hidden="true">
+      <div ref={ref} className="page-art__float" data-glitch-style="blocks">
+        {TURNS.map((turn, i) => (
+          <img key={turn} className="page-art__frame" data-on={i === 0 ? "" : undefined}
+            src={`/art/mascot/${scene}-${turn}-520.webp`} srcSet={`/art/mascot/${scene}-${turn}-520.webp 520w, /art/mascot/${scene}-${turn}-900.webp 900w`}
+            sizes={inSection ? "260px" : "(max-width: 899px) 80vw, 440px"} alt="" width={900} height={height} decoding="async"
+            loading={inSection ? "lazy" : undefined} fetchPriority={inSection ? undefined : i === 0 ? "high" : "low"} />
+        ))}
+      </div>
     </figure>
   );
 }
@@ -25,14 +86,23 @@ export function StateArt() {
   );
 }
 
-const ISLES: Record<string, string> = {
-  "Apps and websites": "laptop", Hardware: "rover", Games: "arcade", "Local fixes": "watertower",
-  Space: "venue", Food: "picnic", Mentors: "mentors", Prizes: "trophy",
+// Hackathons' list sits on the planet's hexagon isles; Get involved's are stickers in the
+// mascot's cel-shaded style (tools/mascot/sticker.js).
+const ICONS: Record<string, { file: string; height: number; blocks?: boolean }> = {
+  "Apps and websites": { file: "world/isle-laptop", height: 426 }, Hardware: { file: "world/isle-rover", height: 426 },
+  Games: { file: "world/isle-arcade", height: 426 }, "Local fixes": { file: "world/isle-watertower", height: 426 },
+  Space: { file: "mascot/icon-venue", height: 394, blocks: true }, Food: { file: "mascot/icon-picnic", height: 394, blocks: true },
+  Mentors: { file: "mascot/icon-mentors", height: 394, blocks: true }, Prizes: { file: "mascot/icon-trophy", height: 394, blocks: true },
 };
 
 export function ItemIcon({ name }: { name: string }) {
-  const isle = ISLES[name];
-  if (!isle) return null;
-  return <img className="item-art" src={`/art/world/isle-${isle}-200.webp`} srcSet={`/art/world/isle-${isle}-200.webp 200w, /art/world/isle-${isle}-400.webp 400w`}
-    sizes="200px" alt="" width={400} height={426} loading="lazy" decoding="async" />;
+  const icon = ICONS[name];
+  if (!icon) return null;
+  const { file, height, blocks } = icon;
+  return (
+    <span className="item-art" data-glitch-style={blocks ? "blocks" : undefined}>
+      <img src={`/art/${file}-200.webp`} srcSet={`/art/${file}-200.webp 200w, /art/${file}-400.webp 400w`}
+        sizes="200px" alt="" width={400} height={height} loading="lazy" decoding="async" />
+    </span>
+  );
 }

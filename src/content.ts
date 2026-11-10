@@ -16,9 +16,9 @@ export const nav = [
   // The home page is the About page: this link goes to its mission section.
   { href: "/#mission", label: "About" },
   { href: "/hackathons/", label: "Hackathons" },
-  { href: "/photos/", label: "Gallery" },
   { href: "/get-involved/", label: "Get involved" },
   { href: "/faq/", label: "FAQ" },
+  { href: "/photos/", label: "Gallery" },
 ] as const;
 
 export const hero = {
@@ -54,9 +54,31 @@ export const partners: Partner[] = [
 export const partnersBand = {
   title: "Our partners",
   note: "We partner with other hackathons and organizations to bring our community together around more chances to build.",
-  invite: "Organizing a hackathon, or want to support one? Work with us.",
-  cta: { href: "/get-involved/#partners", label: "Partner with us" },
 };
+
+// PLACEHOLDER: no sponsors have been named yet. Replace with the real ones (same shape as
+// partners, logos in public/partners/) before deploying; `placeholder` entries render as empty slots.
+export const sponsorsBand = {
+  title: "Our sponsors",
+  note: "The organizations that make our events possible, with space, food, equipment, prizes, and funding.",
+};
+export const sponsors: (Partner & { placeholder?: boolean })[] = [
+  { name: "Sponsor", placeholder: true },
+  { name: "Sponsor", placeholder: true },
+  { name: "Sponsor", placeholder: true },
+  { name: "Sponsor", placeholder: true },
+];
+
+// PLACEHOLDER: the team hasn't been named yet. Replace with real names, roles and photos
+// (public/team/, square, at least 400px) before deploying.
+export type Member = { name: string; role: string; photo?: string; href?: string; placeholder?: boolean };
+export const teamBand = { title: "Our team", note: "The people who run NJ Hackers and its events." };
+export const team: Member[] = [
+  { name: "Name", role: "Role", placeholder: true },
+  { name: "Name", role: "Role", placeholder: true },
+  { name: "Name", role: "Role", placeholder: true },
+  { name: "Name", role: "Role", placeholder: true },
+];
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];
 

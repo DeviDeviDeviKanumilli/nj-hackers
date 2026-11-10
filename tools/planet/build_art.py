@@ -1,7 +1,8 @@
 """Turns the raw planet renders into the site's comic-print art.
 
-    node tools/planet/render.cjs <raw> 0,120,240 laptop,rover,arcade,waterTower,venue,picnic,mentors,trophy
-    python3 tools/planet/build_art.py <raw>          (needs Pillow and numpy)
+    node tools/planet/render.cjs <raw> 0,240 laptop,rover,arcade,waterTower
+    node tools/planet/render.cjs <raw> plug "" island
+    python3 tools/planet/build_art.py <raw>          (needs Pillow, numpy and scipy)
 
 Each picture comes with a lighting-only mask (every surface white), so the shading goes exactly
 where the light falls off, the way a comic colourist would put it:
@@ -24,9 +25,8 @@ CYAN = np.array([0, 183, 235], float)
 INK = np.array([38, 22, 82], float)      # deep violet ink for dots and hatching
 COOL = np.array([118, 104, 214], float)  # the colour shadows lean toward
 
-PLANETS = {"planet-hack": "0", "planet-town": "120", "planet-shore": "240"}
-ISLES = {"laptop": "laptop", "rover": "rover", "arcade": "arcade", "watertower": "waterTower",
-         "venue": "venue", "picnic": "picnic", "mentors": "mentors", "trophy": "trophy"}
+PLANETS = {"planet-hack": "0", "planet-shore": "240"}
+ISLES = {"laptop": "laptop", "rover": "rover", "arcade": "arcade", "watertower": "waterTower"}
 
 
 def load(name):
@@ -103,14 +103,15 @@ def union_box(images, pad):
     return max(x0, 0), max(y0, 0), x1, y1
 
 
-def build(group, big, small, pitch, slip):
+def build(group, big, small, pitch, slip, joint=True):
     if not all((RAW / f"{src}.png").exists() for src in group.values()):
         print("skipping", next(iter(group)), "(no renders)")
         return
     done = {name: comic(load(src), load(f"{src}-mask"), pitch, slip) for name, src in group.items()}
+    # Joint groups share one crop, so their pictures come out the same size; others are cropped alone.
     box = union_box(list(done.values()), 6)
     for name, arr in done.items():
-        img = Image.fromarray(arr, "RGBA").crop(box)
+        img = Image.fromarray(arr, "RGBA").crop(box if joint else union_box([arr], 6))
         for size in (big, small):
             out = img.resize((size, round(img.height * size / img.width)), Image.LANCZOS)
             out.save(OUT / f"{name}-{size}.webp", "WEBP", quality=88, method=6)
@@ -119,3 +120,6 @@ def build(group, big, small, pitch, slip):
 
 build({k: f"planet-{v}" for k, v in PLANETS.items()}, 1000, 560, pitch=8.5, slip=4)
 build({f"isle-{k}": f"isle-{v}" for k, v in ISLES.items()}, 400, 200, pitch=10, slip=5)
+# The floating New Jersey, for Get involved.
+build({"island-plug": "island-plug"}, 1000, 560, pitch=8.5, slip=4, joint=False)
+

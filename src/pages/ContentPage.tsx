@@ -1,5 +1,5 @@
 import { faq, getInvolved, howItWorks, links } from "../content";
-import { ItemIcon, PageArt, StateArt } from "./PageArt";
+import { ItemIcon, MascotArt, PageArt, StateArt, type ArtScene } from "./PageArt";
 import { GlitchBand, SpotGlitch } from "./PageGlitch";
 import { useReveal } from "./useReveal";
 import type { Page } from "./routes";
@@ -45,7 +45,7 @@ function PageClose({ id, title, note, status, action }: { id: string; title: str
   );
 }
 
-const HERO_ART: Record<string, "build" | "plug" | "ask"> = { "/hackathons/": "build", "/get-involved/": "plug", "/faq/": "ask" };
+const HERO_ART: Record<string, ArtScene> = { "/hackathons/": "build", "/get-involved/": "island", "/faq/": "ask" };
 
 export function ContentPage({ page }: { page: Page }) {
   const isHackathons = page.path === "/hackathons/";
@@ -55,7 +55,7 @@ export function ContentPage({ page }: { page: Page }) {
   const intro = isHackathons ? howItWorks.note : isInvolved ? getInvolved.note : isFaq ? "A few things to know before your first hackathon." : "This page doesn’t exist. There’s plenty to build back home.";
   const isMissing = !isHackathons && !isInvolved && !isFaq;
   // The 404 gets the shore planet, lighthouse and all, for anyone who has lost their way.
-  const heroArt = HERO_ART[page.path] ?? (isMissing ? "ask" : undefined);
+  const heroArt = HERO_ART[page.path] ?? (isMissing ? "lost" : undefined);
   const revealRef = useReveal<HTMLElement>();
   const comeBuild = <PageClose id="come-build" title="Come build with us." note={getInvolved.note} action={{ href: "/get-involved/", label: "Get involved" }} />;
 
@@ -130,6 +130,7 @@ export function ContentPage({ page }: { page: Page }) {
             <h2 className="page-h2">Still wondering?</h2>
             <p>{faq.note}</p>
             <PageLink href={`mailto:${links.email}?subject=${encodeURIComponent("A question for NJ Hackers")}`}>Ask us directly</PageLink>
+            <MascotArt scene="plug" inSection className="faq-mascot" />
           </aside>
           <section className="questions" aria-label="Frequently asked questions">
             {faq.items.map((item, index) => <details key={item.q} className="question" style={{ ["--h" as string]: Math.round((index * 330) / faq.items.length) }}>
