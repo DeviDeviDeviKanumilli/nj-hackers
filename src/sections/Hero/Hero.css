@@ -10,6 +10,16 @@
   background: var(--bg);
 }
 
+/* The foot of the hero melts into the grey mission band below: no hard line between them.
+   Eased in several stops so the start of the fade is invisible. */
+.hero::after {
+  content: ""; position: absolute; inset: auto 0 0; z-index: 0; pointer-events: none;
+  height: clamp(140px, 30svh, 300px);
+  background: linear-gradient(to bottom,
+    rgb(224 224 224 / 0) 0%, rgb(224 224 224 / .08) 22%, rgb(224 224 224 / .3) 48%,
+    rgb(224 224 224 / .68) 76%, #e0e0e0 100%);
+}
+
 /* The perfboard behind everything. The still is the same 24px pitch in CSS. */
 .hero__field { position: absolute; inset: 0; z-index: 0; }
 .hero__field-still, .hero__field-live { position: absolute; inset: 0; }

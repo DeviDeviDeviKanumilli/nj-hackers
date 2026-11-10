@@ -15,7 +15,6 @@ SELECTED = [
     ("oct24-03-IMG_9409.png", "A team presenting its project at a podium.", "Sharing what we made."),
     ("oct21-a-07-IMG_0129.jpg", "Builders working at computers around a shared table.", "A table full of ideas."),
     ("nov02-03-IMG_8369.jpg", "A four-legged robot on the floor at an event.", "Things that move."),
-    ("nov02-02-IMG_8620.png", "Community members presenting to a room of people.", "Learning from each other."),
     ("nov02-05-IMG_7852.jpg", "A group posing together in a classroom.", "Good company."),
     ("nov02-06-IMG_7847.jpg", "A laptop showing code beside markers in a classroom.", "Work in progress."),
     ("IMG_8615.png", "Two community members outside a theater with an innovation event on its marquee.", "Out in the community."),
@@ -25,6 +24,16 @@ SELECTED = [
     ("nov02-04-IMG_3563.jpg", "A community member sitting across a chessboard.", "Between builds."),
     ("oct24-08-IMG_5819.png", "Event participants posing with a certificate.", "Something to take home."),
     ("oct24-07-IMG_8023.jpg", "A community member taking a break at a table during an event.", "A moment to recharge."),
+    ("nov09-30.png", "A small rover with yellow wheels beside its 3D model on a laptop and a radio controller.", "From model to rover."),
+    ("nov09-33.png", "Hands holding a small ring-framed drone with blue propellers.", "Built by hand."),
+    ("nov09-37.png", "A 3D printer on a table between laptops showing a team's project.", "The demo table."),
+    ("nov09-36.png", "Three participants sitting with laptops in a dim hallway.", "Hallway hacking."),
+    ("nov09-35.png", "A small room with a whiteboard of plans, a table of drinks, and someone filming on a phone.", "The plan is on the board."),
+    ("nov09-39.png", "A chalkboard reading \u201cAI as a solution to ATC shortages and the future of AI in ATC\u201d under a projector screen.", "Tonight\u2019s talk."),
+    ("nov09-28.png", "Two builders in gloves working on parts on the pavement at night, seen from above.", "Hands on."),
+    ("nov09-26.png", "A builder in a respirator and gloves in a parking lot at night, with materials laid out on the ground.", "Late-night build."),
+    ("nov09-24.png", "Two builders in a respirator and a face mask taking a selfie outdoors at night.", "Safety first."),
+    ("nov09-27.png", "A builder in a face mask taking a selfie while a teammate works on the ground behind.", "Working after dark."),
 ]
 photos = []
 for index, (name, alt, caption) in enumerate(SELECTED, 1):

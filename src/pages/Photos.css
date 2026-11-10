@@ -1,32 +1,61 @@
-.photo { margin: 0 0 32px; break-inside: avoid; }
-.photo a { display: block; background: var(--surface); }
-.photo a:focus-visible { outline-offset: 6px; }
-.photo img { width: 100%; height: auto; }
-.photo figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 12px; color: var(--fg-soft); font-size: 13px; }
-.photo__index { color: var(--muted); font: 400 11px/1.5 var(--mono); }
-.photo--featured { margin-bottom: 64px; }
-.photo-section-label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 32px; padding-top: 28px; margin-bottom: 32px; border-top: 1px solid var(--line); }
-.photo-section-label p { color: var(--muted); font-size: 13px; }
-.photo-grid { columns: 2; column-gap: 28px; }
-.photo-credit { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 20px; color: var(--muted); font-size: 13px; }
-.photo-viewer {
-  width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px;
-  border: 0; color: var(--fg); background: var(--bg); overflow: auto;
+/* Photos: a wide gallery of justified rows, and a dark viewer that opens over it. */
+.photos-page { max-width: 1640px; margin-inline: auto; padding: clamp(48px, 7vw, 96px) clamp(12px, 2.4vw, 40px) clamp(72px, 10vw, 128px); }
+.gallery-head { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 20px 64px; align-items: end; max-width: var(--wide); margin: 0 auto clamp(32px, 5vw, 64px); padding-inline: clamp(8px, 1.6vw, 16px); }
+.gallery-head h1 { font: 400 clamp(52px, 8vw, 112px)/.92 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
+.gallery-head p { color: var(--fg-soft); line-height: 1.65; }
+.gallery-head .gallery-head__count { margin-top: 12px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* Each item grows in proportion to its aspect ratio (--r), so a row's photos share one height
+   and together fill the width. The trailing spacer keeps the last row from stretching. */
+.gallery { --row: clamp(200px, 21vw, 340px); --gap: clamp(4px, .6vw, 10px); display: flex; flex-wrap: wrap; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.gallery li { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row)); aspect-ratio: var(--r); min-width: 0; }
+.gallery::after { content: ""; flex: 100000 1 0; }
+.gallery a { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: var(--surface); }
+.gallery a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; z-index: 1; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out), filter 300ms ease; }
+.gallery__caption {
+  position: absolute; inset: auto 0 0; padding: 48px 16px 14px; color: #fff; font-size: 14px; font-weight: 500;
+  background: linear-gradient(to top, rgb(0 0 0 / .72), rgb(0 0 0 / 0)); opacity: 0; transform: translateY(6px);
+  transition: opacity 220ms ease, transform 320ms var(--ease-out); pointer-events: none;
 }
-.photo-viewer::backdrop { background: var(--bg); }
-.photo-viewer__inner { display: flex; flex-direction: column; gap: 20px; min-height: 100%; max-width: 1480px; margin: auto; }
-.photo-viewer__header, .photo-viewer__nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
-.photo-viewer__header p { color: var(--fg-soft); }
-.photo-viewer button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 80px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); color: var(--fg); background: transparent; font: 400 14px/1.4 var(--sans); cursor: pointer; }
-.photo-viewer button:hover { border-color: var(--muted); }
-.photo-viewer button:disabled { opacity: .35; cursor: default; }
-.photo-viewer__header button span { font-size: 22px; }
-.photo-viewer__image { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 200px); object-fit: contain; margin: auto; }
-.photo-viewer__nav { color: var(--muted); }
+@media (hover: hover) {
+  .gallery a:hover img { transform: scale(1.04); }
+  .gallery a:hover .gallery__caption { opacity: 1; transform: none; }
+  /* The rest of the wall dims slightly, so the photo under the pointer stands out. */
+  .gallery:has(a:hover) a:not(:hover) img { filter: brightness(.82); }
+}
+.gallery a:focus-visible .gallery__caption { opacity: 1; transform: none; }
+.gallery-credit { max-width: var(--wide); margin: 32px auto 0; padding-inline: clamp(8px, 1.6vw, 16px); color: var(--muted); font-size: 13px; }
+
+/* Viewer: the photo alone on near-black, arrows either side, caption under it. */
+.photo-viewer {
+  width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(12px, 2vw, 24px);
+  border: 0; color: #fff; background: #0c0c0c; overflow: hidden;
+}
+.photo-viewer::backdrop { background: #0c0c0c; }
+.photo-viewer[open] { animation: viewer-in 220ms ease both; }
+@keyframes viewer-in { from { opacity: 0; } }
+.photo-viewer__inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; height: 100%; }
+.photo-viewer__header { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #a8a8a8; font-size: 14px; font-variant-numeric: tabular-nums; }
+.photo-viewer button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 48px; min-height: 48px; padding: 8px 14px; border: 1px solid rgb(255 255 255 / .22); border-radius: 0; color: #fff; background: transparent; font: 500 14px/1.4 var(--sans); cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.photo-viewer button:hover:not(:disabled) { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .5); }
+.photo-viewer button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.photo-viewer button:disabled { opacity: .25; cursor: default; }
+.photo-viewer__header button span { font-size: 22px; line-height: 1; }
+.photo-viewer__stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(8px, 2vw, 28px); min-height: 0; }
+.photo-viewer__arrow { height: 64px; }
+.photo-viewer__image { display: block; width: auto; max-width: 100%; height: auto; max-height: 100%; min-height: 0; object-fit: contain; margin: auto; animation: viewer-in 260ms ease both; }
+.photo-viewer__caption { min-height: 24px; text-align: center; color: #d6d6d6; font-size: 15px; }
 @media (max-width: 650px) {
-  .photo-grid { columns: 1; }
-  .photo--featured { margin-bottom: 40px; }
-  .photo-viewer { padding: 16px; }
-  .photo-viewer__header { align-items: flex-start; }
-  .photo-viewer__header p { padding-top: 8px; }
+  .gallery { --row: 150px; }
+  .gallery-head { grid-template-columns: 1fr; }
+  /* Arrows move under the photo so it can use the full width. */
+  .photo-viewer__stage { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .photo-viewer__image { grid-column: 1 / -1; grid-row: 1; }
+  .photo-viewer__arrow { grid-row: 2; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery img, .gallery__caption { transition: none; }
+  .gallery a:hover img { transform: none; }
+  .photo-viewer[open], .photo-viewer__image { animation: none; }
 }

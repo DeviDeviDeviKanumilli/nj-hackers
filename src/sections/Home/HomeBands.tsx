@@ -6,29 +6,43 @@ const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 
 
 // The home page under the landing: what we are for, and who we work with. No effects.
 export function HomeBands() {
-  const photo = photos.find((item) => item.id === "community-01")!;
+  // Two columns of photos for the reel, dealt out alternately so each gets a mix.
+  const columns = [photos.filter((_, index) => index % 2 === 0), photos.filter((_, index) => index % 2 === 1)];
   return (
     <>
-      <section className="home-band home-mission" aria-labelledby="mission-heading">
-        <div className="wrap">
-          <div className="home-mission__top">
-            <div>
-              <h2 id="mission-heading" className="home-title">{mission.title}</h2>
-              <p className="home-mission__statement">{mission.statement}</p>
-              <a className="home-link" href={mission.link.href}>{mission.link.label} <Arrow /></a>
+      <section id="mission" className="home-band home-mission" aria-labelledby="mission-heading">
+        <div className="wrap home-mission__grid">
+          <div className="home-mission__text">
+            <h2 id="mission-heading" className="home-title">{mission.title}</h2>
+            <p className="home-mission__statement">{mission.statement}</p>
+            <ul className="home-mission__points">
+              {mission.points.map((point) => (
+                <li key={point.title}>
+                  <h3>{point.title}</h3>
+                  <p>{point.body}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="home-mission__links">
+              <a className="home-link" href="/photos/">See all the photos <Arrow /></a>
             </div>
-            <figure className="home-mission__photo">
-              <img src={photo.src} srcSet={photo.srcSet} sizes="(max-width: 999px) 92vw, 520px" alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-            </figure>
           </div>
-          <ul className="home-mission__points">
-            {mission.points.map((point) => (
-              <li key={point.title}>
-                <h3>{point.title}</h3>
-                <p>{point.body}</p>
-              </li>
+          {/* Two columns of photos drifting in opposite directions. Each column holds its photos
+              twice so the loop is seamless; the second copy is hidden from screen readers. */}
+          <a className="home-reel" href="/photos/" aria-label="See all the photos">
+            {columns.map((column, side) => (
+              <div className="home-reel__col" data-dir={side === 0 ? "up" : "down"} key={side}>
+                {[0, 1].map((copy) => (
+                  <div className="home-reel__set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                    {column.map((item) => (
+                      <img key={item.id} src={item.src} srcSet={item.srcSet} sizes="(max-width: 999px) 46vw, 300px" alt={copy === 0 ? item.alt : ""}
+                        width={item.width} height={item.height} loading="lazy" decoding="async" />
+                    ))}
+                  </div>
+                ))}
+              </div>
             ))}
-          </ul>
+          </a>
         </div>
       </section>
 

@@ -13,7 +13,8 @@ export const links = {
 };
 
 export const nav = [
-  { href: "/about/", label: "About" },
+  // The home page is the About page: this link goes to its mission section.
+  { href: "/#mission", label: "About" },
   { href: "/hackathons/", label: "Hackathons" },
   { href: "/photos/", label: "Photos" },
   { href: "/get-involved/", label: "Get involved" },
@@ -38,7 +39,6 @@ export const mission = {
     { title: "Host our own events", body: "Events in New Jersey for builders of all kinds, including people who are just starting out." },
     { title: "Partner with other hackathons", body: "We work with other organizers so our community has more chances to build." },
   ],
-  link: { href: "/about/", label: "About NJ Hackers" },
 };
 
 export type Partner = { name: string; href?: string; logo?: { src: string; width: number; height: number } };

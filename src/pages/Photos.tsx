@@ -41,40 +41,46 @@ export function Photos() {
     if (event.key === "ArrowLeft") { event.preventDefault(); setActive(Math.max(0, active - 1)); }
   };
 
-  const photo = (index: number, featured = false) => {
-    const item = photos[index];
-    return (
-      <figure className={featured ? "photo photo--featured" : "photo"} key={item.id}>
-        <a href={item.large} onClick={(event) => open(event, index)} aria-label={`View photo: ${item.alt}`}>
-          <img src={item.src} srcSet={item.srcSet} sizes={featured ? "(max-width: 1080px) 92vw, 968px" : "(max-width: 650px) 90vw, (max-width: 1080px) 44vw, 472px"}
-            alt={item.alt} width={item.width} height={item.height} loading={featured ? "eager" : "lazy"} decoding="async" />
-        </a>
-        <figcaption><span>{item.caption}</span><span className="photo__index">{String(index + 1).padStart(2, "0")}</span></figcaption>
-      </figure>
-    );
-  };
+  const Chevron = ({ flip = false }: { flip?: boolean }) => (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" style={flip ? { transform: "scaleX(-1)" } : undefined}><path d="M6 3l5 5-5 5" /></svg>
+  );
 
   return (
-    <article className="content-page photos-page">
-      <header className="page-intro">
+    <article className="photos-page">
+      <header className="gallery-head">
         <h1>Made together.</h1>
-        <p className="page-intro__note">A few moments from our community. Projects, presentations, and the people we meet along the way.</p>
+        <div>
+          <p>A few moments from our community. Projects, presentations, and the people we meet along the way.</p>
+          <p className="gallery-head__count">{photos.length} photos</p>
+        </div>
       </header>
-      {photo(0, true)}
-      <div className="photo-section-label"><h2>From the community</h2><p>At events, at hackathons, and in between.</p></div>
-      <div className="photo-grid">{photos.slice(1).map((_, index) => photo(index + 1))}</div>
-      <p className="photo-credit">Photos shared by the NJ Hackers community.</p>
+      {/* Justified rows: every photo keeps its own shape, and each row fills the width at one height. */}
+      <ul className="gallery">
+        {photos.map((item, index) => (
+          <li key={item.id} style={{ ["--r" as string]: (item.width / item.height).toFixed(4) }}>
+            <a href={item.large} onClick={(event) => open(event, index)} aria-label={`View photo: ${item.alt}`}>
+              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 650px) 60vw, (max-width: 1200px) 40vw, 480px"
+                alt={item.alt} width={item.width} height={item.height} loading={index < 6 ? "eager" : "lazy"} decoding="async" />
+              <span className="gallery__caption" aria-hidden="true">{item.caption}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="gallery-credit">Photos shared by the NJ Hackers community.</p>
 
       <dialog ref={dialog} className="photo-viewer" aria-label="Community photo viewer" onClose={() => setActive(null)} onCancel={() => setActive(null)} onKeyDown={keyDown}
         onClick={(event) => { if (event.target === event.currentTarget) setActive(null); }}>
         {selected && <div className="photo-viewer__inner">
-          <header className="photo-viewer__header"><p>{selected.caption}</p><button type="button" autoFocus onClick={() => setActive(null)} aria-label="Close photo">Close <span aria-hidden="true">×</span></button></header>
-          <img key={selected.id} className="photo-viewer__image" src={selected.large} alt={selected.alt} width={selected.width} height={selected.height} />
-          <div className="photo-viewer__nav">
-            <button type="button" disabled={active === 0} onClick={() => setActive(Math.max(0, active! - 1))}>Previous</button>
+          <header className="photo-viewer__header">
             <p aria-live="polite">{active! + 1} / {photos.length}</p>
-            <button type="button" disabled={active === photos.length - 1} onClick={() => setActive(Math.min(photos.length - 1, active! + 1))}>Next</button>
+            <button type="button" autoFocus onClick={() => setActive(null)} aria-label="Close photo">Close <span aria-hidden="true">×</span></button>
+          </header>
+          <div className="photo-viewer__stage">
+            <button type="button" className="photo-viewer__arrow" disabled={active === 0} onClick={() => setActive(Math.max(0, active! - 1))} aria-label="Previous photo"><Chevron flip /></button>
+            <img key={selected.id} className="photo-viewer__image" src={selected.large} alt={selected.alt} width={selected.width} height={selected.height} />
+            <button type="button" className="photo-viewer__arrow" disabled={active === photos.length - 1} onClick={() => setActive(Math.min(photos.length - 1, active! + 1))} aria-label="Next photo"><Chevron /></button>
           </div>
+          <p className="photo-viewer__caption">{selected.caption}</p>
         </div>}
       </dialog>
     </article>

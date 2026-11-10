@@ -1,7 +1,9 @@
+/* Dark grey on every page. On the home page it follows the dark partners band, so a faint
+   rule keeps the two apart. */
 .site-footer {
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--fg-soft);
+  border-top: 1px solid rgb(255 255 255 / .18);
+  background: var(--slate);
+  color: #c6c6c6;
   font-size: 13px;
 }
 .site-footer__inner {
@@ -9,9 +11,12 @@
   gap: 8px 28px; max-width: var(--wide); min-height: 88px; margin-inline: auto;
   padding: 20px var(--gutter);
 }
-.site-footer p span { margin-inline: 10px; color: var(--muted); }
+.site-footer p span { margin-inline: 10px; color: #a0a0a0; }
 .site-footer a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
-.site-footer a:hover { color: var(--fg); }
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: var(--pink); }
+.site-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.site-footer ::selection { background: var(--pink); color: var(--ink); }
 @media (max-width: 600px) {
   .site-footer__inner { padding-block: 20px; gap: 0; flex-direction: column; align-items: flex-start; }
 }
