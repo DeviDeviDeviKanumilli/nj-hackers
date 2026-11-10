@@ -48,7 +48,6 @@ export type Partner = { name: string; href?: string; tile?: string; logo?: { src
 export const partners: Partner[] = [
   { name: "CodePatch STEM", href: "https://codepatchstem.org/", tile: "#07051a", logo: { src: "/partners/codepatch-stem.webp", width: 649, height: 120 } },
   { name: "Minorities in STEM", href: "https://minoritiesinstem.org/", tile: "#f8f7f0", logo: { src: "/partners/minorities-in-stem.webp", width: 319, height: 320 } },
-  { name: "Velvt", href: "https://getvelvt.com/", tile: "#ffffff", logo: { src: "/partners/velvt.webp", width: 256, height: 120 } },
 ];
 
 export const partnersBand = {
@@ -63,7 +62,7 @@ export const sponsorsBand = {
   note: "The organizations that make our events possible, with space, food, equipment, prizes, and funding.",
 };
 export const sponsors: (Partner & { placeholder?: boolean })[] = [
-  { name: "Sponsor", placeholder: true },
+  { name: "Velvt", href: "https://getvelvt.com/", tile: "#ffffff", logo: { src: "/partners/velvt.webp", width: 256, height: 120 } },
   { name: "Sponsor", placeholder: true },
   { name: "Sponsor", placeholder: true },
   { name: "Sponsor", placeholder: true },
