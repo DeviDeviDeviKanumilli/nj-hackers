@@ -10,7 +10,7 @@ export function PageArt({ scene }: { scene: keyof typeof PLANETS }) {
   return (
     <figure className="page-art" aria-hidden="true">
       <img src={`/art/world/${name}-560.webp`} srcSet={`/art/world/${name}-560.webp 560w, /art/world/${name}-1000.webp 1000w`}
-        sizes="(max-width: 899px) 90vw, 660px" alt="" width={1000} height={928} decoding="async" fetchPriority="high" />
+        sizes="(max-width: 899px) 90vw, 660px" alt="" width={1000} height={929} decoding="async" fetchPriority="high" />
     </figure>
   );
 }
@@ -20,7 +20,7 @@ export function StateArt() {
   return (
     <svg className="state-art" viewBox={NJ_VIEWBOX} aria-hidden="true" focusable="false" fill="none" strokeLinejoin="round">
       <g stroke="rgb(255 255 255 / .22)" strokeWidth="2">{NJ_COUNTIES.map((county) => <path key={county.name} d={county.d} />)}</g>
-      <path d={NJ_PATH} stroke="#fff" strokeWidth="5" />
+      <path d={NJ_PATH} stroke="#fff" strokeWidth="5" pathLength={1} />
     </svg>
   );
 }
@@ -34,5 +34,5 @@ export function ItemIcon({ name }: { name: string }) {
   const isle = ISLES[name];
   if (!isle) return null;
   return <img className="item-art" src={`/art/world/isle-${isle}-200.webp`} srcSet={`/art/world/isle-${isle}-200.webp 200w, /art/world/isle-${isle}-400.webp 400w`}
-    sizes="200px" alt="" width={400} height={431} loading="lazy" decoding="async" />;
+    sizes="200px" alt="" width={400} height={426} loading="lazy" decoding="async" />;
 }

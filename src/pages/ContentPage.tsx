@@ -1,5 +1,7 @@
 import { faq, getInvolved, howItWorks, links } from "../content";
 import { ItemIcon, PageArt, StateArt } from "./PageArt";
+import { GlitchBand, SpotGlitch } from "./PageGlitch";
+import { useReveal } from "./useReveal";
 import type { Page } from "./routes";
 import "./pages.css";
 
@@ -52,11 +54,13 @@ export function ContentPage({ page }: { page: Page }) {
   const heading = isHackathons ? "What is a hackathon?" : isInvolved ? "Make it happen." : isFaq ? "Good questions." : "Lost your way?";
   const intro = isHackathons ? howItWorks.note : isInvolved ? getInvolved.note : isFaq ? "A few things to know before your first hackathon." : "This page doesn’t exist. There’s plenty to build back home.";
   const heroArt = HERO_ART[page.path];
+  const revealRef = useReveal<HTMLElement>();
   const comeBuild = <PageClose id="come-build" title="Come build with us." note={getInvolved.note} action={{ href: "/get-involved/", label: "Get involved" }} />;
 
   return (
-    <article className="inner-page">
-      <header className="page-hero">
+    <article ref={revealRef} className="inner-page">
+      <SpotGlitch />
+      <GlitchBand className="page-hero">
         <div className={heroArt ? "wrap page-hero__grid" : "wrap"}>
           <div>
             <h1>{heading}</h1>
@@ -65,7 +69,7 @@ export function ContentPage({ page }: { page: Page }) {
           </div>
           {heroArt && <PageArt scene={heroArt} />}
         </div>
-      </header>
+      </GlitchBand>
 
       {isHackathons && <>
         <div className="wrap page-body">

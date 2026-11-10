@@ -550,5 +550,15 @@ if (VIGNETTE) {
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 40 }); sun.shadow.camera.updateProjectionMatrix();
   lineMat.linewidth = 2.6;
 }
+// ?mask=1 renders lighting only: every surface white, outlines white, so the picture is just the
+// toon light bands and cast shadows. tools/planet/build_art.py uses it to place comic shading.
+if (params.get("mask")) {
+  const white = new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: gradient });
+  const flat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide });
+  scene.traverse((o) => {
+    if (o.isLineSegments2 || o.material?.isLineMaterial) o.material = new LineMaterial({ color: 0xffffff, linewidth: lineMat.linewidth, resolution: new THREE.Vector2(SIZE, SIZE) });
+    else if (o.isMesh) o.material = o.material?.side === THREE.BackSide || o.material?.isMeshBasicMaterial ? flat : white;
+  });
+}
 renderer.render(scene, camera);
 window.__done = true;

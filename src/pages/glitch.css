@@ -1,0 +1,14 @@
+/* Glitch bursts on the inner pages' title bands (see PageGlitch.tsx). The filter is attached only
+   for a few frames at a time. */
+.glitch-defs { position: absolute; width: 0; height: 0; }
+.glitch-band:is([data-glitch="title"], [data-glitch="all"]) h1 { filter: url(#page-glitch); }
+.glitch-band[data-pink]:is([data-glitch="title"], [data-glitch="all"]) h1 { filter: url(#page-glitch-pink); }
+.glitch-band:is([data-glitch="art"], [data-glitch="all"]) .page-art img { filter: url(#page-glitch-art); }
+/* Each burst on the title flips it between black and pink, as on the home page. */
+.glitch-band h1 { transition: color 0s; }
+.glitch-band[data-pink] h1 { color: var(--pink); }
+/* The art floats "on twos", a held frame at a time like hand-drawn animation, not a smooth slide. */
+.glitch-band .page-art img { animation-timing-function: steps(54, end); }
+/* Spot glitches further down the page (SpotGlitch in PageGlitch.tsx). */
+[data-glitching="text"] { filter: url(#spot-glitch); }
+[data-glitching="art"] { filter: url(#spot-glitch-art); }

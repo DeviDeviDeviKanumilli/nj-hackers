@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type KeyboardEvent } from "react";
+import { GlitchBand, SpotGlitch } from "./PageGlitch";
+import { useReveal } from "./useReveal";
 import photos from "../photos.json";
 import "./pages.css";
 import "./Photos.css";
@@ -12,6 +14,7 @@ function tileSize(item: { width: number; height: number }, index: number) {
 }
 
 export function Photos() {
+  const revealRef = useReveal<HTMLElement>();
   const [active, setActive] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const selected = active === null ? null : photos[active];
@@ -54,14 +57,15 @@ export function Photos() {
   );
 
   return (
-    <article className="photos-page">
-      <header className="gallery-head">
-        <h1>Made together.</h1>
+    <article ref={revealRef} className="photos-page">
+      <SpotGlitch />
+      <GlitchBand className="gallery-head">
+        <h1>Gallery</h1>
         <div>
           <p>A few moments from our community. Projects, presentations, and the people we meet along the way.</p>
           <p className="gallery-head__count">{photos.length} photos</p>
         </div>
-      </header>
+      </GlitchBand>
       {/* A tiled wall on a grid of 4:3 cells: landscapes take one cell, portraits two stacked,
           and the opening photo plus one more take a 2×2 block. */}
       <ul className="gallery">
