@@ -1,11 +1,12 @@
-/* Dark grey on every page. On the home page it follows the dark partners band, so a faint
-   rule keeps the two apart. */
+/* Dark grey on every page, with a faint rule along its top. On the home page the team band
+   above fades into it instead, so there is no rule there. */
 .site-footer {
   border-top: 1px solid rgb(255 255 255 / .18);
   background: var(--slate);
   color: #c6c6c6;
   font-size: 13px;
 }
+body:has(.home-team) .site-footer { border-top-color: transparent; }
 .site-footer__inner {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
   gap: 8px 28px; max-width: var(--wide); min-height: 88px; margin-inline: auto;

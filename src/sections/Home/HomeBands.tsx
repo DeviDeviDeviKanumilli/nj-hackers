@@ -1,4 +1,5 @@
-import { mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, type Partner } from "../../content";
+import { useEffect } from "react";
+import { mission, partners, partnersBand, regionalLeads, sponsors, sponsorsBand, team, teamBand, type Member, type Partner } from "../../content";
 import photos from "../../photos.json";
 import "./HomeBands.css";
 
@@ -20,10 +21,68 @@ function Logos({ items }: { items: (Partner & { placeholder?: boolean })[] }) {
   );
 }
 
-const initials = (name: string) => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+// One row of people drifting sideways on a loop, like the photo reel above, or holding still
+// (`still`, the regional leads). A moving row holds the people twice so the loop is seamless (the second
+// copy is hidden from screen readers). It pauses while pointed at or focused, and under reduced
+// motion it holds still and scrolls by hand instead.
+function People({ members, label, still = false }: { members: Member[]; label: string; still?: boolean }) {
+  // A short row is repeated within each copy so one copy is always wider than the screen.
+  const repeat = still ? 1 : Math.max(1, Math.ceil(10 / members.length));
+  const set = Array.from({ length: repeat }, () => members).flat();
+  const card = (member: Member, index: number, copy: number) => (
+    <li key={`${copy}-${index}`} className={member.placeholder ? "is-empty" : undefined} aria-hidden={copy > 0 || index >= members.length ? true : undefined}>
+      <div className="home-team__photo">
+        {member.photo ? <img src={member.photo} alt={copy > 0 || index >= members.length ? "" : member.name ?? member.role} width={400} height={400} loading="lazy" decoding="async" /> : <span aria-hidden="true">{member.placeholder ? "" : initials(member.name)}</span>}
+      </div>
+      {member.name
+        ? <><h3>{member.href && copy === 0 ? <a href={member.href} target="_blank" rel="noopener">{member.name}</a> : member.name}</h3><p>{member.role}</p></>
+        : <h3>{member.role}</h3>}
+    </li>
+  );
+  return (
+    <div className="home-team__rail" data-still={still ? "" : undefined}>
+      <ul className="home-team__list" aria-label={label} style={{ ["--count" as string]: set.length }}>
+        {(still ? [0] : [0, 1]).flatMap((copy) => set.map((member, index) => card(member, index, copy)))}
+      </ul>
+    </div>
+  );
+}
+
+const initials = (name = "") => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 
 // The home page under the landing: what we are for, who we work with, who backs us, and who we are. No effects.
+// Partners, sponsors and team expand out as they scroll up into view (see HomeBands.css).
+function useExpandingBands() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-partners, .home-sponsors, .home-team"));
+    let queued = 0;
+    const update = () => {
+      queued = 0;
+      const h = window.innerHeight;
+      for (const band of bands) {
+        const top = band.getBoundingClientRect().top;
+        // 0 as its top enters at the bottom of the screen, 1 once it nears the top.
+        const p = Math.min(1, Math.max(0, (h - top) / (h * 0.8)));
+        // Ease out, so it opens quickly at first and settles into place.
+        band.style.setProperty("--p", (1 - Math.pow(1 - p, 2.2)).toFixed(3));
+      }
+    };
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(queued);
+      bands.forEach((band) => band.style.removeProperty("--p"));
+    };
+  }, []);
+}
+
 export function HomeBands() {
+  useExpandingBands();
   // Two columns of photos for the reel, dealt out alternately so each gets a mix.
   const columns = [photos.filter((_, index) => index % 2 === 0), photos.filter((_, index) => index % 2 === 1)];
   return (
@@ -93,17 +152,11 @@ export function HomeBands() {
               <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
               <p>{teamBand.note}</p>
             </div>
-            <ul className="home-team__list">
-              {team.map((member, index) => (
-                <li key={index} className={member.placeholder ? "is-empty" : undefined}>
-                  <div className="home-team__photo">
-                    {member.photo ? <img src={member.photo} alt="" width={400} height={400} loading="lazy" decoding="async" /> : <span aria-hidden="true">{member.placeholder ? "" : initials(member.name)}</span>}
-                  </div>
-                  <h3>{member.href ? <a href={member.href} target="_blank" rel="noopener">{member.name}</a> : member.name}</h3>
-                  <p>{member.role}</p>
-                </li>
-              ))}
-            </ul>
+            <People members={team} label="The team" />
+            {regionalLeads.length > 0 && <>
+              <h3 className="home-team__group" id="regional-heading">Regional leads</h3>
+              <People members={regionalLeads} label="Regional leads" still />
+            </>}
           </div>
         </section>
       )}

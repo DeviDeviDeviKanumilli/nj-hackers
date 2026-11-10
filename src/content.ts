@@ -69,15 +69,27 @@ export const sponsors: (Partner & { placeholder?: boolean })[] = [
   { name: "Sponsor", placeholder: true },
 ];
 
-// PLACEHOLDER: the team hasn't been named yet. Replace with real names, roles and photos
-// (public/team/, square, at least 400px) before deploying.
-export type Member = { name: string; role: string; photo?: string; href?: string; placeholder?: boolean };
+// The team, with photos in public/team/ (square crops, 400px). Names are still to come: until a
+// name is filled in, the card shows the role alone.
+export type Member = { name?: string; role: string; photo?: string; href?: string; placeholder?: boolean };
 export const teamBand = { title: "Our team", note: "The people who run NJ Hackers and its events." };
 export const team: Member[] = [
-  { name: "Name", role: "Role", placeholder: true },
-  { name: "Name", role: "Role", placeholder: true },
-  { name: "Name", role: "Role", placeholder: true },
-  { name: "Name", role: "Role", placeholder: true },
+  { role: "Founder", photo: "/team/founder-1-400.webp" },
+  { role: "Founder", photo: "/team/founder-2-400.webp" },
+  { role: "Commodore", photo: "/team/commodore-400.webp" },
+  { role: "Outreach Lead", photo: "/team/outreach-lead-400.webp" },
+  { role: "Treasurer", photo: "/team/treasurer-400.webp" },
+  { role: "Technical Lead", photo: "/team/technical-lead-400.webp" },
+  { role: "Event Coordinator", photo: "/team/event-coordinator-400.webp" },
+  { role: "Sponsorships and Partnerships", photo: "/team/sponsorships-partnerships-400.webp" },
+  { role: "Social Media Manager", photo: "/team/social-media-manager-400.webp" },
+];
+export const regionalLeads: Member[] = [
+  { role: "Regional Lead", photo: "/team/regional-lead-1-400.webp" },
+  { role: "Regional Lead", photo: "/team/regional-lead-2-400.webp" },
+  { role: "Regional Lead", photo: "/team/regional-lead-3-400.webp" },
+  { role: "Regional Lead", photo: "/team/regional-lead-4-400.webp" },
+  { role: "Regional Lead", photo: "/team/regional-lead-5-400.webp" },
 ];
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];

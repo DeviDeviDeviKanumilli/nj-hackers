@@ -51,9 +51,41 @@
 
 /* Under the mission the bands step down in grey, each a shade darker than the one above, from the
    mission's light grey to the footer's slate: partners, sponsors, then the team in white type. */
-.home-partners { --fg-soft: #2e2e2e; background: #c4c4c4; }
-.home-sponsors { --fg-soft: #1c1c1c; background: #a3a3a3; }
-.home-team { --fg-soft: #dcdcdc; background: #6e6e6e; color: #fff; }
+/* The edges between them are softened: each band starts in the grey of the one above and eases
+   into its own over a short distance, and the team band eases into the footer. */
+.home-partners { --fg-soft: #2e2e2e; --from: #e0e0e0; --to: #c4c4c4; }
+.home-sponsors { --fg-soft: #1c1c1c; --from: #c4c4c4; --to: #a3a3a3; }
+.home-team { --fg-soft: #dcdcdc; --from: #a3a3a3; --to: #6e6e6e; color: #fff; }
+/* Each band expands out as you scroll down to it: it arrives as an inset panel with rounded
+   corners, the grey of the band above showing at its sides, and opens to full width as
+   it nears the top of the screen. --p (0 to 1) is set by HomeBands.tsx; without it the
+   bands are simply full width. The band's own colour is drawn on ::before so only that is clipped. */
+.home-partners, .home-sponsors, .home-team {
+  --fade: 12px;
+  --edge: min(6vw, calc(max(0px, (100vw - var(--wide)) / 2) + var(--gutter) - 8px));
+  position: relative; isolation: isolate; background: var(--from);
+}
+.home-partners::before, .home-sponsors::before, .home-team::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  clip-path: inset(0 calc(var(--edge) * (1 - var(--p, 1))) round calc(32px * (1 - var(--p, 1))));
+}
+.home-partners::before, .home-sponsors::before {
+  background: linear-gradient(to bottom,
+    var(--from) 0,
+    color-mix(in oklab, var(--from) 82%, var(--to)) calc(var(--fade) * .2),
+    color-mix(in oklab, var(--from) 50%, var(--to)) calc(var(--fade) * .5),
+    color-mix(in oklab, var(--from) 18%, var(--to)) calc(var(--fade) * .8),
+    var(--to) var(--fade));
+}
+.home-team::before {
+  background: linear-gradient(to bottom,
+      var(--from) 0,
+      color-mix(in oklab, var(--from) 50%, var(--to)) calc(var(--fade) * .5),
+      var(--to) var(--fade),
+      var(--to) calc(100% - var(--fade)),
+      color-mix(in oklab, var(--to) 50%, var(--slate)) calc(100% - var(--fade) * .5),
+      var(--slate) 100%);
+}
 .home-team .home-title { color: #fff; }
 .home-team ::selection { background: var(--pink); color: var(--ink); }
 .home-partners__head, .home-band__head { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 20px 64px; align-items: end; }
@@ -74,19 +106,40 @@
 
 /* Partners, sponsors and team are short lists, so their bands are tighter than the mission. */
 .home-partners, .home-sponsors, .home-team { padding-block: clamp(56px, 6vw, 88px); }
-.home-logos, .home-team__list { margin-top: clamp(28px, 3.5vw, 44px); }
+.home-logos { margin-top: clamp(28px, 3.5vw, 44px); }
 
 /* Team: one card per person, the photo on a tint from the mission panel. */
-.home-team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 176px)); gap: 28px clamp(16px, 2vw, 24px); margin-top: clamp(40px, 5vw, 64px); padding: 0; list-style: none; }
-.home-team__photo { --tint: #f6bdd6; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: var(--tint); }
+/* Each row drifts sideways on a loop (two copies of the people, moved by half their width), with
+   the ends fading out. Pointing at a row pauses it. */
+.home-team__rail { margin-top: clamp(28px, 3.5vw, 40px); overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%); }
+.home-team__list { --card: clamp(132px, 12vw, 164px); --gap: clamp(14px, 1.4vw, 20px);
+  display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
+  animation: team-drift calc(var(--count) * 1.4s) linear infinite; }
+/* The regional leads hold still, wrapping onto a second line on narrow screens. */
+.home-team__rail[data-still] { overflow: visible; mask-image: none; }
+.home-team__rail[data-still] .home-team__list { flex-wrap: wrap; width: auto; row-gap: 24px; animation: none; }
+.home-team__rail:hover .home-team__list, .home-team__rail:focus-within .home-team__list { animation-play-state: paused; }
+.home-team__list li { flex: 0 0 var(--card); }
+/* Half the row is one copy of the people plus one gap. */
+@keyframes team-drift { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+@media (prefers-reduced-motion: reduce) {
+  .home-team__rail { overflow-x: auto; mask-image: none; }
+  .home-team__list { animation: none; }
+  .home-team__list li[aria-hidden] { display: none; }
+}
+.home-team__photo { --tint: #f6bdd6; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: var(--tint); box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 10px 24px -14px rgb(0 0 0 / .55); }
 .home-team__list li:nth-child(3n+2) .home-team__photo { --tint: #bfcbf4; }
 .home-team__list li:nth-child(3n+3) .home-team__photo { --tint: #cacaca; }
 .home-team__photo img { width: 100%; height: 100%; object-fit: cover; }
 .home-team__photo span { font: 400 56px/1 var(--gothic); color: var(--ink); }
-.home-team__list h3 { margin-top: 12px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.home-team__list h3 { margin-top: 12px; font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: #fff; }
 .home-team__list h3 a { color: inherit; text-decoration: none; }
 .home-team__list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-team__list p { margin-top: 4px; color: var(--fg-soft); }
+/* Regional leads: a second row under the core team, on the same grid so the cards line up. */
+.home-team__group { margin-top: clamp(40px, 5vw, 56px); padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .28); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+.home-team__group + .home-team__rail { margin-top: 20px; }
 .home-team__list .is-empty .home-team__photo { background: transparent; border: 2px dashed rgb(255 255 255 / .35); }
 .home-team__list .is-empty h3, .home-team__list .is-empty p { color: rgb(255 255 255 / .6); }
 
@@ -111,10 +164,11 @@
 @media (max-width: 560px) {
   .home-mission__points li { grid-template-columns: 1fr; }
   /* Phones: logos and people two to a row, so the lists stay short. */
-  .home-logos, .home-team__list { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .home-team__list { row-gap: 24px; }
+  .home-logos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .home-team__list { --card: 128px; --gap: 12px; }
+  .home-team__rail[data-still] .home-team__list li { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+  .home-team__list h3 { font-size: 14px; }
   .home-logos li { min-height: 112px; padding: 16px; }
   .home-logos img { max-height: 40px; }
   .home-logos .is-square img { max-height: 84px; }
-  .home-team__list h3 { margin-top: 10px; font-size: 16px; }
 }
