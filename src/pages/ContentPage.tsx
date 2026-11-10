@@ -55,7 +55,7 @@ export function ContentPage({ page }: { page: Page }) {
   const comeBuild = <PageClose id="come-build" title="Come build with us." note={getInvolved.note} action={{ href: "/get-involved/", label: "Get involved" }} />;
 
   return (
-    <article className="inner-page">
+    <article className={isHackathons ? "inner-page tone-page" : "inner-page"}>
       <header className="page-hero">
         <div className={heroArt ? "wrap page-hero__grid" : "wrap"}>
           <div>
@@ -126,7 +126,7 @@ export function ContentPage({ page }: { page: Page }) {
             <PageLink href={`mailto:${links.email}?subject=${encodeURIComponent("A question for NJ Hackers")}`}>Ask us directly</PageLink>
           </aside>
           <section className="questions" aria-label="Frequently asked questions">
-            {faq.items.map((item) => <details key={item.q} className="question">
+            {faq.items.map((item, index) => <details key={item.q} className="question" style={{ ["--h" as string]: Math.round((index * 330) / faq.items.length) }}>
               <summary>{item.q}<span className="question__icon" aria-hidden="true" /></summary>
               <div className="question__answer"><p>{item.a}</p>{item.q === "Where can I find upcoming events?" && <PageLink href="/get-involved/#next-event">See event updates</PageLink>}</div>
             </details>)}

@@ -3,15 +3,22 @@
 /* Inner pages share the home page's rhythm: a grey opening band with a drawing, white content,
    and a dark band to close. */
 .page-hero { background: #e0e0e0; padding-block: clamp(48px, 7vw, 104px); }
-.page-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
+.page-hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
 /* Page titles share the hero's gothic voice; everything below them stays in Archivo. */
 .page-hero h1 { max-width: 11em; font: 400 clamp(56px, 7.4vw, 112px)/.92 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); text-wrap: balance; }
 .page-hero__note { max-width: 32em; margin-top: clamp(20px, 3vw, 36px); color: #333; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; }
 
 /* Vector art: sized by its column, never taller than the band wants. */
-.page-art { display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto; overflow: visible; }
+/* The tiny planet floats in a soft pool of light. */
+.page-art { position: relative; width: 112%; max-width: 660px; margin: -4% -6% -6% 0; justify-self: end; }
+.page-art::before { content: ""; position: absolute; inset: 6% 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .75), rgb(255 255 255 / 0)); }
+.page-art img { position: relative; display: block; width: 100%; height: auto; animation: drift 9s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(-1.2deg); } }
+.page-hero { overflow: hidden; }
 .state-art { display: block; width: auto; height: clamp(240px, 30vw, 380px); margin-inline: auto; overflow: visible; }
-.item-icon { display: block; width: 40px; height: 40px; margin-bottom: 14px; }
+/* Each item stands on its own little island. It lifts when its item is pointed at. */
+.item-art { display: block; width: 100%; max-width: 200px; height: auto; aspect-ratio: auto; margin: 0 0 12px -6px; transition: transform 520ms var(--ease-out); }
+li:hover > .item-art { transform: translateY(-8px) rotate(-2deg); }
 
 .page-body { padding-block: clamp(56px, 8vw, 112px); display: grid; gap: clamp(72px, 10vw, 136px); }
 .page-h2 { font: 400 clamp(36px, 4.4vw, 60px)/.98 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
@@ -46,15 +53,20 @@
 .ruled-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ruled-grid--four li { padding-block: 22px 0; border-top: 2px solid var(--ink); }
 
-/* Ways in: four ruled rows, gothic name on the left, the ask and its link on the right. The row
-   under the pointer (or holding focus) is marked by a bar of the brand blue growing from the left. */
-.roles { border-bottom: 1px solid var(--line); }
-.role { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 220px; gap: 12px clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(28px, 3.4vw, 44px); border-top: 1px solid var(--line); }
-.role::before { content: ""; position: absolute; inset: -1px auto auto 0; width: 100%; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--ease-out); }
-.role:hover::before, .role:focus-within::before { transform: scaleX(1); }
-.role h2 { font: 400 clamp(32px, 4vw, 54px)/1 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
-.role p { max-width: 30em; color: var(--fg-soft); line-height: 1.65; }
-.role .page-link { margin-top: 0; white-space: nowrap; justify-self: end; }
+/* Ways in: four cards, each in a soft tone from the art (grass, sand, sea, the Ferris wheel's rose),
+   two to a row. The link is a pill in ink; a card lifts a little when pointed at. */
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.role { --card: #dfe6d3; --card-edge: #c3cfb3; position: relative; display: flex; flex-direction: column; min-height: clamp(260px, 24vw, 320px); padding: clamp(26px, 3vw, 40px); border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--card-edge); transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out); }
+.role:nth-child(2) { --card: #efe4c8; --card-edge: #dccca3; }
+.role:nth-child(3) { --card: #d4e6e8; --card-edge: #b5d0d4; }
+.role:nth-child(4) { --card: #f1dbe1; --card-edge: #e0bcc6; }
+.role:hover, .role:focus-within { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--card-edge), 0 22px 36px -24px rgb(17 17 17 / .45); }
+.role h2 { font: 400 clamp(36px, 3.8vw, 54px)/.98 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); text-wrap: balance; }
+.role p { max-width: 28em; margin: 14px 0 28px; color: #3a3a3a; font-size: 17px; line-height: 1.6; }
+.role .page-link { align-self: flex-start; margin-top: auto; padding: 0 22px; min-height: 46px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; gap: 12px; }
+.role .page-link:hover { text-decoration: none; background: #333; }
+.role .page-link svg { color: currentColor; }
+.role .page-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* FAQ: a note that stays in view on the left, the questions on the right. */
 .faq-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
@@ -73,6 +85,17 @@
 .question[open] .question__icon::after { transform: none; }
 .question__answer { max-width: 40em; padding: 0 32px 28px 0; }
 .question__answer .page-link { margin-top: 12px; }
+/* Colour, same layout: every question is its own block of pure hue, stepping round the colour
+   wheel down the list (--h is set per question). Light enough that ink text stays readable. */
+.question { --q: hsl(var(--h, 0) 62% 80%); --q-hover: hsl(var(--h, 0) 62% 75%); --q-deep: hsl(var(--h, 0) 70% 38%); transition: background-color 220ms ease; }
+.question summary, .question__answer { padding-inline: 18px; }
+.question__answer p { color: #1f1f1f; }
+.question { background: var(--q); }
+.question:hover { background: var(--q-hover); }
+.question__icon { width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--q-deep); color: var(--ink); transition: background-color 220ms ease, transform 320ms var(--ease-out); }
+.question__icon::before, .question__icon::after { left: 10px; top: 16px; width: 14px; }
+.question summary:hover .question__icon, .question[open] .question__icon { color: var(--ink); }
+.question[open] .question__icon { transform: rotate(180deg); }
 
 /* The dark band that closes each page. The footer below is the same grey. */
 .page-close { --fg-soft: #c6c6c6; background: var(--slate); color: #fff; padding-block: clamp(64px, 9vw, 120px); }
@@ -86,16 +109,44 @@
 .page-close ::selection { background: var(--pink); color: var(--ink); }
 
 @media (max-width: 899px) {
-  .page-art { max-width: 340px; margin-inline: 0; }
+  .roles { grid-template-columns: 1fr; }
+  .role { min-height: 0; }
+  .role .page-link { margin-top: 24px; }
+  .page-art { width: 100%; max-width: 440px; margin: 0 auto; justify-self: center; }
   .state-art { height: 200px; margin-inline: 0; }
   .page-hero__grid, .split, .page-close__grid, .faq-layout { grid-template-columns: 1fr; }
   .faq-aside { position: static; }
   .steps { grid-template-columns: 1fr; }
   .ruled-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); }
-  .role { grid-template-columns: 1fr; align-items: start; }
-  .role .page-link { justify-self: start; }
 }
 @media (max-width: 520px) {
   .ruled-grid { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .role::before, .question__icon::before, .question__icon::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-art img { animation: none; } .role::before, .question__icon::before, .question__icon::after { transition: none; } }
+
+/* Hackathons only: a palette of tones (each a hue mixed with grey) drawn from its art: the outline
+   slate, the white walls, the grass, the shaded trees, the sea and the Ferris wheel. Scoped with
+   :has() so the header and footer on this page follow it too. */
+:root:has(.tone-page) {
+  --ink: #2b3235; --slate: #3c4843; --blue: #4c6588; --blue-deep: #3d536f; --pink: #c46f8c;
+  --bg: #f4f2ec; --surface: #e9e7de; --fg: #2b3235; --fg-soft: #47504d; --muted: #59625e; --line: rgb(43 50 53 / .16);
+  --focus: #2b3235; background: #f4f2ec;
+}
+:root:has(.tone-page) body { background: #f4f2ec; color: #2b3235; }
+:root:has(.tone-page) ::selection { background: #c46f8c; color: #2b3235; }
+.tone-page .page-hero { background: #dde2d5; }
+.tone-page .page-hero__note { color: #47504d; }
+.tone-page .page-art::before { background: radial-gradient(closest-side, rgb(250 249 244 / .8), rgb(250 249 244 / 0)); }
+.tone-page .page-close { --fg-soft: #c5ccc4; color: #f4f2ec; }
+.tone-page .page-close h2, .tone-page .page-close p.page-close__status { color: #f4f2ec; }
+.tone-page .page-close .button { background: #f4f2ec; border-color: #f4f2ec; }
+.tone-page .page-close .button:hover { background: var(--pink); border-color: var(--pink); }
+.tone-page .page-close .button:focus-visible { outline-color: #f4f2ec; }
+.tone-page .state-art path:last-child { stroke: #f4f2ec; }
+.tone-page .state-art g { stroke: rgb(244 242 236 / .24); }
+:root:has(.tone-page) .site-header { background: linear-gradient(to bottom, #d1d7c9 0%, #dfe3d6 55%, #eceee5 100%); }
+:root:has(.tone-page) .site-menu-nojs__panel { background: #eceee5; }
+:root:has(.tone-page) .site-footer { background: #3c4843; color: #c5ccc4; }
+:root:has(.tone-page) .site-footer a { color: #f4f2ec; }
+:root:has(.tone-page) .site-footer p span { color: #9aa49d; }

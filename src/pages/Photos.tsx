@@ -3,6 +3,14 @@ import photos from "../photos.json";
 import "./pages.css";
 import "./Photos.css";
 
+// Which block a photo takes. The big ones and the photo order (tools/prepare_photos.py) were
+// chosen so the wall packs with no holes at 4 and at 2 columns; recheck if photos change.
+const BIG = new Set([0, 14]);
+function tileSize(item: { width: number; height: number }, index: number) {
+  if (BIG.has(index)) return "big";
+  return item.width / item.height < 0.95 ? "tall" : "wide";
+}
+
 export function Photos() {
   const [active, setActive] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -54,12 +62,13 @@ export function Photos() {
           <p className="gallery-head__count">{photos.length} photos</p>
         </div>
       </header>
-      {/* Justified rows: every photo keeps its own shape, and each row fills the width at one height. */}
+      {/* A tiled wall on a grid of 4:3 cells: landscapes take one cell, portraits two stacked,
+          and the opening photo plus one more take a 2×2 block. */}
       <ul className="gallery">
         {photos.map((item, index) => (
-          <li key={item.id} style={{ ["--r" as string]: (item.width / item.height).toFixed(4) }}>
+          <li key={item.id} data-size={tileSize(item, index)}>
             <a href={item.large} onClick={(event) => open(event, index)} aria-label={`View photo: ${item.alt}`}>
-              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 650px) 60vw, (max-width: 1200px) 40vw, 480px"
+              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 92vw, (max-width: 1300px) 48vw, 620px"
                 alt={item.alt} width={item.width} height={item.height} loading={index < 6 ? "eager" : "lazy"} decoding="async" />
               <span className="gallery__caption" aria-hidden="true">{item.caption}</span>
             </a>

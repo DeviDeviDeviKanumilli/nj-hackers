@@ -28,8 +28,8 @@ SELECTED = [
     ("nov09-33.png", "Hands holding a small ring-framed drone with blue propellers.", "Built by hand."),
     ("nov09-37.png", "A 3D printer on a table between laptops showing a team's project.", "The demo table."),
     ("nov09-36.png", "Three participants sitting with laptops in a dim hallway.", "Hallway hacking."),
-    ("nov09-35.png", "A small room with a whiteboard of plans, a table of drinks, and someone filming on a phone.", "The plan is on the board."),
     ("nov09-39.png", "A chalkboard reading \u201cAI as a solution to ATC shortages and the future of AI in ATC\u201d under a projector screen.", "Tonight\u2019s talk."),
+    ("nov09-35.png", "A small room with a whiteboard of plans, a table of drinks, and someone filming on a phone.", "The plan is on the board."),
     ("nov09-28.png", "Two builders in gloves working on parts on the pavement at night, seen from above.", "Hands on."),
     ("nov09-26.png", "A builder in a respirator and gloves in a parking lot at night, with materials laid out on the ground.", "Late-night build."),
     ("nov09-24.png", "Two builders in a respirator and a face mask taking a selfie outdoors at night.", "Safety first."),
@@ -40,6 +40,20 @@ for index, (name, alt, caption) in enumerate(SELECTED, 1):
     path = SOURCE / name
     with Image.open(path) as source:
         image = ImageOps.exif_transpose(source).convert("RGB")
+        # Screenshots can carry a black strip along an edge; trim rows and columns that are almost black.
+        grey = image.convert("L")
+        w, h = grey.size
+        def dark_row(y): return sum(grey.getpixel((x, y)) for x in range(0, w, 16)) / len(range(0, w, 16)) < 12
+        def dark_col(x): return sum(grey.getpixel((x, y)) for y in range(0, h, 16)) / len(range(0, h, 16)) < 12
+        top = 0
+        while top < h // 10 and dark_row(top): top += 1
+        bottom = h
+        while bottom > h - h // 10 and dark_row(bottom - 1): bottom -= 1
+        left = 0
+        while left < w // 10 and dark_col(left): left += 1
+        right = w
+        while right > w - w // 10 and dark_col(right - 1): right -= 1
+        if (left, top, right, bottom) != (0, 0, w, h): image = image.crop((left, top, right, bottom))
         width, height = image.size
         slug = f"community-{index:02d}"
         variants = []
