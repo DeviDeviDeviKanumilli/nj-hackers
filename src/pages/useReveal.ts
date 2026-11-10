@@ -15,7 +15,6 @@ const KINDS: [selector: string, kind: string][] = [
   [".question", "slide"],
   [".page-prose > *, .split__lede, .faq-aside > p, .faq-aside .page-link, .page-close p, .page-close .button", "rise"],
   [".state-art", "draw"],
-  [".gallery li", "wipe"],
 ];
 
 export function useReveal<T extends HTMLElement>() {

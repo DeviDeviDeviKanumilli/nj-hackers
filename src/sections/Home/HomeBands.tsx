@@ -24,12 +24,12 @@ export function HomeBands() {
               ))}
             </ul>
             <div className="home-mission__links">
-              <a className="home-link" href="/photos/">See all the photos <Arrow /></a>
+              <a className="home-link" href="/photos/">See the gallery <Arrow /></a>
             </div>
           </div>
           {/* Two columns of photos drifting in opposite directions. Each column holds its photos
               twice so the loop is seamless; the second copy is hidden from screen readers. */}
-          <a className="home-reel" href="/photos/" aria-label="See all the photos">
+          <a className="home-reel" href="/photos/" aria-label="See the gallery">
             {columns.map((column, side) => (
               <div className="home-reel__col" data-dir={side === 0 ? "up" : "down"} key={side}>
                 {[0, 1].map((copy) => (
@@ -58,7 +58,8 @@ export function HomeBands() {
                 const mark = partner.logo
                   ? <img src={partner.logo.src} alt={partner.name} width={partner.logo.width} height={partner.logo.height} loading="lazy" decoding="async" />
                   : <span>{partner.name}</span>;
-                return <li key={partner.name}>{partner.href ? <a href={partner.href} rel="noopener">{mark}</a> : mark}</li>;
+                const square = partner.logo && partner.logo.width / partner.logo.height < 1.4;
+                return <li key={partner.name} className={square ? "is-square" : undefined} style={partner.tile ? { ["--tile" as string]: partner.tile } : undefined}>{partner.href ? <a href={partner.href} target="_blank" rel="noopener">{mark}</a> : mark}</li>;
               })}
             </ul>
           )}

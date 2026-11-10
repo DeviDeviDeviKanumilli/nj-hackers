@@ -3,7 +3,7 @@ import { site } from "../content";
 export const pages = [
   { path: "/", title: "NJ Hackers | A community for builders", description: site.description },
   { path: "/hackathons/", title: "What is a hackathon? | NJ Hackers", description: "Learn what a hackathon is, how it works, what you can build, and how beginners can get involved." },
-  { path: "/photos/", title: "Photos | NJ Hackers", description: "People, projects, and moments from the NJ Hackers builder community, our events, and the hackathons we take part in." },
+  { path: "/photos/", title: "Gallery | NJ Hackers", description: "People, projects, and moments from the NJ Hackers builder community, our events, and the hackathons we take part in." },
   { path: "/get-involved/", title: "Get involved | NJ Hackers", description: "Join NJ Hackers as a builder, mentor, volunteer, hackathon partner, or supporter." },
   { path: "/faq/", title: "FAQ | NJ Hackers", description: "Questions about our builder community, events, hackathon partnerships, and getting involved." },
 ] as const;

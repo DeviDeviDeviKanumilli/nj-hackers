@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "public/art/world"
@@ -41,7 +42,18 @@ def shift(a, dx, dy):
     return out
 
 
+def drop_specks(col, min_px=150):
+    """Clears stray pixels (bits of shadow or outline floating on their own) from the picture."""
+    labels, n = ndimage.label(col[..., 3] > 8)
+    sizes = ndimage.sum(np.ones_like(labels), labels, range(1, n + 1))
+    small = np.isin(labels, np.flatnonzero(sizes < min_px) + 1)
+    col = col.copy()
+    col[small] = 0
+    return col
+
+
 def comic(col, mask, pitch, slip):
+    col = drop_specks(col)
     rgb, alpha = col[..., :3].copy(), col[..., 3]
     h, w = alpha.shape
     light = mask[..., :3].mean(-1) / 255
@@ -92,6 +104,9 @@ def union_box(images, pad):
 
 
 def build(group, big, small, pitch, slip):
+    if not all((RAW / f"{src}.png").exists() for src in group.values()):
+        print("skipping", next(iter(group)), "(no renders)")
+        return
     done = {name: comic(load(src), load(f"{src}-mask"), pitch, slip) for name, src in group.items()}
     box = union_box(list(done.values()), 6)
     for name, arr in done.items():

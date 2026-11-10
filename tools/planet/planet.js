@@ -35,7 +35,8 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(27, 1, 1, 400);
+// ?fov widens the view (with a bigger ?size to keep detail) so nothing at the edges is cut off.
+const camera = new THREE.PerspectiveCamera(Number(params.get("fov") ?? 27), 1, 1, 400);
 camera.position.set(0, 17, 64);
 camera.lookAt(0, 2.4, 0);
 

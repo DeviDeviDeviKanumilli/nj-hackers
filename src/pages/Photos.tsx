@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type MouseEvent, type KeyboardEvent } from "react";
-import { GlitchBand, SpotGlitch } from "./PageGlitch";
 import { useReveal } from "./useReveal";
 import photos from "../photos.json";
 import "./pages.css";
@@ -58,14 +57,9 @@ export function Photos() {
 
   return (
     <article ref={revealRef} className="photos-page">
-      <SpotGlitch />
-      <GlitchBand className="gallery-head">
-        <h1>Gallery</h1>
-        <div>
-          <p>A few moments from our community. Projects, presentations, and the people we meet along the way.</p>
-          <p className="gallery-head__count">{photos.length} photos</p>
-        </div>
-      </GlitchBand>
+      {/* No title band: the photos open the page. The heading stays for screen readers. */}
+      <h1 className="sr-only">Gallery</h1>
+      <div className="wrap gallery-body">
       {/* A tiled wall on a grid of 4:3 cells: landscapes take one cell, portraits two stacked,
           and the opening photo plus one more take a 2×2 block. */}
       <ul className="gallery">
@@ -73,13 +67,14 @@ export function Photos() {
           <li key={item.id} data-size={tileSize(item, index)}>
             <a href={item.large} onClick={(event) => open(event, index)} aria-label={`View photo: ${item.alt}`}>
               <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 92vw, (max-width: 1300px) 48vw, 620px"
-                alt={item.alt} width={item.width} height={item.height} loading={index < 6 ? "eager" : "lazy"} decoding="async" />
+                alt={item.alt} width={item.width} height={item.height} loading="eager" decoding="async" />
               <span className="gallery__caption" aria-hidden="true">{item.caption}</span>
             </a>
           </li>
         ))}
       </ul>
       <p className="gallery-credit">Photos shared by the NJ Hackers community.</p>
+      </div>
 
       <dialog ref={dialog} className="photo-viewer" aria-label="Community photo viewer" onClose={() => setActive(null)} onCancel={() => setActive(null)} onKeyDown={keyDown}
         onClick={(event) => { if (event.target === event.currentTarget) setActive(null); }}>

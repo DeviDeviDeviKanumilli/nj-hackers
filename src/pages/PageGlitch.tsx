@@ -110,7 +110,7 @@ export function GlitchBand({ className, children }: { className: string; childre
 // one thing on screen (a heading, a step number, an island, a photo) takes a short burst. Scrolling
 // faster makes the tear bigger. It uses its own copy of the filters so it never fights the title band.
 const SPOT_TEXT = ".page-body .page-h2, .role h2, .steps__number, .page-close h2, .faq-aside .page-h2";
-const SPOT_ART = ".item-art, .gallery li a, .state-art";
+const SPOT_ART = ".item-art, .state-art";
 
 export function SpotGlitch() {
   const ref = useRef<SVGSVGElement>(null);

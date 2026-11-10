@@ -16,7 +16,7 @@ export const nav = [
   // The home page is the About page: this link goes to its mission section.
   { href: "/#mission", label: "About" },
   { href: "/hackathons/", label: "Hackathons" },
-  { href: "/photos/", label: "Photos" },
+  { href: "/photos/", label: "Gallery" },
   { href: "/get-involved/", label: "Get involved" },
   { href: "/faq/", label: "FAQ" },
 ] as const;
@@ -41,11 +41,15 @@ export const mission = {
   ],
 };
 
-export type Partner = { name: string; href?: string; logo?: { src: string; width: number; height: number } };
+// `tile` is the logo's own background colour, so each logo sits on a tile that matches it.
+export type Partner = { name: string; href?: string; tile?: string; logo?: { src: string; width: number; height: number } };
 
-// TODO(owner): add real partners here. Only organizations that have agreed to be listed.
-// Logos go in public/partners/. While this list is empty the home page shows the invitation only.
-export const partners: Partner[] = [];
+// Only organizations that have agreed to be listed. Logos go in public/partners/.
+export const partners: Partner[] = [
+  { name: "CodePatch STEM", href: "https://codepatchstem.org/", tile: "#07051a", logo: { src: "/partners/codepatch-stem.webp", width: 649, height: 120 } },
+  { name: "Minorities in STEM", href: "https://minoritiesinstem.org/", tile: "#f8f7f0", logo: { src: "/partners/minorities-in-stem.webp", width: 319, height: 320 } },
+  { name: "Velvt", href: "https://getvelvt.com/", tile: "#ffffff", logo: { src: "/partners/velvt.webp", width: 256, height: 120 } },
+];
 
 export const partnersBand = {
   title: "Our partners",

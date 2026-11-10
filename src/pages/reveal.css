@@ -1,22 +1,22 @@
 /* Motion for the inner pages, in the comic-print spirit of the art: titles come in with their
    pink and cyan plates out of register and snap into line on held frames, cards land like stickers,
-   the islands pop up, photos wipe open, and the state draws itself in the closing band.
+   the islands pop up, and the state draws itself in the closing band.
    Scroll-ins are driven by useReveal.ts; the title band plays on load from CSS alone. */
 @media (prefers-reduced-motion: no-preference) {
   :root { --pop: cubic-bezier(.34, 1.56, .64, 1); --stagger: calc(var(--i, 0) * 70ms); }
 
   /* ---- Title band, on load ---- */
-  .page-hero h1, .gallery-head h1 { animation: snap 900ms steps(9, end) backwards; }
-  .page-hero__note, .page-hero .page-link, .gallery-head > div { animation: rise 800ms var(--ease-out) 180ms backwards; }
+  .page-hero h1 { animation: snap 900ms steps(9, end) backwards; }
+  .page-hero__note, .page-hero .page-link { animation: rise 800ms var(--ease-out) 180ms backwards; }
   .page-art { animation: planet-in 1100ms var(--pop) 120ms backwards; }
   /* The role cards sit right under the title band, so they play on load too: each lands in
      turn like a sticker, and its title snaps into register as it does. */
-  .role { --i: 0; animation: slap 820ms var(--pop) calc(260ms + var(--i) * 110ms) backwards; }
+  .role { --i: 0; animation: slap 820ms var(--pop) calc(240ms + var(--i) * 180ms) backwards; }
   .role:nth-child(2) { --i: 1; } .role:nth-child(3) { --i: 2; } .role:nth-child(4) { --i: 3; }
-  .role h2 { animation: snap 800ms steps(8, end) calc(380ms + var(--i) * 110ms) backwards; }
+  .role h2 { animation: snap 800ms steps(8, end) calc(360ms + var(--i) * 180ms) backwards; }
   /* The hover jolt is added after the entrance, never in place of it: swapping the entrance out
      would replay it when the pointer leaves. */
-  .role:hover h2 { animation: snap 800ms steps(8, end) calc(380ms + var(--i) * 110ms) backwards, jolt 360ms steps(4, end); }
+  .role:hover h2 { animation: snap 800ms steps(8, end) calc(360ms + var(--i) * 180ms) backwards, jolt 360ms steps(4, end); }
 
   /* ---- Scroll-ins ---- */
   [data-r]:not(.is-in) { opacity: 0; }
@@ -27,8 +27,6 @@
   [data-r="slap"].is-in { animation: slap 820ms var(--pop) var(--stagger) backwards; }
   [data-r="slap"].is-in h2 { animation: snap 800ms steps(8, end) calc(var(--stagger) + 120ms) backwards; }
   [data-r="slide"].is-in { animation: slide 620ms var(--ease-out) calc(var(--i, 0) * 45ms) backwards; }
-  [data-r="wipe"].is-in { animation: wipe 900ms cubic-bezier(.7, 0, .2, 1) var(--stagger) backwards; }
-  [data-r="wipe"].is-in img { animation: zoom-out 1400ms var(--ease-out) var(--stagger) backwards; }
   [data-r="draw"].is-in { animation: hold 1800ms linear; }
   [data-r="draw"].is-in path:last-child { animation: draw 1600ms cubic-bezier(.6, 0, .2, 1) 100ms backwards; }
   [data-r="draw"].is-in g { animation: fade 900ms ease 900ms backwards; }
@@ -66,6 +64,4 @@
   from { opacity: 0; transform: translateY(56px) rotate(-4deg) scale(.94); }
   50% { opacity: 1; }
 }
-@keyframes wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes zoom-out { from { transform: scale(1.18); } }
 @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }

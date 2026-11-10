@@ -3,6 +3,10 @@
 /* Inner pages share the home page's rhythm: a grey opening band with a drawing, white content,
    and a dark band to close. */
 .page-hero { background: #e0e0e0; padding-block: clamp(48px, 7vw, 104px); }
+/* The 404 has nothing below its title band, so the band fills the screen down to the footer. */
+.page-hero--solo { --footer: 89px; display: grid; align-items: center; min-height: calc(100svh - var(--header) - var(--footer)); }
+@media (max-width: 699.98px) { .page-hero--solo { --footer: 106px; } }
+.page-hero--solo .page-link { margin-top: 28px; }
 .page-hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
 /* Page titles share the hero's gothic voice; everything below them stays in Archivo. */
 .page-hero h1 { max-width: 11em; font: 400 clamp(56px, 7.4vw, 112px)/.92 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); text-wrap: balance; }
@@ -44,29 +48,39 @@ li:hover > .item-art { transform: translateY(-8px) rotate(-2deg); }
 /* Heading on the left, its detail on the right. */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 96px); align-items: start; }
 .split .ruled-grid { margin-top: 0; }
+/* On wide screens the heading of a split section stays in view beside its longer list. */
+@media (min-width: 900px) { .split > :first-child { position: sticky; top: calc(var(--header) + 32px); } }
 .split .ruled-grid li { padding-block: 22px; }
 .split .page-prose > p:first-child { font-size: 18px; }
 .split__lede { max-width: 34em; margin-top: 24px; color: var(--fg-soft); font-size: 18px; line-height: 1.65; }
 .ruled-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); margin-top: clamp(28px, 3vw, 40px); padding: 0; list-style: none; }
-.ruled-grid li { padding-block: 18px; border-top: 1px solid var(--line); }
+.ruled-grid li { padding-block: 18px; border-top: 2px solid var(--ink); }
 .ruled-grid p { margin-top: 6px; color: var(--fg-soft); line-height: 1.6; }
 .ruled-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ruled-grid--four li { padding-block: 22px 0; border-top: 2px solid var(--ink); }
 
 /* Ways in: four cards, each in a soft tone from the art (grass, sand, sea, the Ferris wheel's rose),
    two to a row. The link is a pill in ink; a card lifts a little when pointed at. */
-.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
-.role { --card: #dfe6d3; --card-edge: #c3cfb3; position: relative; display: flex; flex-direction: column; min-height: clamp(260px, 24vw, 320px); padding: clamp(26px, 3vw, 40px); border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--card-edge); transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out); }
+/* One slim card per row, read in order: the title, what it means, and the way in. */
+.roles { display: grid; grid-template-columns: 1fr; gap: clamp(14px, 1.6vw, 20px); }
+.role { --card: #dfe6d3; --card-edge: #c3cfb3; position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 240px; gap: 0 clamp(28px, 4vw, 64px); align-items: center; padding: clamp(22px, 2.2vw, 30px) clamp(24px, 3vw, 40px); border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--card-edge); transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out); }
 .role:nth-child(2) { --card: #efe4c8; --card-edge: #dccca3; }
 .role:nth-child(3) { --card: #d4e6e8; --card-edge: #b5d0d4; }
 .role:nth-child(4) { --card: #f1dbe1; --card-edge: #e0bcc6; }
 .role:hover, .role:focus-within { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--card-edge), 0 22px 36px -24px rgb(17 17 17 / .45); }
-.role h2 { font: 400 clamp(36px, 3.8vw, 54px)/.98 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); text-wrap: balance; }
-.role p { max-width: 28em; margin: 14px 0 28px; color: #3a3a3a; font-size: 17px; line-height: 1.6; }
-.role .page-link { align-self: flex-start; margin-top: auto; padding: 0 22px; min-height: 46px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; gap: 12px; }
+.role h2 { font: 400 clamp(30px, 3vw, 42px)/1 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); text-wrap: balance; }
+.role p { max-width: 34em; margin: 0; color: #3a3a3a; font-size: 17px; line-height: 1.6; }
+.role .page-link { justify-self: end; white-space: nowrap; padding: 0 22px; min-height: 46px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; gap: 12px; }
 .role .page-link:hover { text-decoration: none; background: #333; }
 .role .page-link svg { color: currentColor; }
 .role .page-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Mid widths: the button drops under the description so the text keeps room. */
+@media (min-width: 900px) and (max-width: 1179.98px) {
+  .role { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); row-gap: 16px; }
+  .role h2 { grid-row: 1 / 3; }
+  .role p, .role .page-link { grid-column: 2; }
+  .role .page-link { justify-self: start; }
+}
 
 /* FAQ: a note that stays in view on the left, the questions on the right. */
 .faq-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
@@ -110,10 +124,13 @@ li:hover > .item-art { transform: translateY(-8px) rotate(-2deg); }
 
 @media (max-width: 899px) {
   .roles { grid-template-columns: 1fr; }
-  .role { min-height: 0; }
-  .role .page-link { margin-top: 24px; }
+  .role { grid-template-columns: 1fr; grid-template-rows: none; }
+  .role h2 { grid-row: auto; }
+  .role p, .role .page-link { grid-column: 1; }
+  .role p { margin-top: 14px; }
+  .role .page-link { justify-self: start; margin-top: 20px; }
   .page-art { width: 100%; max-width: 440px; margin: 0 auto; justify-self: center; }
-  .state-art { height: 200px; margin-inline: 0; }
+  .state-art { height: 220px; margin: 8px auto 0; }
   .page-hero__grid, .split, .page-close__grid, .faq-layout { grid-template-columns: 1fr; }
   .faq-aside { position: static; }
   .steps { grid-template-columns: 1fr; }

@@ -10,7 +10,7 @@ export function PageArt({ scene }: { scene: keyof typeof PLANETS }) {
   return (
     <figure className="page-art" aria-hidden="true">
       <img src={`/art/world/${name}-560.webp`} srcSet={`/art/world/${name}-560.webp 560w, /art/world/${name}-1000.webp 1000w`}
-        sizes="(max-width: 899px) 90vw, 660px" alt="" width={1000} height={929} decoding="async" fetchPriority="high" />
+        sizes="(max-width: 899px) 90vw, 660px" alt="" width={1000} height={939} decoding="async" fetchPriority="high" />
     </figure>
   );
 }

@@ -1,12 +1,9 @@
 /* Photos: a tiled wall lined up with the rest of the page, and a dark viewer that opens over it. */
-.photos-page { width: 100%; max-width: calc(var(--wide) + var(--gutter) * 2); margin-inline: auto; padding: clamp(48px, 7vw, 96px) var(--gutter) clamp(72px, 10vw, 128px); }
-.gallery-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 20px 64px; align-items: end; margin-bottom: clamp(32px, 4vw, 48px); padding-bottom: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--ink); }
-.gallery-head h1 { font: 400 clamp(52px, 8vw, 104px)/.92 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
-.gallery-head p { color: var(--fg-soft); line-height: 1.65; }
-.gallery-head .gallery-head__count { margin-top: 12px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* No title band: the wall opens the page, in the same .wrap as every other page. */
+.gallery-body { padding-block: clamp(40px, 5vw, 72px) clamp(72px, 10vw, 128px); }
 
 /* Cells are 4:3. Rows are sized from the column width so every block keeps that shape. */
-.gallery { --cols: 4; --gap: clamp(8px, 1vw, 14px); --cell: calc((min(100vw - var(--gutter) * 2, var(--wide)) - var(--gap) * (var(--cols) - 1)) / var(--cols));
+.gallery { --cols: 4; --gap: clamp(8px, 1vw, 14px); --cell: calc((min(100vw, var(--wide)) - var(--gutter) * 2 - var(--gap) * (var(--cols) - 1)) / var(--cols));
   display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: calc(var(--cell) * .75); grid-auto-flow: dense; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 .gallery li { min-width: 0; }
 .gallery li[data-size="tall"] { grid-row: span 2; }
@@ -49,7 +46,6 @@
 .photo-viewer__caption { min-height: 24px; text-align: center; color: #d6d6d6; font-size: 15px; }
 @media (max-width: 650px) {
   .gallery { --cols: 2; }
-  .gallery-head { grid-template-columns: 1fr; }
   /* Arrows move under the photo so it can use the full width. */
   .photo-viewer__stage { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; }
   .photo-viewer__image { grid-column: 1 / -1; grid-row: 1; }
