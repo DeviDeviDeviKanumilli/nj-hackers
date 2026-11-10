@@ -113,6 +113,11 @@
    the ends fading out. Pointing at a row pauses it. */
 .home-team__rail { margin-top: clamp(28px, 3.5vw, 40px); overflow: hidden;
   mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%); }
+/* The moving row runs the full width of the screen, past the page margins, and is clipped with
+   the band while the band is still expanding. */
+.home-team { overflow-x: clip; }
+.home-team__rail:not([data-still]) { width: 100vw; margin-inline: calc(50% - 50vw);
+  clip-path: inset(0 calc(var(--edge) * (1 - var(--p, 1)))); }
 .home-team__list { --card: clamp(132px, 12vw, 164px); --gap: clamp(14px, 1.4vw, 20px);
   display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
   animation: team-drift calc(var(--count) * 1.4s) linear infinite; }
