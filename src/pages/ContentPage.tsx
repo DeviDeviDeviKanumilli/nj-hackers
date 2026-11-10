@@ -55,7 +55,7 @@ export function ContentPage({ page }: { page: Page }) {
   const comeBuild = <PageClose id="come-build" title="Come build with us." note={getInvolved.note} action={{ href: "/get-involved/", label: "Get involved" }} />;
 
   return (
-    <article className={isHackathons ? "inner-page tone-page" : "inner-page"}>
+    <article className="inner-page">
       <header className="page-hero">
         <div className={heroArt ? "wrap page-hero__grid" : "wrap"}>
           <div>
