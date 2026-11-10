@@ -166,10 +166,21 @@
   .home-mission__grid, .home-partners__head, .home-band__head { grid-template-columns: 1fr; align-items: start; }
   .home-reel { height: clamp(420px, 70svh, 560px); }
 }
+/* Three or four tiles (partners, sponsors) always split evenly: three share one row, and four go
+   2 × 2 on small tablets and one row from 760px. Never a row with an orphan. */
+@media (min-width: 561px) {
+  .home-logos:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-logos:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 561px) and (max-width: 759px) {
+  .home-logos:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 560px) {
   .home-mission__points li { grid-template-columns: 1fr; }
   /* Phones: logos and people two to a row, so the lists stay short. */
   .home-logos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* An odd one out takes the whole last row instead of sitting alone beside a gap. */
+  .home-logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-team__list { --card: 128px; --gap: 12px; }
   .home-team__rail[data-still] .home-team__list li { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
   .home-team__list h3 { font-size: 14px; }
@@ -177,3 +188,7 @@
   .home-logos img { max-height: 40px; }
   .home-logos .is-square img { max-height: 84px; }
 }
+
+/* Off screen, the loops hold still (set by usePauseOffscreen). */
+.home-reel[data-offscreen] .home-reel__col,
+.home-team__rail[data-offscreen] .home-team__list { animation-play-state: paused; }

@@ -59,7 +59,7 @@ for view in ("plug", "ask"):
     for t, d in zip(TURNS, done):
         img = Image.fromarray(d, "RGBA").crop(box)
         for size in (900, 520):
-            img.resize((size, round(img.height * size / img.width)), Image.LANCZOS).save(OUT / f"{view}-{t}-{size}.webp", "WEBP", quality=86, method=6)
+            img.resize((size, round(img.height * size / img.width)), Image.LANCZOS).save(OUT / f"{view}-{t}-{size}.webp", "WEBP", quality=78, method=6, alpha_quality=90)
     print(view, img.size, "->", (900, round(img.height * 900 / img.width)))
 
 # The "What it takes" icons: smaller stickers, sharing one crop so they line up in their row.
@@ -72,5 +72,5 @@ if all((RAW / f"icon-{n}.png").exists() for n in icons):
     for n, d in done.items():
         img = Image.fromarray(d, "RGBA").crop(box)
         for size in (400, 200):
-            img.resize((size, round(img.height * size / img.width)), Image.LANCZOS).save(OUT / f"icon-{n}-{size}.webp", "WEBP", quality=88, method=6)
+            img.resize((size, round(img.height * size / img.width)), Image.LANCZOS).save(OUT / f"icon-{n}-{size}.webp", "WEBP", quality=78, method=6, alpha_quality=90)
     print("icons", img.size, "->", (400, round(img.height * 400 / img.width)))

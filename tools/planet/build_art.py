@@ -114,7 +114,7 @@ def build(group, big, small, pitch, slip, joint=True):
         img = Image.fromarray(arr, "RGBA").crop(box if joint else union_box([arr], 6))
         for size in (big, small):
             out = img.resize((size, round(img.height * size / img.width)), Image.LANCZOS)
-            out.save(OUT / f"{name}-{size}.webp", "WEBP", quality=88, method=6)
+            out.save(OUT / f"{name}-{size}.webp", "WEBP", quality=78, method=6, alpha_quality=90)
         print(name, img.size, "->", (big, round(img.height * big / img.width)))
 
 

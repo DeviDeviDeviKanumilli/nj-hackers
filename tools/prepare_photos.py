@@ -61,7 +61,9 @@ for index, (name, alt, caption) in enumerate(SELECTED, 1):
             resized = image.copy()
             resized.thumbnail((size, size * 8), Image.Resampling.LANCZOS)
             target = OUTPUT / f"{slug}-{size}.webp"
-            resized.save(target, "WEBP", quality=84, method=6)
+            # Grid sizes at 76 (indistinguishable at the size they're drawn, about a quarter smaller);
+            # the full-screen viewer's 1800px copy keeps a little more.
+            resized.save(target, "WEBP", quality=80 if size == 1800 else 76, method=6)
             variants.append({"src": f"/photos/{target.name}", "width": resized.width})
     photos.append({"id": slug, "alt": alt, "caption": caption, "width": width, "height": height,
                    "src": variants[1]["src"], "large": variants[2]["src"],

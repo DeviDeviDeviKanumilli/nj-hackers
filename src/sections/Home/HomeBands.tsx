@@ -81,8 +81,27 @@ function useExpandingBands() {
   }, []);
 }
 
+// The photo reel and the team row loop forever; they stop while they're off screen, so a phone
+// isn't redrawing them for nobody.
+function usePauseOffscreen() {
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const loops = Array.from(document.querySelectorAll<HTMLElement>(".home-reel, .home-team__rail:not([data-still])"));
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) delete el.dataset.offscreen;
+        else el.dataset.offscreen = "";
+      }
+    }, { rootMargin: "100px 0px" });
+    loops.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 export function HomeBands() {
   useExpandingBands();
+  usePauseOffscreen();
   // Two columns of photos for the reel, dealt out alternately so each gets a mix.
   const columns = [photos.filter((_, index) => index % 2 === 0), photos.filter((_, index) => index % 2 === 1)];
   return (

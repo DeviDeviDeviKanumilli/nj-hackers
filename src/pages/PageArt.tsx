@@ -39,7 +39,22 @@ export function MascotArt({ scene, inSection = false, className = "" }: { scene:
     const host = ref.current;
     if (!host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const frames = Array.from(host.querySelectorAll<HTMLImageElement>("img"));
-    let shown = 0, queued = 0;
+    let shown = 0, queued = 0, idle = 0;
+    // Only the first frame is in the page's HTML. The turn frames load once the page has settled
+    // (or on the first scroll), so they never compete with the first paint; a frame is only shown
+    // once it has loaded, so the turn never flashes empty.
+    const ready = (img: HTMLImageElement) => img.complete && img.naturalWidth > 0;
+    const loadFrames = () => {
+      window.removeEventListener("scroll", loadFrames);
+      for (const img of frames) {
+        if (!img.dataset.srcset) continue;
+        img.addEventListener("load", onScroll, { once: true });
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src ?? "";
+        delete img.dataset.srcset;
+        delete img.dataset.src;
+      }
+    };
     const update = () => {
       queued = 0;
       let progress: number;
@@ -51,26 +66,41 @@ export function MascotArt({ scene, inSection = false, className = "" }: { scene:
         progress = Math.max(0, window.scrollY) / Math.max(240, (band?.offsetHeight ?? 600) * 0.75);
       }
       const next = Math.min(frames.length - 1, Math.max(0, Math.round(progress * (frames.length - 1))));
-      if (next === shown) return;
+      if (next === shown || !ready(frames[next])) return;
       frames[shown].removeAttribute("data-on");
       frames[next].setAttribute("data-on", "");
       shown = next;
     };
     const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", loadFrames, { passive: true, once: true });
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const whenIdle = () => { idle = hasIdle ? window.requestIdleCallback(loadFrames, { timeout: 3000 }) : globalThis.setTimeout(loadFrames, 1200); };
+    if (document.readyState === "complete") whenIdle(); else window.addEventListener("load", whenIdle, { once: true });
     update();
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(queued); };
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", loadFrames);
+      window.removeEventListener("load", whenIdle);
+      if (hasIdle) window.cancelIdleCallback(idle); else globalThis.clearTimeout(idle);
+      cancelAnimationFrame(queued);
+    };
   }, [inSection]);
   const { height } = MASCOTS[scene];
   return (
     <figure className={`page-art page-art--mascot ${className}`} aria-hidden="true">
       <div ref={ref} className="page-art__float" data-glitch-style="blocks">
-        {TURNS.map((turn, i) => (
-          <img key={turn} className="page-art__frame" data-on={i === 0 ? "" : undefined}
-            src={`/art/mascot/${scene}-${turn}-520.webp`} srcSet={`/art/mascot/${scene}-${turn}-520.webp 520w, /art/mascot/${scene}-${turn}-900.webp 900w`}
-            sizes={inSection ? "260px" : "(max-width: 899px) 80vw, 440px"} alt="" width={900} height={height} decoding="async"
-            loading={inSection ? "lazy" : undefined} fetchPriority={inSection ? undefined : i === 0 ? "high" : "low"} />
-        ))}
+        {TURNS.map((turn, i) => {
+          const src = `/art/mascot/${scene}-${turn}-520.webp`;
+          const srcSet = `${src} 520w, /art/mascot/${scene}-${turn}-900.webp 900w`;
+          // The first frame loads with the page; the rest wait (see loadFrames above).
+          const files = i === 0 ? { src, srcSet } : { "data-src": src, "data-srcset": srcSet };
+          return (
+            <img key={turn} className="page-art__frame" data-on={i === 0 ? "" : undefined} {...files}
+              sizes={inSection ? "(max-width: 899px) 220px, 260px" : "(max-width: 899px) min(80vw, 320px), 440px"} alt="" width={900} height={height} decoding="async"
+              loading={inSection ? "lazy" : undefined} fetchPriority={inSection ? undefined : i === 0 ? "high" : "low"} />
+          );
+        })}
       </div>
     </figure>
   );
