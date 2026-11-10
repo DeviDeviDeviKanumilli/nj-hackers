@@ -39,8 +39,8 @@
 .home-reel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.2vw, 16px); height: clamp(520px, 78svh, 760px); overflow: hidden;
   mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%); }
 .home-reel:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
-.home-reel__col { display: flex; flex-direction: column; height: max-content; animation: reel-up 130s linear infinite; }
-.home-reel__col[data-dir="down"] { animation-name: reel-down; animation-duration: 156s; }
+.home-reel__col { display: flex; flex-direction: column; height: max-content; animation: reel-up 65s linear infinite; }
+.home-reel__col[data-dir="down"] { animation-name: reel-down; animation-duration: 78s; }
 .home-reel:hover .home-reel__col, .home-reel:focus-visible .home-reel__col { animation-play-state: paused; }
 .home-reel__set { display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 16px); padding-bottom: clamp(10px, 1.2vw, 16px); }
 .home-reel img { display: block; width: 100%; height: auto; background: #d2d2d2; }
