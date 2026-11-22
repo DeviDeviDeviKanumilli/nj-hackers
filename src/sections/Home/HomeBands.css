@@ -121,7 +121,7 @@
 .home-team__list { --card: clamp(132px, 12vw, 164px); --gap: clamp(14px, 1.4vw, 20px);
   display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
   animation: team-drift calc(var(--count) * 1.4s) linear infinite; }
-/* The regional leads hold still, wrapping onto a second line on narrow screens. */
+/* The leads and liaisons hold still, wrapping onto a second line on narrow screens. */
 .home-team__rail[data-still] { overflow: visible; mask-image: none; }
 .home-team__rail[data-still] .home-team__list { flex-wrap: wrap; width: auto; row-gap: 24px; animation: none; }
 .home-team__rail:hover .home-team__list, .home-team__rail:focus-within .home-team__list { animation-play-state: paused; }
@@ -142,7 +142,7 @@
 .home-team__list h3 a { color: inherit; text-decoration: none; }
 .home-team__list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-team__list p { margin-top: 4px; color: var(--fg-soft); }
-/* Regional leads: a second row under the core team, on the same grid so the cards line up. */
+/* Leads and liaisons: a second row under the core team, on the same grid so the cards line up. */
 .home-team__group { margin-top: clamp(40px, 5vw, 56px); padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .28); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
 .home-team__group + .home-team__rail { margin-top: 20px; }
 .home-team__list .is-empty .home-team__photo { background: transparent; border: 2px dashed rgb(255 255 255 / .35); }

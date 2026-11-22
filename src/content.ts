@@ -80,15 +80,17 @@ export const team: Member[] = [
   { role: "Treasurer", photo: "/team/treasurer-400.webp" },
   { role: "Technical Lead", photo: "/team/technical-lead-400.webp" },
   { role: "Event Coordinator", photo: "/team/event-coordinator-400.webp" },
-  { role: "Sponsorships and Partnerships", photo: "/team/sponsorships-partnerships-400.webp" },
   { role: "Social Media Manager", photo: "/team/social-media-manager-400.webp" },
 ];
-export const regionalLeads: Member[] = [
+// The second row under the core team: regional leads, then sponsorships and partnerships liaisons.
+export const leads: Member[] = [
   { role: "Regional Lead", photo: "/team/regional-lead-1-400.webp" },
-  { role: "Regional Lead", photo: "/team/regional-lead-2-400.webp" },
-  { role: "Regional Lead", photo: "/team/regional-lead-3-400.webp" },
   { role: "Regional Lead", photo: "/team/regional-lead-4-400.webp" },
   { role: "Regional Lead", photo: "/team/regional-lead-5-400.webp" },
+  { role: "Regional Lead", photo: "/team/regional-lead-6-400.webp" },
+  { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-400.webp" },
+  { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-2-400.webp" },
+  { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-3-400.webp" },
 ];
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];

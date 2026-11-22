@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { mission, partners, partnersBand, regionalLeads, sponsors, sponsorsBand, team, teamBand, type Member, type Partner } from "../../content";
+import { leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, type Member, type Partner } from "../../content";
 import photos from "../../photos.json";
 import "./HomeBands.css";
 
@@ -22,7 +22,7 @@ function Logos({ items }: { items: (Partner & { placeholder?: boolean })[] }) {
 }
 
 // One row of people drifting sideways on a loop, like the photo reel above, or holding still
-// (`still`, the regional leads). A moving row holds the people twice so the loop is seamless (the second
+// (`still`, the leads and liaisons). A moving row holds the people twice so the loop is seamless (the second
 // copy is hidden from screen readers). It pauses while pointed at or focused, and under reduced
 // motion it holds still and scrolls by hand instead.
 function People({ members, label, still = false }: { members: Member[]; label: string; still?: boolean }) {
@@ -172,9 +172,9 @@ export function HomeBands() {
               <p>{teamBand.note}</p>
             </div>
             <People members={team} label="The team" />
-            {regionalLeads.length > 0 && <>
-              <h3 className="home-team__group" id="regional-heading">Regional leads</h3>
-              <People members={regionalLeads} label="Regional leads" still />
+            {leads.length > 0 && <>
+              <h3 className="home-team__group" id="leads-heading">Leads and liaisons</h3>
+              <People members={leads} label="Leads and liaisons" still />
             </>}
           </div>
         </section>
