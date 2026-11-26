@@ -98,7 +98,7 @@ export const leads: Member[] = [
 export const volunteers: Member[] = [
   { name: "Caden Huh", role: "Volunteer", photo: "/team/volunteer-caden-huh-400.webp" },
   { name: "Ashwin Madhan", role: "Volunteer", photo: "/team/volunteer-ashwin-madhan-400.webp" },
-  { role: "Volunteer", placeholder: true },
+  { name: "Junyi Liu", role: "Volunteer", photo: "/team/volunteer-junyi-liu-400.webp" },
   { role: "Volunteer", placeholder: true },
 ];
 
