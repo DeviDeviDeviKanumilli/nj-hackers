@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, type Member, type Partner } from "../../content";
+import { leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, volunteers, type Member, type Partner } from "../../content";
 import photos from "../../photos.json";
 import "./HomeBands.css";
 
@@ -25,7 +25,7 @@ function Logos({ items }: { items: (Partner & { placeholder?: boolean })[] }) {
 // (`still`, the leads and liaisons). A moving row holds the people twice so the loop is seamless (the second
 // copy is hidden from screen readers). It pauses while pointed at or focused, and under reduced
 // motion it holds still and scrolls by hand instead.
-function People({ members, label, still = false }: { members: Member[]; label: string; still?: boolean }) {
+function People({ members, label, still = false, cols }: { members: Member[]; label: string; still?: boolean; cols?: number }) {
   // A short row is repeated within each copy so one copy is always wider than the screen.
   const repeat = still ? 1 : Math.max(1, Math.ceil(10 / members.length));
   const set = Array.from({ length: repeat }, () => members).flat();
@@ -41,12 +41,15 @@ function People({ members, label, still = false }: { members: Member[]; label: s
   );
   return (
     <div className="home-team__rail" data-still={still ? "" : undefined}>
-      <ul className="home-team__list" aria-label={label} style={{ ["--count" as string]: set.length }}>
+      <ul className="home-team__list" aria-label={label} style={{ ["--count" as string]: set.length, ["--cols" as string]: cols ?? set.length }}>
         {(still ? [0] : [0, 1]).flatMap((copy) => set.map((member, index) => card(member, index, copy)))}
       </ul>
     </div>
   );
 }
+
+// The still rows share one column count, so the leads and the volunteers line up card for card.
+const stillCols = Math.max(leads.length, volunteers.length);
 
 const initials = (name = "") => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 
@@ -174,7 +177,11 @@ export function HomeBands() {
             <People members={team} label="The team" />
             {leads.length > 0 && <>
               <h3 className="home-team__group" id="leads-heading">Leads and liaisons</h3>
-              <People members={leads} label="Leads and liaisons" still />
+              <People members={leads} label="Leads and liaisons" still cols={stillCols} />
+            </>}
+            {volunteers.length > 0 && <>
+              <h3 className="home-team__group" id="volunteers-heading">Volunteers</h3>
+              <People members={volunteers} label="Volunteers" still cols={stillCols} />
             </>}
           </div>
         </section>

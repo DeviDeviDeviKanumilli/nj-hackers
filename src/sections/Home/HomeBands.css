@@ -121,9 +121,12 @@
 .home-team__list { --card: clamp(132px, 12vw, 164px); --gap: clamp(14px, 1.4vw, 20px);
   display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none;
   animation: team-drift calc(var(--count) * 1.4s) linear infinite; }
-/* The leads and liaisons hold still, wrapping onto a second line on narrow screens. */
 .home-team__rail[data-still] { overflow: visible; mask-image: none; }
-.home-team__rail[data-still] .home-team__list { flex-wrap: wrap; width: auto; row-gap: 24px; animation: none; }
+/* The leads and liaisons, and the volunteers, hold still and spread across the full width of the
+   page: one column per lead on wide screens, four to a row on tablets (leads above, liaisons below), three on phones. */
+.home-team__rail[data-still] .home-team__list { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  width: auto; row-gap: 24px; animation: none; }
+@media (max-width: 899px) { .home-team__rail[data-still] .home-team__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .home-team__rail:hover .home-team__list, .home-team__rail:focus-within .home-team__list { animation-play-state: paused; }
 .home-team__list li { flex: 0 0 var(--card); }
 /* Half the row is one copy of the people plus one gap. */
@@ -141,7 +144,7 @@
 .home-team__list h3 { margin-top: 12px; font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: #fff; }
 .home-team__list h3 a { color: inherit; text-decoration: none; }
 .home-team__list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.home-team__list p { margin-top: 4px; color: var(--fg-soft); }
+.home-team__list p { margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--fg-soft); }
 /* Leads and liaisons: a second row under the core team, on the same grid so the cards line up. */
 .home-team__group { margin-top: clamp(40px, 5vw, 56px); padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .28); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
 .home-team__group + .home-team__rail { margin-top: 20px; }
@@ -182,7 +185,7 @@
   /* An odd one out takes the whole last row instead of sitting alone beside a gap. */
   .home-logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-team__list { --card: 128px; --gap: 12px; }
-  .home-team__rail[data-still] .home-team__list li { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+  .home-team__rail[data-still] .home-team__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-team__list h3 { font-size: 14px; }
   .home-logos li { min-height: 112px; padding: 16px; }
   .home-logos img { max-height: 40px; }

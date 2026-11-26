@@ -63,7 +63,7 @@ export const sponsorsBand = {
 };
 export const sponsors: (Partner & { placeholder?: boolean })[] = [
   { name: "Velvt", href: "https://getvelvt.com/", tile: "#ffffff", logo: { src: "/partners/velvt.webp", width: 256, height: 120 } },
-  { name: "Sponsor", placeholder: true },
+  { name: "Hack Club", href: "https://hackclub.com/", tile: "#ffffff", logo: { src: "/partners/hack-club.svg", width: 526, height: 184 } },
   { name: "Sponsor", placeholder: true },
   { name: "Sponsor", placeholder: true },
 ];
@@ -80,6 +80,7 @@ export const team: Member[] = [
   { role: "Treasurer", photo: "/team/treasurer-400.webp" },
   { role: "Technical Lead", photo: "/team/technical-lead-400.webp" },
   { role: "Event Coordinator", photo: "/team/event-coordinator-400.webp" },
+  { role: "Event Coordinator", photo: "/team/event-coordinator-2-400.webp" },
   { role: "Social Media Manager", photo: "/team/social-media-manager-400.webp" },
 ];
 // The second row under the core team: regional leads, then sponsorships and partnerships liaisons.
@@ -91,6 +92,14 @@ export const leads: Member[] = [
   { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-400.webp" },
   { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-2-400.webp" },
   { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-3-400.webp" },
+];
+// Volunteers, with photos in public/team/. The empty slots are PLACEHOLDERS: replace them with real
+// people as they come in.
+export const volunteers: Member[] = [
+  { name: "Caden Huh", role: "Volunteer", photo: "/team/volunteer-caden-huh-400.webp" },
+  { role: "Volunteer", placeholder: true },
+  { role: "Volunteer", placeholder: true },
+  { role: "Volunteer", placeholder: true },
 ];
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];
