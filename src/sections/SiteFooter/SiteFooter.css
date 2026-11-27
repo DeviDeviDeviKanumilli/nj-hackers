@@ -12,7 +12,9 @@ body:has(.home-team) .site-footer { border-top-color: transparent; }
   gap: 8px 28px; max-width: var(--wide); min-height: 88px; margin-inline: auto;
   padding: 20px var(--gutter);
 }
-.site-footer p span { margin-inline: 10px; color: #a0a0a0; }
+.site-footer p { display: flex; align-items: center; flex-wrap: wrap; }
+.site-footer__logo { display: block; width: auto; height: 24px; }
+.site-footer p span { margin-inline: 12px; color: #a0a0a0; }
 .site-footer a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
 .site-footer a { color: #fff; }
 .site-footer a:hover { color: var(--pink); }
@@ -20,4 +22,7 @@ body:has(.home-team) .site-footer { border-top-color: transparent; }
 .site-footer ::selection { background: var(--pink); color: var(--ink); }
 @media (max-width: 600px) {
   .site-footer__inner { padding-block: 20px; gap: 0; flex-direction: column; align-items: flex-start; }
+  /* The logo sits on its own line above the line of text, so the slash between them goes. */
+  .site-footer p { gap: 10px; }
+  .site-footer p span { display: none; }
 }

@@ -108,45 +108,40 @@
 .home-partners, .home-sponsors, .home-team { padding-block: clamp(56px, 6vw, 88px); }
 .home-logos { margin-top: clamp(28px, 3.5vw, 44px); }
 
-/* Team: an org chart that holds still. One grid for every group, so the cards line up from group to
-   group: 9 columns on desktop (founders and core team across the top, regional leads and liaisons at
-   either end of the next row, then the volunteers and a join slot), 4 on tablets, 3 on phones. */
-.staff { --g: clamp(12px, 1.6vw, 20px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--g); row-gap: clamp(36px, 4.5vw, 52px); margin-top: clamp(32px, 4vw, 48px); }
-.staff__group { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: auto 1fr; align-content: start; }
-.staff__label { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .28);
-  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #ededed; }
-/* Section numbers, like the parts of a masthead. */
-.staff__num { font: 400 12px/1 var(--mono); letter-spacing: .04em; color: #fff; padding: 4px 6px; border-radius: 4px; background: rgb(0 0 0 / .28); }
-.staff__list { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 22px; margin: 0; padding: 0; list-style: none; }
-.staff__list > li { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; }
-.home-team__photo { --tint: #f6bdd6; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: var(--tint); box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 10px 24px -14px rgb(0 0 0 / .55); }
-.staff__list li:nth-child(3n+2) .home-team__photo { --tint: #bfcbf4; }
-.staff__list li:nth-child(3n+3) .home-team__photo { --tint: #cacaca; }
-.home-team__photo img { width: 100%; height: 100%; object-fit: cover; }
-.home-team__photo span { font: 400 56px/1 var(--gothic); color: var(--ink); }
-.staff__list h3 { margin-top: 11px; font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: #fff; }
-.staff__list h3 a { color: inherit; text-decoration: none; }
-.staff__list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.staff__list p { margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--fg-soft); }
-.staff__list .is-empty .home-team__photo { background: transparent; border: 2px dashed rgb(255 255 255 / .35); }
-.staff__list .is-empty h3, .staff__list .is-empty p { color: rgb(255 255 255 / .6); }
-/* The core team's last slot: a dashed card that leads to Get involved. */
-.staff__join a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; aspect-ratio: 1; border: 2px dashed rgb(255 255 255 / .45); border-radius: 12px;
-  color: #fff; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; transition: background-color .2s, border-color .2s; }
-.staff__join-mark { font: 400 44px/1 var(--gothic); text-shadow: -2px -1px 0 #00b7eb, 2px 1px 0 var(--pink); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-.staff__join a:hover, .staff__join a:focus-visible { background: rgb(255 255 255 / .08); border-style: solid; border-color: #fff; }
-.staff__join a:hover .staff__join-mark { transform: rotate(90deg); }
-@media (min-width: 600px) {
-  .staff { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .staff__list > li { grid-column: span 1; }
+/* Team: a masthead. One row per group, hairlines between, the group's name in a narrow column on
+   the left and its people on the right in round portraits.
+   Every group fits on one line on desktops; on phones the name sits above and people go 3 to a row. */
+.home-team .wrap { max-width: 1680px; padding-inline: clamp(16px, 2.6vw, 40px); }
+.staff { --av: clamp(88px, 7.6vw, 124px); --g: clamp(20px, 2.2vw, 32px); margin-top: clamp(28px, 3.5vw, 44px); }
+.staff__row:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .22); }
+.staff__row { display: grid; grid-template-columns: minmax(160px, 15%) 1fr; gap: 16px var(--g); padding-block: clamp(26px, 3vw, 36px); border-top: 1px solid rgb(255 255 255 / .22); }
+.staff__label { padding-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: #ededed; }
+.staff__people { display: flex; flex-wrap: wrap; gap: 24px var(--g); margin: 0; padding: 0; list-style: none; }
+.staff__card { width: var(--av); text-align: center; }
+.home-team__photo { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #5a5a5a; box-shadow: 0 0 0 1px rgb(255 255 255 / .2); }
+.home-team__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.home-team__photo span { font: 400 40px/1 var(--gothic); color: #fff; }
+@media (hover: hover) {
+  .staff__card:hover .home-team__photo img { transform: scale(1.05); }
 }
-@media (min-width: 1000px) {
-  .staff { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-  .staff__group--founders { grid-column: 1 / 3; }
-  .staff__group--core { grid-column: 3 / 10; }
-  .staff__group--regional { grid-column: 1 / 5; }
-  .staff__group--liaisons { grid-column: 7 / 10; }
+.staff__card h3 { margin-top: 12px; font-size: 14px; line-height: 1.3; font-weight: 600; color: #fff; }
+.staff__card h3 a { color: inherit; text-decoration: none; }
+.staff__card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.staff__card p { margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--fg-soft); }
+.staff__card.is-empty .home-team__photo { background: transparent; border: 2px dashed rgb(255 255 255 / .35); box-shadow: none; }
+.staff__card.is-empty h3, .staff__card.is-empty p { color: rgb(255 255 255 / .6); }
+.staff__join { margin-top: clamp(24px, 3vw, 32px); color: var(--fg-soft); font-size: 15px; }
+.staff__join a { margin-left: 6px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.staff__join a span { display: inline-block; transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.staff__join a:hover span { transform: translateX(3px); }
+@media (max-width: 759px) {
+  .staff__row { grid-template-columns: 1fr; }
+  .staff__label { padding-top: 0; }
+  .staff { --g: 14px; }
+  .staff__people { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .staff__card { width: auto; }
 }
+@media (prefers-reduced-motion: reduce) { .home-team__photo img { transition: none; } }
 
 /* Desktop: the mission is one screen. Type, spacing and the reel are sized by the window's
    height as well as its width (the header is hidden while scrolling down, so the full height is
@@ -181,7 +176,7 @@
   .home-logos { grid-template-columns: 1fr 1fr; gap: 10px; }
   /* An odd one out takes the whole last row instead of sitting alone beside a gap. */
   .home-logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .staff__list h3 { font-size: 14px; }
+  .staff__card h3 { font-size: 13px; }
   .home-logos li { min-height: 112px; padding: 16px; }
   .home-logos img { max-height: 40px; }
   .home-logos .is-square img { max-height: 84px; }

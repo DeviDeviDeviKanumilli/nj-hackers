@@ -21,11 +21,10 @@ function Logos({ items }: { items: (Partner & { placeholder?: boolean })[] }) {
   );
 }
 
-// One person: the photo on a tint from the mission panel, then their name and role (or the role alone
-// until a name is filled in).
+// One person: a round portrait, then their name and role (or the role alone until a name is filled in).
 function Person({ member }: { member: Member }) {
   return (
-    <li className={member.placeholder ? "is-empty" : undefined}>
+    <li className={`staff__card${member.placeholder ? " is-empty" : ""}`}>
       <div className="home-team__photo">
         {member.photo ? <img src={member.photo} alt={member.name ?? member.role} width={400} height={400} loading="lazy" decoding="async" /> : <span aria-hidden="true">{member.placeholder ? "" : initials(member.name)}</span>}
       </div>
@@ -36,44 +35,28 @@ function Person({ member }: { member: Member }) {
   );
 }
 
-// The staff as an org chart on one grid: the founders and the core team share the top row, the
-// regional leads and the sponsorships liaisons sit at either end of the next, and the volunteers fill
-// the last, ending in a slot that invites people to join. Each group is numbered like a masthead
-// section. Nothing moves.
+// The staff as a masthead, like the credits page of a magazine: one quiet row per group, the group's
+// name on the left and its people on the right, with hairlines between.
 function Staff() {
-  const founders = team.filter((m) => m.role === "Founder");
-  const core = team.filter((m) => m.role !== "Founder");
-  const regional = leads.filter((m) => /regional/i.test(m.role));
-  // Under the "Sponsorships and partnerships" heading, the liaisons' cards just say "Liaison".
-  const liaisons = leads.filter((m) => !/regional/i.test(m.role)).map((m) => ({ ...m, role: m.role.replace(/^Sponsorships and Partnerships /, "") }));
   const groups = [
-    { key: "founders", title: "Founders", people: founders },
-    { key: "core", title: "Core team", people: core },
-    { key: "regional", title: "Regional leads", people: regional },
-    { key: "liaisons", title: "Sponsorships and partnerships", people: liaisons },
-    { key: "volunteers", title: "Volunteers", people: volunteers, join: true },
+    { key: "founders", title: "Founders", people: team.filter((m) => m.role === "Founder") },
+    { key: "core", title: "Core team", people: team.filter((m) => m.role !== "Founder") },
+    { key: "regional", title: "Regional leads", people: leads.filter((m) => /regional/i.test(m.role)) },
+    // Under the "Sponsorships and partnerships" heading, the liaisons' cards just say "Liaison".
+    { key: "partnerships", title: "Sponsorships and partnerships", people: leads.filter((m) => !/regional/i.test(m.role)).map((m) => ({ ...m, role: m.role.replace(/^Sponsorships and Partnerships /, "") })) },
+    { key: "volunteers", title: "Volunteers", people: volunteers },
   ].filter((g) => g.people.length > 0);
   return (
     <div className="staff">
-      {groups.map((group, index) => (
-        <section key={group.key} className={`staff__group staff__group--${group.key}`} aria-labelledby={`staff-${group.key}`}>
-          <h3 className="staff__label" id={`staff-${group.key}`}>
-            <span className="staff__num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            {group.title}
-          </h3>
-          <ul className="staff__list">
+      {groups.map((group) => (
+        <section key={group.key} className="staff__row" aria-labelledby={`staff-${group.key}`}>
+          <h3 className="staff__label" id={`staff-${group.key}`}>{group.title}</h3>
+          <ul className="staff__people">
             {group.people.map((member, i) => <Person key={i} member={member} />)}
-            {group.join && (
-              <li className="staff__join">
-                <a href="/get-involved/">
-                  <span className="staff__join-mark" aria-hidden="true">+</span>
-                  <span>Join the team</span>
-                </a>
-              </li>
-            )}
           </ul>
         </section>
       ))}
+      <p className="staff__join">Want to help run NJ Hackers? <a href="/get-involved/">Join the team <span aria-hidden="true">→</span></a></p>
     </div>
   );
 }

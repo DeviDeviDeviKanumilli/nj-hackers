@@ -1,4 +1,4 @@
-/* The original seal, wordmark and desktop navigation, on a grey that lightens toward the page. */
+/* The logo and desktop navigation, on a grey that lightens toward the page. */
 .site-header {
   position: sticky; top: 0; z-index: 50; height: var(--header);
   background: linear-gradient(to bottom, #d6d6d6 0%, #e6e6e6 55%, #f6f6f6 100%);
@@ -10,13 +10,12 @@
 }
 .site-header__brand {
   position: relative; z-index: 2; display: inline-flex; flex: none; align-items: center;
-  gap: 12px; min-height: 44px; color: var(--fg); font: 700 18px/1 var(--sans);
+  gap: 10px; min-height: 44px; color: var(--fg); font: 700 18px/1 var(--sans);
   letter-spacing: -.02em; text-decoration: none;
 }
-.site-header__seal { width: 40px; height: 40px; border-radius: 50%; transition: box-shadow 220ms ease; }
-.site-header__brand:hover .site-header__seal {
-  box-shadow: 0 0 0 2px #e6e6e6, 0 0 0 3px var(--blue);
-}
+/* The state on its black tile, then the name in the site's type. */
+.site-header__mark { display: block; width: 32px; height: 32px; transition: transform 220ms cubic-bezier(.2, .8, .2, 1); }
+.site-header__brand:hover .site-header__mark { transform: rotate(-6deg); }
 .site-header .site-header__nav { display: flex; align-items: center; min-width: 0; }
 /* Native links keep navigation instant, including before hydration. */
 .site-nav ul { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); }
@@ -42,7 +41,6 @@
   .site-nav a { padding-inline: var(--pad); font-size: clamp(13px, 3.7vw, 14px); white-space: nowrap; text-underline-offset: 6px; }
 }
 @media (min-width: 620px) and (max-width: 899.98px) { .site-nav ul { gap: clamp(14px, 2.4vw, 24px); } }
-@media (max-width: 379.98px) { .site-header__brand { gap: 10px; font-size: 17px; } }
 @media (max-width: 339.98px) { .site-header .site-header__nav { --pad: 3px; } .site-nav a { font-size: 12.5px; } }
 /* Hide on scroll down, show on scroll up (see SiteHeader.tsx). */
 .site-header { transition: transform 320ms cubic-bezier(.2, .7, .2, 1); }

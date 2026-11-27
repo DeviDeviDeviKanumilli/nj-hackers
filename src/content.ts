@@ -73,25 +73,25 @@ export const sponsors: (Partner & { placeholder?: boolean })[] = [
 export type Member = { name?: string; role: string; photo?: string; href?: string; placeholder?: boolean };
 export const teamBand = { title: "Our team", note: "The people who run NJ Hackers and its events." };
 export const team: Member[] = [
-  { role: "Founder", photo: "/team/founder-1-400.webp" },
-  { role: "Founder", photo: "/team/founder-2-400.webp" },
-  { role: "Commodore", photo: "/team/commodore-400.webp" },
-  { role: "Outreach Lead", photo: "/team/outreach-lead-400.webp" },
-  { role: "Treasurer", photo: "/team/treasurer-400.webp" },
-  { role: "Technical Lead", photo: "/team/technical-lead-400.webp" },
-  { role: "Event Coordinator", photo: "/team/event-coordinator-400.webp" },
-  { role: "Event Coordinator", photo: "/team/event-coordinator-2-400.webp" },
-  { role: "Social Media Manager", photo: "/team/social-media-manager-400.webp" },
+  { name: "Devi Kanumilli", role: "Founder", photo: "/team/founder-1-400.webp" },
+  { name: "Ethan Wellner", role: "Founder", photo: "/team/founder-2-400.webp" },
+  { name: "Sparsh Roy", role: "Commodore", photo: "/team/commodore-400.webp" },
+  { name: "Arisha Islam", role: "Outreach Lead", photo: "/team/outreach-lead-400.webp" },
+  { name: "Rahul Allala", role: "Treasurer", photo: "/team/treasurer-400.webp" },
+  { name: "Wasim Vorvoi", role: "Technical Lead", photo: "/team/technical-lead-400.webp" },
+  { name: "Ishaan Arya", role: "Event Coordinator", photo: "/team/event-coordinator-400.webp" },
+  { name: "Aditya Ravishankar", role: "Event Coordinator", photo: "/team/event-coordinator-2-400.webp" },
+  { name: "Adithiya Venkatakrishnan", role: "Social Media Manager", photo: "/team/social-media-manager-400.webp" },
 ];
 // The second row under the core team: regional leads, then sponsorships and partnerships liaisons.
 export const leads: Member[] = [
-  { role: "Regional Lead", photo: "/team/regional-lead-1-400.webp" },
-  { role: "Regional Lead", photo: "/team/regional-lead-4-400.webp" },
-  { role: "Regional Lead", photo: "/team/regional-lead-5-400.webp" },
-  { role: "Regional Lead", photo: "/team/regional-lead-6-400.webp" },
-  { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-400.webp" },
-  { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-2-400.webp" },
-  { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-3-400.webp" },
+  { name: "Daksh Sharma", role: "Regional Lead", photo: "/team/regional-lead-1-400.webp" },
+  { name: "Matthew Kwo", role: "Regional Lead", photo: "/team/regional-lead-4-400.webp" },
+  { name: "Kieran Zhu", role: "Regional Lead", photo: "/team/regional-lead-5-400.webp" },
+  { name: "Deva Lingam", role: "Regional Lead", photo: "/team/regional-lead-6-400.webp" },
+  { name: "Advaith Banigandlapati", role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-400.webp" },
+  { name: "Aarush Pandey", role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-2-400.webp" },
+  { name: "Avignha Sharma", role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-3-400.webp" },
 ];
 // Volunteers, with photos in public/team/.
 export const volunteers: Member[] = [
