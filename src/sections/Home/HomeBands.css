@@ -123,8 +123,8 @@
   animation: team-drift calc(var(--count) * 1.4s) linear infinite; }
 .home-team__rail[data-still] { overflow: visible; mask-image: none; }
 /* The leads and liaisons, and the volunteers, hold still and spread across the full width of the
-   page: one column per lead on wide screens, four to a row on tablets (leads above, liaisons below), three on phones. */
-.home-team__rail[data-still] .home-team__list { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+   page: one column per person on wide screens, four to a row on tablets (leads above, liaisons below), three on phones. */
+.home-team__rail[data-still] .home-team__list { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr));
   width: auto; row-gap: 24px; animation: none; }
 @media (max-width: 899px) { .home-team__rail[data-still] .home-team__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .home-team__rail:hover .home-team__list, .home-team__rail:focus-within .home-team__list { animation-play-state: paused; }

@@ -101,6 +101,8 @@ export const volunteers: Member[] = [
   { name: "Rithvik Hariprakash", role: "Programmer", photo: "/team/volunteer-rithvik-hariprakash-400.webp" },
   { name: "Vyom Singh", role: "Social Media", photo: "/team/volunteer-vyom-singh-400.webp" },
   { name: "Aditya Ashwin", role: "Volunteer", photo: "/team/volunteer-aditya-ashwin-400.webp" },
+  { name: "Rina Lee", role: "Volunteer", photo: "/team/volunteer-rina-lee-400.webp" },
+  { name: "Arnav Saxena", role: "Volunteer", photo: "/team/volunteer-arnav-saxena-400.webp" },
 ];
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];
