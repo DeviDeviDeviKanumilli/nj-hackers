@@ -93,13 +93,14 @@ export const leads: Member[] = [
   { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-2-400.webp" },
   { role: "Sponsorships and Partnerships Liaison", photo: "/team/sponsorships-partnerships-3-400.webp" },
 ];
-// Volunteers, with photos in public/team/. The empty slots are PLACEHOLDERS: replace them with real
-// people as they come in.
+// Volunteers, with photos in public/team/.
 export const volunteers: Member[] = [
   { name: "Caden Huh", role: "Volunteer", photo: "/team/volunteer-caden-huh-400.webp" },
   { name: "Ashwin Madhan", role: "Volunteer", photo: "/team/volunteer-ashwin-madhan-400.webp" },
   { name: "Junyi Liu", role: "Volunteer", photo: "/team/volunteer-junyi-liu-400.webp" },
-  { role: "Volunteer", placeholder: true },
+  { name: "Rithvik Hariprakash", role: "Programmer", photo: "/team/volunteer-rithvik-hariprakash-400.webp" },
+  { name: "Vyom Singh", role: "Social Media", photo: "/team/volunteer-vyom-singh-400.webp" },
+  { name: "Aditya Ashwin", role: "Volunteer", photo: "/team/volunteer-aditya-ashwin-400.webp" },
 ];
 
 export const marquee = ["Hack the Garden State", "Build something real", "Come alone, leave with a team"];
