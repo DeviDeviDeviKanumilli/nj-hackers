@@ -178,7 +178,7 @@ export function HomeBands() {
             </>}
             {volunteers.length > 0 && <>
               <h3 className="home-team__group" id="volunteers-heading">Volunteers</h3>
-              <People members={volunteers} label="Volunteers" still />
+              <People members={volunteers} label="Volunteers" />
             </>}
           </div>
         </section>
