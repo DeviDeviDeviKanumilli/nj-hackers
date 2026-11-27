@@ -21,29 +21,59 @@ function Logos({ items }: { items: (Partner & { placeholder?: boolean })[] }) {
   );
 }
 
-// One row of people drifting sideways on a loop, like the photo reel above, or holding still
-// (`still`, the leads and liaisons). A moving row holds the people twice so the loop is seamless (the second
-// copy is hidden from screen readers). It pauses while pointed at or focused, and under reduced
-// motion it holds still and scrolls by hand instead.
-function People({ members, label, still = false }: { members: Member[]; label: string; still?: boolean }) {
-  // A short row is repeated within each copy so one copy is always wider than the screen.
-  const repeat = still ? 1 : Math.max(1, Math.ceil(10 / members.length));
-  const set = Array.from({ length: repeat }, () => members).flat();
-  const card = (member: Member, index: number, copy: number) => (
-    <li key={`${copy}-${index}`} className={member.placeholder ? "is-empty" : undefined} aria-hidden={copy > 0 || index >= members.length ? true : undefined}>
+// One person: the photo on a tint from the mission panel, then their name and role (or the role alone
+// until a name is filled in).
+function Person({ member }: { member: Member }) {
+  return (
+    <li className={member.placeholder ? "is-empty" : undefined}>
       <div className="home-team__photo">
-        {member.photo ? <img src={member.photo} alt={copy > 0 || index >= members.length ? "" : member.name ?? member.role} width={400} height={400} loading="lazy" decoding="async" /> : <span aria-hidden="true">{member.placeholder ? "" : initials(member.name)}</span>}
+        {member.photo ? <img src={member.photo} alt={member.name ?? member.role} width={400} height={400} loading="lazy" decoding="async" /> : <span aria-hidden="true">{member.placeholder ? "" : initials(member.name)}</span>}
       </div>
       {member.name
-        ? <><h3>{member.href && copy === 0 ? <a href={member.href} target="_blank" rel="noopener">{member.name}</a> : member.name}</h3><p>{member.role}</p></>
+        ? <><h3>{member.href ? <a href={member.href} target="_blank" rel="noopener">{member.name}</a> : member.name}</h3><p>{member.role}</p></>
         : <h3>{member.role}</h3>}
     </li>
   );
+}
+
+// The staff as an org chart on one grid: the founders and the core team share the top row, the
+// regional leads and the sponsorships liaisons sit at either end of the next, and the volunteers fill
+// the last, ending in a slot that invites people to join. Each group is numbered like a masthead
+// section. Nothing moves.
+function Staff() {
+  const founders = team.filter((m) => m.role === "Founder");
+  const core = team.filter((m) => m.role !== "Founder");
+  const regional = leads.filter((m) => /regional/i.test(m.role));
+  // Under the "Sponsorships and partnerships" heading, the liaisons' cards just say "Liaison".
+  const liaisons = leads.filter((m) => !/regional/i.test(m.role)).map((m) => ({ ...m, role: m.role.replace(/^Sponsorships and Partnerships /, "") }));
+  const groups = [
+    { key: "founders", title: "Founders", people: founders },
+    { key: "core", title: "Core team", people: core },
+    { key: "regional", title: "Regional leads", people: regional },
+    { key: "liaisons", title: "Sponsorships and partnerships", people: liaisons },
+    { key: "volunteers", title: "Volunteers", people: volunteers, join: true },
+  ].filter((g) => g.people.length > 0);
   return (
-    <div className="home-team__rail" data-still={still ? "" : undefined}>
-      <ul className="home-team__list" aria-label={label} style={{ ["--count" as string]: set.length }}>
-        {(still ? [0] : [0, 1]).flatMap((copy) => set.map((member, index) => card(member, index, copy)))}
-      </ul>
+    <div className="staff">
+      {groups.map((group, index) => (
+        <section key={group.key} className={`staff__group staff__group--${group.key}`} aria-labelledby={`staff-${group.key}`}>
+          <h3 className="staff__label" id={`staff-${group.key}`}>
+            <span className="staff__num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            {group.title}
+          </h3>
+          <ul className="staff__list">
+            {group.people.map((member, i) => <Person key={i} member={member} />)}
+            {group.join && (
+              <li className="staff__join">
+                <a href="/get-involved/">
+                  <span className="staff__join-mark" aria-hidden="true">+</span>
+                  <span>Join the team</span>
+                </a>
+              </li>
+            )}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
@@ -81,12 +111,12 @@ function useExpandingBands() {
   }, []);
 }
 
-// The photo reel and the team row loop forever; they stop while they're off screen, so a phone
-// isn't redrawing them for nobody.
+// The photo reel loops forever; it stops while it's off screen, so a phone isn't redrawing it for
+// nobody.
 function usePauseOffscreen() {
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const loops = Array.from(document.querySelectorAll<HTMLElement>(".home-reel, .home-team__rail:not([data-still])"));
+    const loops = Array.from(document.querySelectorAll<HTMLElement>(".home-reel"));
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const el = entry.target as HTMLElement;
@@ -171,15 +201,7 @@ export function HomeBands() {
               <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
               <p>{teamBand.note}</p>
             </div>
-            <People members={team} label="The team" />
-            {leads.length > 0 && <>
-              <h3 className="home-team__group" id="leads-heading">Leads and liaisons</h3>
-              <People members={leads} label="Leads and liaisons" still />
-            </>}
-            {volunteers.length > 0 && <>
-              <h3 className="home-team__group" id="volunteers-heading">Volunteers</h3>
-              <People members={volunteers} label="Volunteers" />
-            </>}
+            <Staff />
           </div>
         </section>
       )}
