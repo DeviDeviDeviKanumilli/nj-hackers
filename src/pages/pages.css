@@ -153,3 +153,13 @@ li:hover > .item-art { transform: translateY(-8px) rotate(-2deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .page-art__float { animation: none; } .role::before, .question__icon::before, .question__icon::after { transition: none; } }
+
+/* Hackathons, "What people build": real projects from the gallery under the drawn ones, two to a
+   row, each labelled with what it is and its gallery caption. */
+.built { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(20px, 2.4vw, 32px); margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; list-style: none; }
+.built img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); transition: transform 520ms var(--ease-out); }
+.built li:hover img { transform: translateY(-6px) rotate(-1deg); }
+.built h3 { margin-top: 14px; }
+.built p { margin-top: 4px; color: var(--fg-soft); font-size: 15px; line-height: 1.55; }
+@media (max-width: 420px) { .built { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .built img { transition: none; } }

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, volunteers, type Member, type Partner } from "../../content";
+import { getInvolved, leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, volunteers, type Member, type Partner } from "../../content";
 import photos from "../../photos.json";
+import { Rift } from "../../components/Rift";
 import "./HomeBands.css";
 
 const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
@@ -64,11 +65,11 @@ function Staff() {
 const initials = (name = "") => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 
 // The home page under the landing: what we are for, who we work with, who backs us, and who we are. No effects.
-// Partners, sponsors and team expand out as they scroll up into view (see HomeBands.css).
+// Partners and sponsors expand out as they scroll up into view (see HomeBands.css).
 function useExpandingBands() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-partners, .home-sponsors, .home-team"));
+    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-partners, .home-sponsors"));
     let queued = 0;
     const update = () => {
       queued = 0;
@@ -165,29 +166,55 @@ export function HomeBands() {
         </div>
       </section>
 
-      {sponsors.length > 0 && (
-        <section className="home-band home-sponsors" aria-labelledby="sponsors-heading">
-          <div className="wrap">
-            <div className="home-band__head">
-              <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
-              <p>{sponsorsBand.note}</p>
-            </div>
-            <Logos items={sponsors} />
-          </div>
-        </section>
-      )}
+      {/* Sponsors, then the team. The sponsors band carries on over the top of the team band, then
+          tears open and peels back; both bands hold still on screen for a stretch of scrolling while
+          it does (Rift.css). */}
+      <div className="rift-pin">
+        <div className="rift-pin__stage">
+          {sponsors.length > 0 && (
+            <section className="home-band home-sponsors" aria-labelledby="sponsors-heading">
+              <div className="wrap">
+                <div className="home-band__head">
+                  <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
+                  <p>{sponsorsBand.note}</p>
+                </div>
+                <Logos items={sponsors} />
+              </div>
+            </section>
+          )}
 
-      {team.length > 0 && (
-        <section className="home-band home-team" aria-labelledby="team-heading">
-          <div className="wrap">
-            <div className="home-band__head">
-              <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
-              <p>{teamBand.note}</p>
-            </div>
-            <Staff />
+          {team.length > 0 && (
+            <section id="team" className="home-band home-team has-rift" aria-labelledby="team-heading">
+              <Rift color="#a3a3a3" />
+              <div className="wrap">
+                <div className="home-band__head">
+                  <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
+                  <p>{teamBand.note}</p>
+                </div>
+                <Staff />
+              </div>
+            </section>
+          )}
+        </div>
+        {team.length > 0 && <div className="rift-pin__hold" aria-hidden="true" />}
+      </div>
+
+      {/* The close: every photo from the gallery as a wall, the invitation on a card in front. */}
+      <section className="home-close" aria-labelledby="close-heading">
+        <ul className="home-close__wall" aria-hidden="true">
+          {photos.map((item) => <li key={item.id}>
+            <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 899px) 34vw, 260px" alt="" width={item.width} height={item.height} loading="lazy" decoding="async" />
+          </li>)}
+        </ul>
+        <div className="home-close__card">
+          <h2 id="close-heading" className="home-title">Come build with us.</h2>
+          <p>{getInvolved.note}</p>
+          <div className="home-close__actions">
+            <a className="button" href="/get-involved/">Get involved <Arrow /></a>
+            <a className="home-close__more" href="/competitions/">Hackathons and CTFs <Arrow /></a>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 }

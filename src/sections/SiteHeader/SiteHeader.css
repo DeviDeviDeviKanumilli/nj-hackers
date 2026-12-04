@@ -29,16 +29,16 @@
 .site-nav a:hover { color: var(--fg); text-decoration-color: var(--line); }
 .site-nav a[aria-current="page"] { color: var(--fg); text-decoration-color: var(--blue); }
 
-/* Narrow screens: the name on the first row, the five links spread across a second (never wider
-   than a phone, so they don't drift apart on small tablets). */
+/* Narrow screens: the name on the first row, then the six links in two rows of three, lined up in
+   columns (one row of six doesn't fit a phone). */
 @media (max-width: 619.98px) {
-  :root { --header: 104px; }
+  :root { --header: 136px; }
   .site-header__inner { flex-wrap: wrap; align-content: center; gap: 0; }
   .site-header__brand { min-height: 52px; }
   .site-header .site-header__nav { flex-basis: calc(100% + 2 * var(--pad)); --pad: clamp(4px, 1.6vw, 8px); margin-inline: calc(-1 * var(--pad)); overflow-x: auto; scrollbar-width: none; }
   .site-header .site-header__nav::-webkit-scrollbar { display: none; }
-  .site-nav ul { flex: 1; max-width: 440px; justify-content: space-between; gap: 0; }
-  .site-nav a { padding-inline: var(--pad); font-size: clamp(13px, 3.7vw, 14px); white-space: nowrap; text-underline-offset: 6px; }
+  .site-nav ul { flex: 1; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; max-width: 440px; gap: 0; }
+  .site-nav a { min-height: 40px; padding-inline: var(--pad); font-size: clamp(13px, 3.7vw, 14px); white-space: nowrap; text-underline-offset: 6px; }
 }
 @media (min-width: 620px) and (max-width: 899.98px) { .site-nav ul { gap: clamp(14px, 2.4vw, 24px); } }
 @media (max-width: 339.98px) { .site-header .site-header__nav { --pad: 3px; } .site-nav a { font-size: 12.5px; } }

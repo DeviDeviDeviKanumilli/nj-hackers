@@ -76,18 +76,14 @@
   fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
   animation: bolt-run var(--lap) linear infinite;
 }
-/* The bolt flips to pink with "Garden State." (see .hero[data-title-pink] below). */
 .hero-art__bolt { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
-.hero[data-title-pink] .hero-art__bolt { --bolt-glow: #ff5fae; --bolt-arc: #f2388f; --bolt-core: #d8156f; }
-.hero-art__bolt path { transition: stroke 120ms linear; }
 .hero-art__bolt-glow { stroke: var(--bolt-glow); stroke-width: 7px; stroke-opacity: .16; stroke-dasharray: 170 830; }
 .hero-art__bolt-arc { stroke: var(--bolt-arc); stroke-width: 1.4px; stroke-dasharray: 190 810; }
 .hero-art__bolt-core { stroke: var(--bolt-core); stroke-width: 2.2px; stroke-dasharray: 120 880; }
 @keyframes bolt-run { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
 @keyframes bolt-in { from { opacity: 0; } }
 .hero-art__mono { overflow: visible; pointer-events: none; z-index: 2; }
-/* The letters take the pointer (they trigger the glitch); the rest of this layer lets it through. */
-.hero-art__mono text { pointer-events: auto;
+.hero-art__mono text {
   font-family: var(--blackletter); font-size: 318px; letter-spacing: -6px;
   fill: var(--ink); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
@@ -105,14 +101,6 @@
   .hero__inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .hero-title { justify-self: start; font-size: clamp(52px, 14vw, 104px); }
   .hero-art { justify-self: center; }
-  /* The paragraph is not distorted here (see useGlitch), so its pink flip gets a short fade. */
-  .hero__lede { transition: color 180ms ease; }
 }
 .hero__field { opacity: .45; }
 
-/* Glitch bursts: the filter is only attached for a few frames at a time (see useGlitch). */
-.hero__glitch-defs { position: absolute; width: 0; height: 0; }
-.hero:is([data-glitch="art"], [data-glitch="all"], [data-glitch="both"]) .hero-art,
-.hero:is([data-glitch="title"], [data-glitch="all"], [data-glitch="both"]) .hero-title__main { filter: url(#hero-glitch); }
-.hero[data-glitch="lede"] .hero__lede, .hero[data-glitch="all"] .hero__lede { filter: url(#hero-glitch-soft); }
-.hero[data-title-pink] .hero-title__main, .hero[data-title-pink] .hero__lede { color: var(--pink); }

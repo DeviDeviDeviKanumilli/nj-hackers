@@ -1,6 +1,6 @@
-import { faq, getInvolved, howItWorks, links } from "../content";
+import { competitions, faq, getInvolved, links } from "../content";
+import { ChapterLinks, Competitions, NextEventCard } from "./Competitions";
 import { ItemIcon, MascotArt, PageArt, StateArt, type ArtScene } from "./PageArt";
-import { GlitchBand, SpotGlitch } from "./PageGlitch";
 import { useReveal } from "./useReveal";
 import type { Page } from "./routes";
 import "./pages.css";
@@ -45,15 +45,15 @@ function PageClose({ id, title, note, status, action }: { id: string; title: str
   );
 }
 
-const HERO_ART: Record<string, ArtScene> = { "/hackathons/": "build", "/get-involved/": "island", "/faq/": "ask" };
+const HERO_ART: Record<string, ArtScene> = { "/get-involved/": "island", "/faq/": "ask" };
 
 export function ContentPage({ page }: { page: Page }) {
-  const isHackathons = page.path === "/hackathons/";
   const isInvolved = page.path === "/get-involved/";
   const isFaq = page.path === "/faq/";
-  const heading = isHackathons ? "What is a hackathon?" : isInvolved ? "Make it happen." : isFaq ? "Good questions." : "Lost your way?";
-  const intro = isHackathons ? howItWorks.note : isInvolved ? getInvolved.note : isFaq ? "A few things to know before your first hackathon." : "This page doesn’t exist. There’s plenty to build back home.";
-  const isMissing = !isHackathons && !isInvolved && !isFaq;
+  const isCompetitions = page.path === "/competitions/";
+  const heading = isInvolved ? "Make it happen." : isFaq ? "Good questions." : isCompetitions ? competitions.title : "Lost your way?";
+  const intro = isInvolved ? getInvolved.note : isFaq ? "A few things to know before your first hackathon." : isCompetitions ? competitions.note : "This page doesn’t exist. There’s plenty to build back home.";
+  const isMissing = !isInvolved && !isFaq && !isCompetitions;
   // The 404 gets the shore planet, lighthouse and all, for anyone who has lost their way.
   const heroArt = HERO_ART[page.path] ?? (isMissing ? "lost" : undefined);
   const revealRef = useReveal<HTMLElement>();
@@ -61,47 +61,23 @@ export function ContentPage({ page }: { page: Page }) {
 
   return (
     <article ref={revealRef} className="inner-page">
-      <SpotGlitch />
-      <GlitchBand className={isMissing ? "page-hero page-hero--solo" : "page-hero"}>
-        <div className={heroArt ? "wrap page-hero__grid" : "wrap"}>
+      <header className={isMissing ? "page-hero page-hero--solo" : "page-hero"}>
+        <div className={heroArt || isCompetitions ? "wrap page-hero__grid" : "wrap"}>
           <div>
             <h1>{heading}</h1>
             <p className="page-hero__note">{intro}</p>
             {isMissing && <PageLink href="/">Back to NJ Hackers</PageLink>}
+            {isCompetitions && <ChapterLinks />}
           </div>
           {heroArt && <PageArt scene={heroArt} />}
+          {isCompetitions && <NextEventCard />}
         </div>
-      </GlitchBand>
+      </header>
 
-      {isHackathons && <>
-        <div className="wrap page-body">
-          <section aria-labelledby="how-heading">
-            <h2 id="how-heading" className="page-h2">{howItWorks.title}</h2>
-            <ol className="steps">
-              {howItWorks.steps.map((step, index) => <li key={step.title}>
-                <span className="steps__number" aria-hidden="true">{index + 1}</span><h3>{step.title}</h3><p>{step.body}</p>
-              </li>)}
-            </ol>
-          </section>
-          <section className="split" aria-labelledby="builds-heading">
-            <div>
-              <h2 id="builds-heading" className="page-h2">{howItWorks.buildsTitle}</h2>
-              <p className="split__lede">Start with an idea and make a prototype you can share at the demo. It doesn’t need to be finished: trying something and showing what you figured out is the point.</p>
-            </div>
-            <ul className="ruled-grid">
-              {howItWorks.builds.map((item) => <li key={item.title}><ItemIcon name={item.title} /><h3>{item.title}</h3><p>{item.body}</p></li>)}
-            </ul>
-          </section>
-          <section className="split" aria-labelledby="beginners-heading">
-            <h2 id="beginners-heading" className="page-h2">Who is it for?</h2>
-            <div className="page-prose">
-              <p>People who are curious and want to make something together. Teams need coding, design, research, writing, and testing. Many hackathons welcome beginners and offer mentors or workshops to help you get started.</p>
-              <p>You can often come without a team or an idea and find both at the event. Check each event’s eligibility and requirements before signing up.</p>
-              <PageLink href="/faq/">More questions, answered</PageLink>
-            </div>
-          </section>
-        </div>
-        {comeBuild}
+      {isCompetitions && <>
+        <Competitions />
+        <PageClose id="next-event" title="Want in on the next one?" note="Watch this site for the next NJ Hackers event, or get updates when dates are announced."
+          status="Next event: to be announced." action={{ href: links.updates, label: "Get event updates" }} />
       </>}
 
       {isInvolved && <>

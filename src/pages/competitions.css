@@ -1,0 +1,92 @@
+/* Competitions: the next-event card in the title band, outside links as ruled rows, and the CTF
+   categories. Built from the inner pages' own parts: pastel cards
+   with an inset edge (like the Get involved roles), ink rules, and the gothic for headings. */
+
+/* The title band's right side: where the next NJ Hackers event will go. */
+.next-card {
+  justify-self: end; width: min(100%, 420px);
+  padding: clamp(26px, 3vw, 36px) clamp(26px, 3vw, 40px);
+  border-radius: 22px; background: #f1dbe1; box-shadow: inset 0 0 0 1px #e0bcc6;
+}
+.next-card__label { color: #3a3a3a; font-size: 15px; font-weight: 600; }
+.next-card__status { margin-top: 8px; font: 400 clamp(40px, 4.4vw, 60px)/.95 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
+.next-card__link {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 46px; margin-top: 22px; padding: 0 22px;
+  border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.next-card__link:hover { background: #333; }
+.next-card__link svg { transition: transform 180ms var(--ease-out); }
+.next-card__link:hover svg { transform: translateX(3px); }
+.next-card__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Outside links: who runs it, what it is, and the diagonal arrow that says it leaves the site. */
+.out-title { margin-bottom: 14px; font-size: 15px !important; font-weight: 600 !important; color: var(--muted) !important; }
+.out-links { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.out-links li { border-bottom: 1px solid var(--line); }
+.out-links a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center;
+  padding: 22px 4px; text-decoration: none; transition: background-color 200ms ease, padding 300ms var(--ease-out);
+}
+.out-links__name { font-size: 20px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+.out-links__body { grid-column: 1; margin-top: 4px; color: var(--fg-soft); line-height: 1.55; }
+.out-links svg { grid-column: 2; grid-row: 1 / span 2; color: var(--blue); transition: transform 180ms var(--ease-out); }
+.out-links a:hover { background: var(--surface); padding-inline: 16px; }
+.out-links a:hover .out-links__name { text-decoration: underline; text-underline-offset: 5px; }
+.out-links a:hover svg { transform: translate(2px, -2px); }
+
+/* The title band's links down to the two chapters. */
+.chapter-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 36px); }
+.chapter-links a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px 0 16px;
+  border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink);
+  font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, color 150ms ease;
+}
+.chapter-links span { font: 500 12px var(--mono); color: var(--muted); transition: color 150ms ease; }
+.chapter-links a:hover { background: var(--ink); color: #fff; }
+.chapter-links a:hover span { color: #bdbdbd; }
+
+/* The two chapters. Hackathons on white; CTFs on a pale blue band, the mission rows' blue. */
+.chapter { scroll-margin-top: var(--header); }
+.chapter__body { display: grid; gap: clamp(64px, 8vw, 112px); padding-block: clamp(64px, 9vw, 128px); }
+.chapter--ctf { background: #e3e8fa; }
+.chapter--ctf .out-links a:hover { background: rgb(255 255 255 / .55); }
+
+.chapter-head {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(40px, 6vw, 96px); align-items: end;
+  padding-bottom: clamp(36px, 4vw, 56px); border-bottom: 2px solid var(--ink);
+}
+.chapter-head__number { font: 500 14px var(--mono); letter-spacing: .04em; color: var(--muted); }
+.chapter-head__title { margin-top: 6px; font: 400 clamp(64px, 7vw, 112px)/.85 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
+.chapter-head__body p { max-width: 36em; color: var(--fg-soft); font-size: 17px; line-height: 1.7; }
+.chapter-head__body p + p { margin-top: 16px; }
+.chapter-head__body .chapter-head__lede { color: var(--ink); font-size: clamp(19px, 1.7vw, 22px); line-height: 1.55; }
+.chapter-head__body .page-link { margin-top: 12px; }
+
+.inner-page .chapter-h3 { font: 400 clamp(32px, 3.4vw, 48px)/1 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
+.chapter h4 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+.chapter .steps h4 { margin-top: 20px; font-size: 22px; }
+.chapter .ruled-grid p { margin-top: 8px; }
+.chapter-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(40px, 6vw, 96px); align-items: end; }
+.chapter-row p { max-width: 36em; color: var(--fg-soft); line-height: 1.7; }
+.chapter-row--links { align-items: start; }
+.chapter-row--links > div p { margin-top: 16px; }
+
+/* What people build: the four projects in one row. */
+.built.built--row { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(28px, 3vw, 40px); }
+.built--row h4 { margin-top: 14px; }
+
+/* The CTF categories: three to a row under ink rules; the rule about permission gets the pink. */
+.ruled-grid.ruled-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ruled-grid--three li { padding-block: 22px 26px; }
+.ruled-grid--three li.is-rule { border-top-color: var(--pink); }
+
+@media (max-width: 899px) {
+  .next-card { justify-self: start; }
+  .chapter-head, .chapter-row { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .built.built--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ruled-grid.ruled-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ruled-grid.ruled-grid--three { grid-template-columns: 1fr; }
+}

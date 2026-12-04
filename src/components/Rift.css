@@ -1,0 +1,17 @@
+/* The rift's cover: a canvas over the band, a screen tall at most (the script slides it down the
+   band to stay on screen). It takes no clicks. */
+.rift {
+  position: absolute; top: 0; left: 0; z-index: 3;
+  display: block; pointer-events: none;
+}
+/* Fully open: nothing left to draw. */
+.rift[data-done] { visibility: hidden; }
+.has-rift { position: relative; overflow-x: clip; overflow-y: visible; }
+
+/* The hold: once the band's top is partway up the screen, it and the band above stay put for a
+   stretch of scrolling (the empty block after them) while the tear plays, then scroll on as usual.
+   --pin-top is set by the script. Only once the script is running (data-live), so with no script,
+   or with reduced motion, there is no hold and no gap. */
+.rift-pin__hold { display: none; height: 60vh; height: 60svh; }
+.rift-pin[data-live] > .rift-pin__stage { position: sticky; top: var(--pin-top, 0px); }
+.rift-pin[data-live] > .rift-pin__hold { display: block; }

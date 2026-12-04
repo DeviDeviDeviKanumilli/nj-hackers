@@ -1,53 +1,36 @@
-/* Motion for the inner pages, in the comic-print spirit of the art: titles come in with their
-   pink and cyan plates out of register and snap into line on held frames, cards land like stickers,
-   the islands pop up, and the state draws itself in the closing band.
+/* Motion for the inner pages: titles rise into place, cards land like stickers, the islands pop
+   up, and the state draws itself in the closing band. (No colour offset or held frames: all
+   glitch effects were removed from the site on 2026-12-03.)
    Scroll-ins are driven by useReveal.ts; the title band plays on load from CSS alone. */
 @media (prefers-reduced-motion: no-preference) {
   :root { --pop: cubic-bezier(.34, 1.56, .64, 1); --stagger: calc(var(--i, 0) * 70ms); }
 
   /* ---- Title band, on load ---- */
-  .page-hero h1 { animation: snap 900ms steps(9, end) backwards; }
+  .page-hero h1 { animation: snap 900ms var(--ease-out) backwards; }
   .page-hero__note, .page-hero .page-link { animation: rise 800ms var(--ease-out) 180ms backwards; }
   .page-art { animation: planet-in 1100ms var(--pop) 120ms backwards; }
   /* The role cards sit right under the title band, so they play on load too: each lands in
      turn like a sticker, and its title snaps into register as it does. */
   .role { --i: 0; animation: slap 820ms var(--pop) calc(240ms + var(--i) * 180ms) backwards; }
   .role:nth-child(2) { --i: 1; } .role:nth-child(3) { --i: 2; } .role:nth-child(4) { --i: 3; }
-  .role h2 { animation: snap 800ms steps(8, end) calc(360ms + var(--i) * 180ms) backwards; }
-  /* The hover jolt is added after the entrance, never in place of it: swapping the entrance out
-     would replay it when the pointer leaves. */
-  .role:hover h2 { animation: snap 800ms steps(8, end) calc(360ms + var(--i) * 180ms) backwards, jolt 360ms steps(4, end); }
+  .role h2 { animation: snap 800ms var(--ease-out) calc(360ms + var(--i) * 180ms) backwards; }
 
   /* ---- Scroll-ins ---- */
   [data-r]:not(.is-in) { opacity: 0; }
-  [data-r="snap"].is-in { animation: snap 800ms steps(8, end) var(--stagger) backwards; }
+  [data-r="snap"].is-in { animation: snap 800ms var(--ease-out) var(--stagger) backwards; }
   [data-r="rise"].is-in { animation: rise 760ms var(--ease-out) var(--stagger) backwards; }
   [data-r="pop"].is-in { animation: rise 700ms var(--ease-out) var(--stagger) backwards; }
   [data-r="pop"].is-in .item-art { animation: isle-in 900ms var(--pop) calc(var(--stagger) + 80ms) backwards; }
   [data-r="slap"].is-in { animation: slap 820ms var(--pop) var(--stagger) backwards; }
-  [data-r="slap"].is-in h2 { animation: snap 800ms steps(8, end) calc(var(--stagger) + 120ms) backwards; }
+  [data-r="slap"].is-in h2 { animation: snap 800ms var(--ease-out) calc(var(--stagger) + 120ms) backwards; }
   [data-r="slide"].is-in { animation: slide 620ms var(--ease-out) calc(var(--i, 0) * 45ms) backwards; }
   [data-r="draw"].is-in { animation: hold 1800ms linear; }
   [data-r="draw"].is-in path:last-child { animation: draw 1600ms cubic-bezier(.6, 0, .2, 1) 100ms backwards; }
   [data-r="draw"].is-in g { animation: fade 900ms ease 900ms backwards; }
-  .steps [data-r].is-in .steps__number { animation: snap 800ms steps(8, end) calc(var(--stagger) + 120ms) backwards; }
-
-  /* ---- Small touches that stay ---- */
-  .steps li:not([data-r]):hover .steps__number { animation: jolt 360ms steps(4, end); }
-  .page-h2:not([data-r]):hover { animation: jolt 360ms steps(4, end); }
+  .steps [data-r].is-in .steps__number { animation: snap 800ms var(--ease-out) calc(var(--stagger) + 120ms) backwards; }
 }
 
-@keyframes snap {
-  0% { opacity: 0; transform: translateY(16px); text-shadow: -14px 2px 0 #00b7eb, 14px -2px 0 #f2388f; }
-  35% { opacity: 1; text-shadow: -7px 1px 0 #00b7eb, 7px -1px 0 #f2388f; }
-  70% { transform: translateY(-2px); text-shadow: -2px 0 0 #00b7eb, 2px 0 0 #f2388f; }
-  100% { transform: none; text-shadow: 0 0 0 rgb(0 183 235 / 0), 0 0 0 rgb(242 56 143 / 0); }
-}
-@keyframes jolt {
-  0%, 100% { text-shadow: 0 0 0 rgb(0 183 235 / 0), 0 0 0 rgb(242 56 143 / 0); transform: none; }
-  25% { text-shadow: -5px 0 0 #00b7eb, 5px 0 0 #f2388f; transform: translateX(2px); }
-  50% { text-shadow: 3px 0 0 #00b7eb, -3px 0 0 #f2388f; transform: translateX(-1px); }
-}
+@keyframes snap { from { opacity: 0; transform: translateY(18px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes hold { from { opacity: 1; } to { opacity: 1; } }

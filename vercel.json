@@ -38,6 +38,11 @@
       "source": "/about",
       "destination": "/#mission",
       "permanent": true
+    },
+    {
+      "source": "/hackathons",
+      "destination": "/competitions/",
+      "permanent": true
     }
   ]
 }

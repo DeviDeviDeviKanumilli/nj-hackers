@@ -15,7 +15,7 @@ export const links = {
 export const nav = [
   // The home page is the About page: this link goes to its mission section.
   { href: "/#mission", label: "About" },
-  { href: "/hackathons/", label: "Hackathons" },
+  { href: "/competitions/", label: "Competitions" },
   { href: "/get-involved/", label: "Get involved" },
   { href: "/faq/", label: "FAQ" },
   { href: "/photos/", label: "Gallery" },
@@ -171,6 +171,48 @@ export const howItWorks = {
     { title: "Games", body: "Small, playable, and built from scratch." },
     { title: "Local fixes", body: "Tools for a school, a club, or a town." },
   ],
+};
+
+// Things people built, from the gallery: photo number in photos.json (1-based) and what's in it.
+export const builtThings = [
+  { photo: 14, label: "Drone" },
+  { photo: 13, label: "Rover and its 3D model" },
+  { photo: 3, label: "Robot dog" },
+  { photo: 15, label: "3D printer" },
+];
+
+// The Competitions page: hackathons (with howItWorks and builtThings above) and CTFs. Outside links were checked on 2026-12-03; each is run by its own
+// organizer, not by NJ Hackers.
+export const competitions = {
+  title: "Compete.",
+  note: "Hackathons and CTFs for New Jersey high schoolers who want to build, break, and learn: NJ Hackers events when they’re announced, and good ones to enter right now.",
+  board: { label: "Next NJ Hackers event", status: "To be announced" },
+  hackathons: {
+    title: "Hackathons",
+    body: "An event where people form small teams and build a project, often software, over a short stretch of time, usually a weekend. It ends with teams showing what they made.",
+    links: [
+      { href: "https://hackathons.hackclub.com/", name: "High school hackathons", body: "Hack Club’s list of online and in-person high school hackathons." },
+      { href: "https://www.mlh.com/events", name: "MLH events", body: "Major League Hacking’s calendar of hackathons around the world." },
+    ],
+  },
+  ctfs: {
+    title: "CTFs",
+    body: "CTF stands for capture the flag. It’s a cybersecurity competition: every challenge hides a secret string, the flag. Find it, submit it, and score points. Most CTFs are online, and you can play alone or on a team.",
+    categories: [
+      { title: "Cryptography", body: "Break a code, or undo one someone made on purpose." },
+      { title: "Web", body: "Find the hole in a website: a login that trusts too much, a page that shows too much." },
+      { title: "Forensics", body: "Dig through files, images, and network recordings for what’s hidden in them." },
+      { title: "Reverse engineering", body: "Work out what a program does without its source code." },
+      { title: "Binary exploitation", body: "Make a program do something it was never meant to." },
+      { title: "The one rule", body: "Only hack what a competition gives you permission to. Everything happens inside the challenge." },
+    ],
+    links: [
+      { href: "https://picoctf.org/", name: "CyLab Security Academy", body: "Carnegie Mellon’s free cybersecurity learning platform, formerly picoCTF." },
+      { href: "https://overthewire.org/wargames/", name: "OverTheWire", body: "Free wargames that teach security concepts one level at a time." },
+      { href: "https://ctftime.org/", name: "CTFtime", body: "The calendar of upcoming CTFs around the world, with team rankings and writeups." },
+    ],
+  },
+  fine: "Outside hackathons and CTFs set their own registration and eligibility. Check with each organizer before signing up.",
 };
 
 export const getInvolved = {

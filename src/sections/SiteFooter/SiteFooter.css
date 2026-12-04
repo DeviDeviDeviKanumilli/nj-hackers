@@ -1,28 +1,33 @@
-/* Dark grey on every page, with a faint rule along its top. On the home page the team band
-   above fades into it instead, so there is no rule there. */
+/* Black on every page: the logo and a line about us, then two short columns of links, then a
+   thin base line. */
 .site-footer {
-  border-top: 1px solid rgb(255 255 255 / .18);
-  background: var(--slate);
-  color: #c6c6c6;
-  font-size: 13px;
+  background: var(--ink);
+  color: #b9b9b9;
+  font-size: 14px;
 }
-body:has(.home-team) .site-footer { border-top-color: transparent; }
 .site-footer__inner {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  gap: 8px 28px; max-width: var(--wide); min-height: 88px; margin-inline: auto;
-  padding: 20px var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 2fr);
+  gap: 40px clamp(32px, 5vw, 80px); max-width: var(--wide); margin-inline: auto;
+  padding: clamp(48px, 6vw, 80px) var(--gutter) clamp(36px, 4vw, 56px);
 }
-.site-footer p { display: flex; align-items: center; flex-wrap: wrap; }
-.site-footer__logo { display: block; width: auto; height: 24px; }
-.site-footer p span { margin-inline: 12px; color: #a0a0a0; }
-.site-footer a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
-.site-footer a { color: #fff; }
+.site-footer__logo { display: block; width: auto; height: 28px; }
+.site-footer__brand p { max-width: 26em; margin-top: 18px; line-height: 1.6; }
+.site-footer a { color: #fff; text-decoration: none; transition: color 160ms ease; }
 .site-footer a:hover { color: var(--pink); }
 .site-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.site-footer__cta { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 14px; font-weight: 600; }
+.site-footer__cta svg { color: var(--pink); transition: transform 200ms var(--ease-out); }
+.site-footer__cta:hover svg { transform: translateX(3px); }
+.site-footer__col h2 { font: 600 12px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; }
+.site-footer__col ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.site-footer__col a { display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer__base {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px;
+  max-width: var(--wide); margin-inline: auto; padding: 20px var(--gutter) 28px;
+  border-top: 1px solid rgb(255 255 255 / .12); color: #8a8a8a; font-size: 13px;
+}
 .site-footer ::selection { background: var(--pink); color: var(--ink); }
-@media (max-width: 600px) {
-  .site-footer__inner { padding-block: 20px; gap: 0; flex-direction: column; align-items: flex-start; }
-  /* The logo sits on its own line above the line of text, so the slash between them goes. */
-  .site-footer p { gap: 10px; }
-  .site-footer p span { display: none; }
+@media (max-width: 759px) {
+  .site-footer__inner { grid-template-columns: 1fr 1fr; }
+  .site-footer__brand { grid-column: 1 / -1; }
 }

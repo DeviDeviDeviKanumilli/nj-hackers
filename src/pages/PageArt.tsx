@@ -3,14 +3,13 @@ import { NJ_PATH, NJ_VIEWBOX } from "../sections/Hero/nj-path";
 import { NJ_COUNTIES } from "../sections/Hero/nj-counties";
 
 // Art for the inner pages, from tools/planet and tools/mascot. Hackathons and the 404 get the
-// toon-shaded tiny planet; Get involved the floating New Jersey, which glitches in blocks
-// (blockGlitch.ts) rather than tearing. FAQ gets a mascot sticker: a cel-shaded, brush-inked
+// toon-shaded tiny planet; Get involved the floating New Jersey. FAQ gets a mascot sticker: a cel-shaded, brush-inked
 // character in front of a tagged poster wall, which turns a little as the page scrolls; the
 // other mascot stands in FAQ's "Still wondering?" column. Decoration, so alt text is empty.
 const WORLD = {
-  build: { name: "planet-hack", height: 939, blocks: false },
-  lost: { name: "planet-shore", height: 939, blocks: false },
-  island: { name: "island-plug", height: 961, blocks: true },
+  build: { name: "planet-hack", height: 939 },
+  lost: { name: "planet-shore", height: 939 },
+  island: { name: "island-plug", height: 961 },
 } as const;
 const MASCOTS = { plug: { height: 1392 }, ask: { height: 1399 } } as const;
 const TURNS = [0, 10, 20, 30, 40];
@@ -18,11 +17,10 @@ export type ArtScene = keyof typeof WORLD | "ask";
 
 export function PageArt({ scene }: { scene: ArtScene }) {
   if (scene === "ask") return <MascotArt scene="ask" />;
-  const { name, height, blocks } = WORLD[scene];
+  const { name, height } = WORLD[scene];
   return (
     <figure className="page-art" aria-hidden="true">
-      {/* The drift lives on this wrapper, so a glitch canvas laid over the picture moves with it. */}
-      <div className="page-art__float" data-glitch-style={blocks ? "blocks" : undefined}>
+      <div className="page-art__float">
         <img src={`/art/world/${name}-560.webp`} srcSet={`/art/world/${name}-560.webp 560w, /art/world/${name}-1000.webp 1000w`}
           sizes="(max-width: 899px) 90vw, 660px" alt="" width={1000} height={height} decoding="async" fetchPriority="high" />
       </div>
@@ -89,7 +87,7 @@ export function MascotArt({ scene, inSection = false, className = "" }: { scene:
   const { height } = MASCOTS[scene];
   return (
     <figure className={`page-art page-art--mascot ${className}`} aria-hidden="true">
-      <div ref={ref} className="page-art__float" data-glitch-style="blocks">
+      <div ref={ref} className="page-art__float">
         {TURNS.map((turn, i) => {
           const src = `/art/mascot/${scene}-${turn}-520.webp`;
           const srcSet = `${src} 520w, /art/mascot/${scene}-${turn}-900.webp 900w`;
@@ -118,19 +116,19 @@ export function StateArt() {
 
 // Hackathons' list sits on the planet's hexagon isles; Get involved's are stickers in the
 // mascot's cel-shaded style (tools/mascot/sticker.js).
-const ICONS: Record<string, { file: string; height: number; blocks?: boolean }> = {
+const ICONS: Record<string, { file: string; height: number }> = {
   "Apps and websites": { file: "world/isle-laptop", height: 426 }, Hardware: { file: "world/isle-rover", height: 426 },
   Games: { file: "world/isle-arcade", height: 426 }, "Local fixes": { file: "world/isle-watertower", height: 426 },
-  Space: { file: "mascot/icon-venue", height: 394, blocks: true }, Food: { file: "mascot/icon-picnic", height: 394, blocks: true },
-  Mentors: { file: "mascot/icon-mentors", height: 394, blocks: true }, Prizes: { file: "mascot/icon-trophy", height: 394, blocks: true },
+  Space: { file: "mascot/icon-venue", height: 394 }, Food: { file: "mascot/icon-picnic", height: 394 },
+  Mentors: { file: "mascot/icon-mentors", height: 394 }, Prizes: { file: "mascot/icon-trophy", height: 394 },
 };
 
 export function ItemIcon({ name }: { name: string }) {
   const icon = ICONS[name];
   if (!icon) return null;
-  const { file, height, blocks } = icon;
+  const { file, height } = icon;
   return (
-    <span className="item-art" data-glitch-style={blocks ? "blocks" : undefined}>
+    <span className="item-art">
       <img src={`/art/${file}-200.webp`} srcSet={`/art/${file}-200.webp 200w, /art/${file}-400.webp 400w`}
         sizes="200px" alt="" width={400} height={height} loading="lazy" decoding="async" />
     </span>
