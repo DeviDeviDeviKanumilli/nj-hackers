@@ -40,7 +40,7 @@
       "permanent": true
     },
     {
-      "source": "/hackathons",
+      "source": "/hackathons/:path*",
       "destination": "/competitions/",
       "permanent": true
     }
