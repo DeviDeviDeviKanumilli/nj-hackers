@@ -1,0 +1,277 @@
+/* JerseyJams: the page is dressed as a game. It opens on a title screen with a start menu, and
+   the rest is game UI: pixel tiles, an RPG dialog box, a level map for the week and an
+   achievements board for the prizes.
+
+   Type: Jersey 10, a pixel face (and a pun on the name), for everything a game would letter;
+   Bricolage Grotesque for reading. Colour: a 16-colour fantasy-console palette, night blue with
+   cream, yellow and pink.
+
+   Pixel boxes: corners are cut one "pixel" (4px) in, the way pixel-art boxes look. */
+
+:root {
+  --night: #1d2b53;
+  --deep: #152044;
+  --panel: #26386b;
+  --edge: #3d5290;
+  --line: rgb(255 241 232 / .2);
+  --cream: #fff1e8;
+  --mist: #c2c3c7;
+  --yellow: #ffec27;
+  --yellow-shade: #c7a500;
+  --pink: #ff77a8;
+  --plum: #7e2553;
+  --pixel: "Jersey 10", ui-monospace, monospace;
+  --body: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --px: 4px;
+  --notch: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%,
+    4px calc(100% - 4px), 0 calc(100% - 4px));
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font: 400 18px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img, canvas, svg { max-width: 100%; }
+svg { display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+::selection { background: var(--yellow); color: var(--night); }
+
+.wrap { width: min(100% - 40px, 1200px); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: -9999px; top: 12px; z-index: 100;
+  padding: 10px 16px; background: var(--yellow); color: var(--night); font: 24px/1 var(--pixel);
+}
+.skip:focus { left: 12px; }
+
+/* ---- Type ---------------------------------------------------------------------------------- */
+.h2 { margin: 0; font: 400 clamp(56px, 6.4vw, 84px)/.86 var(--pixel); text-wrap: balance; }
+.h3 { margin: 0 0 6px; font: 400 32px/1 var(--pixel); }
+
+/* ---- Pixel parts --------------------------------------------------------------------------- */
+/* A pixel button. The shape lives on ::before so the focus outline isn't clipped with it. */
+.btn {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 22px 16px; color: var(--night);
+  font: 400 30px/1 var(--pixel); text-decoration: none; white-space: nowrap;
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--yellow); clip-path: var(--notch);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--yellow-shade);
+}
+.btn:hover::before { background: #fff38a; }
+.btn:active { translate: 0 2px; }
+.btn--small { padding: 8px 14px 11px; font-size: 26px; }
+
+/* A square tile that holds a sprite. */
+.tile {
+  display: grid; place-items: center; flex: none;
+  width: 80px; height: 80px;
+  background: var(--panel); clip-path: var(--notch);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 rgb(0 0 0 / .22);
+}
+
+/* ---- Header -------------------------------------------------------------------------------- */
+.top { position: sticky; top: 0; z-index: 20; background: var(--night); box-shadow: 0 1px 0 var(--line); }
+.top__inner { display: flex; align-items: center; gap: 32px; min-height: 64px; }
+.top__logo { display: inline-flex; align-items: center; gap: 10px; font: 400 34px/1 var(--pixel); text-decoration: none; }
+.top__nav { display: flex; gap: 28px; margin-left: auto; }
+.top__nav a { color: var(--mist); font: 400 26px/1 var(--pixel); text-decoration: none; }
+.top__nav a:hover { color: var(--cream); }
+@media (max-width: 760px) {
+  .top__nav { display: none; }
+  .top__inner .btn { margin-left: auto; }
+}
+
+/* ---- Title screen -------------------------------------------------------------------------- */
+.title { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 65px); overflow: hidden; }
+.title__field { position: absolute; inset: 0; }
+/* The field renders at half resolution and is scaled up with hard edges, which suits it. */
+.title__field .pixel-blast-canvas { image-rendering: pixelated; }
+/* A pool of night behind the words keeps them readable over the pixels. */
+.title::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(56% 58% at 50% 46%, rgb(29 43 83 / .94) 35%, rgb(29 43 83 / .5) 75%, rgb(29 43 83 / .15));
+}
+.title__inner {
+  position: relative; z-index: 1; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 56px 0 24px; text-align: center;
+}
+.title__host { margin: 0 0 10px; color: var(--mist); font: 400 30px/1 var(--pixel); }
+/* The logo: pixel letters with a stepped two-colour drop, like an arcade marquee. */
+.title__name {
+  margin: 0; font: 400 clamp(76px, 16.5vw, 232px)/.8 var(--pixel); letter-spacing: .01em;
+  text-shadow: .045em .045em 0 var(--pink), .09em .09em 0 var(--plum);
+}
+.title__lede {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .22em;
+  margin: 40px 0 12px; font: 400 clamp(36px, 4.4vw, 56px)/1 var(--pixel);
+}
+.title__lede .title__genre {
+  display: inline-flex; justify-content: center; overflow: hidden;
+  min-width: 5.3em; padding: .06em .3em .12em;
+  background: var(--yellow); color: var(--night); clip-path: var(--notch);
+}
+.title__what { max-width: 34em; margin: 0 0 40px; color: var(--mist); }
+
+/* The start menu. The cursor marks the item you're on; Sign up holds it by default. */
+.menu { display: grid; justify-items: start; gap: 2px; }
+.menu__item {
+  display: inline-flex; align-items: center; gap: 14px; padding: 4px 8px 6px 0;
+  color: var(--cream); font: 400 40px/1 var(--pixel); text-decoration: none;
+}
+.menu__cursor { visibility: hidden; }
+.menu__item:hover, .menu__item:focus-visible,
+.menu:not(:hover, :focus-within) .menu__item:first-child { color: var(--yellow); }
+.menu__item:hover .menu__cursor, .menu__item:focus-visible .menu__cursor,
+.menu:not(:hover, :focus-within) .menu__item:first-child .menu__cursor { visibility: visible; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.title__count { position: relative; z-index: 1; margin: 0; padding: 12px 20px 32px; color: var(--mist); font: 400 28px/1 var(--pixel); text-align: center; }
+
+/* ---- Sections ------------------------------------------------------------------------------ */
+/* Each section starts under a dashed pixel rule. */
+.band {
+  padding: clamp(80px, 9vw, 120px) 0;
+  background: linear-gradient(90deg, var(--line) 50%, transparent 0) 0 0 / 8px 2px repeat-x;
+}
+/* One grid for every section: heading in the left third, content in the right two thirds. */
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 36px 64px; align-items: start; }
+/* Pixel type sits low in its line box: lift section headings so their tops line up with the
+   top of the content beside them. */
+.split .h2 { margin-top: -.14em; }
+.split__note { max-width: 22em; margin: 20px 0 0; color: var(--mist); }
+.split__note a { color: var(--cream); text-underline-offset: 4px; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+
+/* How it works: four rules, each with a sprite. */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 48px; margin: 0; padding: 0; list-style: none; }
+.rule { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 22px; align-items: start; }
+.rule p { margin: 0; color: var(--mist); }
+@media (max-width: 640px) {
+  .rules { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .rule { grid-template-columns: 64px minmax(0, 1fr); gap: 18px; }
+  .rule .tile { width: 64px; height: 64px; }
+}
+
+/* Warm up: an RPG dialog box beside the arcade cabinet. */
+.warm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px 48px; align-items: start; }
+@media (max-width: 1080px) { .warm { grid-template-columns: minmax(0, 1fr); justify-items: start; } .warm .dialog { max-width: 34em; } }
+.dialog {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start;
+  padding: 22px; background: var(--deep); clip-path: var(--notch);
+  box-shadow: inset 0 0 0 var(--px) var(--cream);
+}
+.dialog__face { display: grid; place-items: center; width: 72px; height: 72px; background: var(--panel); }
+.dialog__name { margin: 0 0 6px; color: var(--yellow); font: 400 28px/1 var(--pixel); }
+/* The full line sits invisibly under the typing one, so the box never changes height. */
+.dialog__lines { display: grid; }
+.dialog__lines > * { grid-area: 1 / 1; margin: 0; }
+.dialog__ghost { visibility: hidden; }
+
+.cab { display: grid; justify-items: center; width: min(100%, 420px); margin: 0; }
+.cab__marquee {
+  width: 100%; padding: 12px 0 16px; background: var(--pink); color: var(--night);
+  font: 400 48px/1 var(--pixel); text-align: center; clip-path: var(--notch);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 rgb(0 0 0 / .18);
+}
+.cab__bezel { width: calc(100% - 16px); padding: 22px 24px 26px; background: var(--deep); box-shadow: inset 0 0 0 var(--px) var(--panel); }
+.cab__screen {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+  border: var(--px) solid #000; background: #8fd0ff;
+  image-rendering: pixelated; cursor: pointer; touch-action: manipulation;
+}
+.cab__panel {
+  display: flex; align-items: center; justify-content: center; gap: 56px;
+  width: 100%; height: 80px; background: var(--yellow); clip-path: var(--notch);
+  box-shadow: inset 0 calc(-2 * var(--px)) 0 var(--yellow-shade);
+}
+.cab__stick { position: relative; width: 12px; height: 28px; margin-top: 18px; background: var(--night); }
+.cab__stick::before { content: ""; position: absolute; left: 50%; top: -20px; width: 28px; height: 24px; margin-left: -14px; background: var(--pink); clip-path: var(--notch); }
+.cab__button {
+  width: 92px; height: 48px; border: 0; padding: 0 0 4px; background: var(--pink); color: var(--night);
+  font: 400 30px/1 var(--pixel); cursor: pointer; clip-path: var(--notch);
+  box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--plum);
+}
+.cab__button:active { box-shadow: inset 0 var(--px) 0 var(--plum); padding: 4px 0 0; }
+.cab__note { margin-top: 20px; color: var(--mist); font-size: 15px; text-align: center; }
+
+/* The week: a level map, one stop per day, joined by a dashed path. */
+.map { margin: 0; padding: 0; list-style: none; }
+.stop { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px; padding-bottom: 44px; }
+.stop:last-child { padding-bottom: 0; }
+.stop:not(:last-child)::before {
+  content: ""; position: absolute; left: 26px; top: 64px; bottom: 8px; width: 4px;
+  background: linear-gradient(var(--edge) 50%, transparent 0) 0 0 / 4px 12px repeat-y;
+}
+.stop__node {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  background: var(--yellow); color: var(--night); font: 400 36px/1 var(--pixel);
+  clip-path: var(--notch); box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--yellow-shade);
+}
+.stop:last-child .stop__node { background: var(--panel); box-shadow: inset 0 calc(-1 * var(--px)) 0 rgb(0 0 0 / .22); }
+.stop__text { padding-top: 2px; }
+.stop__text .stop__when { margin: 0 0 6px; color: var(--yellow); font: 400 28px/1 var(--pixel); text-transform: none; }
+.stop__text p:last-child { max-width: 34em; margin: 0; color: var(--mist); }
+
+/* Prizes: an achievements board. Pointing at an award runs a pixel shimmer over it. */
+.awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.awards > li { display: flex; }
+.pixel-card.award {
+  --pixel-card-surface: var(--panel);
+  --pixel-card-edge: transparent;
+  --pixel-card-edge-active: transparent;
+  --pixel-card-highlight: transparent;
+  --pixel-card-shadow: none;
+  width: 100%; height: auto; place-items: stretch; clip-path: var(--notch); user-select: text;
+}
+.award__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; padding: 24px 24px 26px; }
+.award__body .tile { width: 64px; height: 64px; margin-bottom: 18px; background: var(--deep); }
+.award__body p { margin: 0; color: var(--mist); }
+/* Pinned to the bottom, so the status lines up across a row whatever the description's length. */
+.award__body .award__status { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 18px; color: var(--mist); font: 400 24px/1 var(--pixel); }
+@media (max-width: 640px) { .awards { grid-template-columns: minmax(0, 1fr); } }
+
+/* Questions. */
+.faq { background: linear-gradient(90deg, var(--line) 50%, transparent 0) 0 0 / 8px 2px repeat-x; }
+.faq__item { background: linear-gradient(90deg, var(--line) 50%, transparent 0) 0 100% / 8px 2px repeat-x; }
+.faq__item summary {
+  position: relative; padding: 20px 52px 20px 0; cursor: pointer; list-style: none;
+  font: 400 30px/1.05 var(--pixel);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; position: absolute; right: 8px; top: 50%; translate: 0 -50%; color: var(--yellow); font: 400 40px/1 var(--pixel); }
+.faq__item[open] summary::after { content: "-"; }
+.faq__item summary:hover { color: var(--yellow); }
+.faq__item p { max-width: 40em; margin: 0 0 24px; color: var(--mist); }
+
+/* Sponsors. */
+.sponsor p { max-width: 32em; margin: 0 0 30px; color: var(--mist); font-size: 20px; }
+
+/* ---- Footer: the credits ------------------------------------------------------------------- */
+.foot { padding: 64px 20px 52px; background: var(--deep); color: var(--mist); text-align: center; }
+.foot__name { display: flex; justify-content: center; margin-bottom: 20px; }
+.foot p { margin: 0; }
+.foot a { color: var(--cream); text-underline-offset: 4px; }
+.foot .foot__dates { margin-top: 12px; color: var(--yellow); font: 400 28px/1 var(--pixel); }
+
+@media (max-width: 640px) {
+  .menu__item { font-size: 34px; }
+  .title__count { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .menu__cursor { animation: none !important; }
+}
