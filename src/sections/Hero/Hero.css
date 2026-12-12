@@ -64,23 +64,53 @@
 }
 /* County map: four paper greys and hairline borders. The outer edge is drawn by .hero-art__edge. */
 .hero-art__counties { pointer-events: none; }
-.hero-art__counties path { fill: #fdfdfd; stroke: rgb(17 17 17 / .34); stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.hero-art__counties path[data-tone="1"] { fill: #f1f1f1; }
-.hero-art__counties path[data-tone="2"] { fill: #e6e6e6; }
-.hero-art__counties path[data-tone="3"] { fill: #dadada; }
+.hero-art__county { fill: #fdfdfd; stroke: rgb(17 17 17 / .34); stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hero-art__county[data-tone="1"] { fill: #f1f1f1; }
+.hero-art__county[data-tone="2"] { fill: #e6e6e6; }
+.hero-art__county[data-tone="3"] { fill: #dadada; }
 .hero-art__edge { overflow: visible; z-index: 2; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-/* Lightning: an electric-blue current running along the black outline's own path, all the time. A soft
-   glow trails it, and a thin arc crackles around it. The outline itself stays black. */
-.hero-art__bolt { overflow: visible; z-index: 2; pointer-events: none; animation: bolt-in 300ms ease both; }
-.hero-art__bolt path {
-  fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
+.hero-art__lift { overflow: visible; z-index: 3; pointer-events: none; }
+.hero-art__lift use {
+  opacity: 0; transform-box: fill-box; transform-origin: center;
+  filter: drop-shadow(0 5px 5px rgb(17 17 17 / .32));
+  transition: transform 240ms ease-in, opacity 240ms ease-in;
+}
+.hero-art__lift use[data-raised="true"] {
+  opacity: 1; transform: translateY(-9px) scale(1.035);
+  transition-timing-function: ease-out;
+}
+.hero-art > .hero-art__label {
+  inset: auto; z-index: 4; width: max-content; height: auto; pointer-events: none;
+  transform: translate(-50%, calc(-100% - 18px));
+  padding: 5px 9px; border-radius: 4px; background: var(--ink); color: var(--bg);
+  font: 600 13px/1.3 var(--sans);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__lift use { transition: none; }
+}
+/* One full dash pattern fits the closed mainland path. All three strokes share a leading edge
+   at its starting point, so the colour changes there as the trail wraps into the next lap. */
+.hero-art__bolt {
+  overflow: visible; z-index: 2; pointer-events: none;
+  animation: bolt-in 300ms ease both, bolt-colour calc(var(--lap) * 3) step-end infinite;
+}
+.hero-art__bolt use {
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: var(--trail) calc(1000px - var(--trail));
   animation: bolt-run var(--lap) linear infinite;
 }
-.hero-art__bolt { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
-.hero-art__bolt-glow { stroke: var(--bolt-glow); stroke-width: 7px; stroke-opacity: .16; stroke-dasharray: 170 830; }
-.hero-art__bolt-arc { stroke: var(--bolt-arc); stroke-width: 1.4px; stroke-dasharray: 190 810; }
-.hero-art__bolt-core { stroke: var(--bolt-core); stroke-width: 2.2px; stroke-dasharray: 120 880; }
-@keyframes bolt-run { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+.hero-art__bolt-glow { --trail: 170px; stroke: var(--bolt-glow); stroke-width: 10px; stroke-opacity: .16; }
+.hero-art__bolt-arc { --trail: 190px; stroke: var(--bolt-arc); stroke-width: 2px; }
+.hero-art__bolt-core { --trail: 120px; stroke: var(--bolt-core); stroke-width: 3.2px; }
+@keyframes bolt-run {
+  from { stroke-dashoffset: var(--trail); }
+  to { stroke-dashoffset: calc(var(--trail) - 1000px); }
+}
+@keyframes bolt-colour {
+  0%, 100% { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
+  33.33333% { --bolt-glow: #ff685c; --bolt-arc: #f94c43; --bolt-core: #d01f1f; }
+  66.66667% { --bolt-glow: #48e889; --bolt-arc: #20c46a; --bolt-core: #008b46; }
+}
 @keyframes bolt-in { from { opacity: 0; } }
 .hero-art__mono { overflow: visible; pointer-events: none; z-index: 2; }
 .hero-art__mono text {
