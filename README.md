@@ -24,6 +24,7 @@ npm run preview    # serve dist/ the way it will be deployed
 - `src/sections/Hero/`: the homepage artwork, headline, static dot pattern, and lightweight pointer-driven lightning. The header and a small footer are shared across pages.
 - `src/App.tsx`: selects the page by URL. Native links navigate between complete documents, including with JavaScript disabled.
 - `src/styles/base.css`: fonts, colour tokens (sampled from the logo), type scale and the shared black-on-white theme. Canvas and WebGL effects can't read CSS variables, so the same colours are in `src/lib/brand.ts` as hex.
+- `src/components/ascii/`: the ASCII animations, plain text in IBM Plex Mono: New Jersey in the closing band of the inner pages (a tide washes up from Cape May; the pointer lights it pink), the waving CTF flag on Competitions, and the big logo along the bottom of the footer (glint, spotlight, blinking cursor). They run only while on screen, at 24 fps, and keep a still for reduced motion and data saving.
 - `src/lib/Enhance.tsx`: every effect goes through `<Enhance>`. Its `fallback` is the real content or a still of the effect: that's what the prerendered HTML, screen readers, visitors who prefer reduced motion and browsers without WebGL get. The effect itself loads only in the browser, when it's near the viewport, and unmounts when it's far away.
 - `public/art/`, `public/fonts/`: images and fonts, served as-is.
 
