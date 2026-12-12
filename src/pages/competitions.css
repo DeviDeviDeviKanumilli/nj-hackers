@@ -12,10 +12,10 @@
 .next-card__status { margin-top: 8px; font: 400 clamp(40px, 4.4vw, 60px)/.95 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
 .next-card__link {
   display: inline-flex; align-items: center; gap: 12px; min-height: 46px; margin-top: 22px; padding: 0 22px;
-  border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; text-decoration: none;
+  border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 500; text-decoration: none;
   transition: background-color 150ms ease;
 }
-.next-card__link:hover { background: #333; }
+.next-card__link:hover { background: var(--ink-hover); }
 .next-card__link svg { transition: transform 180ms var(--ease-out); }
 .next-card__link:hover svg { transform: translateX(3px); }
 .next-card__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -43,14 +43,18 @@
   font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, color 150ms ease;
 }
 .chapter-links span { font: 500 12px var(--mono); color: var(--muted); transition: color 150ms ease; }
-.chapter-links a:hover { background: var(--ink); color: #fff; }
-.chapter-links a:hover span { color: #bdbdbd; }
+.chapter-links a:hover { background: var(--ink); color: var(--on-ink); }
+.chapter-links a:hover span { color: var(--ink-hover-soft); }
 
 /* The two chapters. Hackathons on white; CTFs on a pale blue band, the mission rows' blue. */
 .chapter { scroll-margin-top: var(--header); }
 .chapter__body { display: grid; gap: clamp(64px, 8vw, 112px); padding-block: clamp(64px, 9vw, 128px); }
 .chapter--ctf { background: #e3e8fa; }
 .chapter--ctf .out-links a:hover { background: rgb(255 255 255 / .55); }
+[data-theme="dark"] .next-card { background: #402d3b; box-shadow: inset 0 0 0 1px #634857; }
+[data-theme="dark"] .next-card__label { color: var(--fg-soft); }
+[data-theme="dark"] .chapter--ctf { background: #20283e; }
+[data-theme="dark"] .chapter--ctf .out-links a:hover { background: #313c59; }
 
 .chapter-head {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(40px, 6vw, 96px); align-items: end;

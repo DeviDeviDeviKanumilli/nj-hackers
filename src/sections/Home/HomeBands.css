@@ -16,7 +16,7 @@
 #mission { scroll-margin-top: 0; }
 /* Keep this grey in step with the fade at the foot of the hero (.hero::after). */
 /* Keep this grey in step with the fade at the foot of the hero (.hero::after). */
-.home-mission { --mission-bg: #e0e0e0; background: var(--mission-bg); }
+.home-mission { --mission-bg: var(--band-bg); background: var(--mission-bg); }
 /* Mission: everything said once in the left column; beside it a tall window onto two columns of
    photos drifting in opposite directions. */
 .home-mission__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px clamp(48px, 7vw, 112px); align-items: center; }
@@ -68,8 +68,8 @@
    mission's light grey to the footer's slate: partners, sponsors, then the team in white type. */
 /* The edges between them are softened: each band starts in the grey of the one above and eases
    into its own over a short distance. The team below is black; the rift (Rift.tsx) tears into it. */
-.home-partners { --fg-soft: #2e2e2e; --from: #e0e0e0; --to: #c4c4c4; }
-.home-sponsors { --fg-soft: #1c1c1c; --from: #c4c4c4; --to: #a3a3a3; }
+.home-partners { --band-fg: #2e2e2e; --from: var(--band-bg); --to: var(--partners-bg); }
+.home-sponsors { --band-fg: #1c1c1c; --from: var(--partners-bg); --to: var(--sponsors-bg); }
 /* Each band expands out as you scroll down to it: it arrives as an inset panel with rounded
    corners, the grey of the band above showing at its sides, and opens to full width as
    it nears the top of the screen. --p (0 to 1) is set by HomeBands.tsx; without it the
@@ -91,9 +91,9 @@
     color-mix(in oklab, var(--from) 18%, var(--to)) calc(var(--fade) * .8),
     var(--to) var(--fade));
 }
-.home-team { --fg-soft: #b9b9b9; background: var(--ink); color: #fff; }
+.home-team { --fg-soft: #b9b9b9; --focus: #fff; background: var(--fixed-ink); color: #fff; }
 .home-team .home-title { color: #fff; }
-.home-team ::selection { background: var(--pink); color: var(--ink); }
+.home-team ::selection { background: var(--pink); color: var(--fixed-ink); }
 /* The close: one line, the button, and the planet. */
 /* The close: all the gallery photos as a dim wall (masonry columns, cropped to the band's height),
    and a dark card in front with the invitation. Stays dark, so the black team band above and the
@@ -112,8 +112,8 @@
 .home-close .home-title { color: #fff; }
 .home-close p { max-width: 30em; margin: 20px auto 0; color: var(--fg-soft); font-size: 18px; line-height: 1.65; }
 .home-close__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; margin-top: 32px; }
-.home-close .button { gap: 18px; background: #fff; color: var(--ink); }
-.home-close .button:hover { background: var(--pink); color: var(--ink); }
+.home-close .button { gap: 18px; background: #fff; color: var(--fixed-ink); }
+.home-close .button:hover { background: var(--pink); color: var(--fixed-ink); }
 .home-close__more { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; text-underline-offset: 5px; }
 .home-close__more:hover { text-decoration: underline; }
 .home-close :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
@@ -124,7 +124,7 @@
   .home-close__card { position: relative; left: auto; top: auto; transform: none; width: min(100%, 640px); margin: 0 auto; }
 }
 .home-partners__head, .home-band__head { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 20px 64px; align-items: end; }
-.home-partners__head p, .home-band__head p { color: var(--fg-soft); line-height: 1.65; }
+.home-partners__head p, .home-band__head p { color: var(--band-fg, var(--fg-soft)); line-height: 1.65; }
 /* Logo tiles (partners, sponsors): each logo on its own background colour. */
 .home-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: clamp(40px, 5vw, 64px); padding: 0; list-style: none; }
 .home-logos li { display: grid; place-items: center; min-height: clamp(150px, 14vw, 190px); padding: 24px 28px; background: var(--tile, var(--bg)); }
@@ -138,6 +138,14 @@
 /* An open slot, until a real logo or person fills it. */
 .home-logos .is-empty { background: transparent; border: 2px dashed rgb(0 0 0 / .3); }
 .home-logos .is-empty span { font-size: 15px; font-weight: 500; color: rgb(0 0 0 / .55); }
+[data-theme="dark"] :is(.home-partners, .home-sponsors) { --band-fg: var(--fg-soft); }
+[data-theme="dark"] .home-mission__points li { --tint: #473045; --tint-hover: #593852; }
+[data-theme="dark"] .home-mission__points li:nth-child(2) { --tint: #303c62; --tint-hover: #3a4972; }
+[data-theme="dark"] .home-mission__points li:nth-child(3) { --tint: #343745; --tint-hover: #414557; }
+[data-theme="dark"] .home-mission__points h3 { color: var(--fg); }
+[data-theme="dark"] .home-mission__points p { color: var(--fg-soft); }
+[data-theme="dark"] .home-logos .is-empty { border-color: var(--line); }
+[data-theme="dark"] .home-logos .is-empty span { color: var(--fg-soft); }
 
 /* Partners, sponsors and team are short lists, so their bands are tighter than the mission. */
 .home-partners, .home-sponsors, .home-team { padding-block: clamp(56px, 6vw, 88px); }

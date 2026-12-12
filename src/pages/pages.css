@@ -2,7 +2,7 @@
 .site-shell > main { flex: 1; }
 /* Inner pages share the home page's rhythm: a grey opening band with a drawing, white content,
    and a dark band to close. */
-.page-hero { background: #e0e0e0; padding-block: clamp(48px, 7vw, 104px); }
+.page-hero { background: var(--band-bg); padding-block: clamp(48px, 7vw, 104px); }
 /* The 404 has nothing below its title band, so the band fills the screen down to the footer. */
 .page-hero--solo { --footer: 89px; display: grid; align-items: center; min-height: calc(100svh - var(--header) - var(--footer)); }
 @media (max-width: 699.98px) { .page-hero--solo { --footer: 106px; } }
@@ -80,8 +80,8 @@ li:hover > .item-art { transform: translateY(-8px) rotate(-2deg); }
 .role:hover, .role:focus-within { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--card-edge), 0 22px 36px -24px rgb(17 17 17 / .45); }
 .role h2 { font: 400 clamp(30px, 3vw, 42px)/1 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); text-wrap: balance; }
 .role p { max-width: 34em; margin: 0; color: #3a3a3a; font-size: 17px; line-height: 1.6; }
-.role .page-link { justify-self: end; white-space: nowrap; padding: 0 22px; min-height: 46px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; gap: 12px; }
-.role .page-link:hover { text-decoration: none; background: #333; }
+.role .page-link { justify-self: end; white-space: nowrap; padding: 0 22px; min-height: 46px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 15px; gap: 12px; }
+.role .page-link:hover { text-decoration: none; background: var(--ink-hover); }
 .role .page-link svg { color: currentColor; }
 .role .page-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 /* Mid widths: the button drops under the description so the text keeps room. */
@@ -127,10 +127,21 @@ li:hover > .item-art { transform: translateY(-8px) rotate(-2deg); }
 .page-close h2 { font: 400 clamp(48px, 6vw, 88px)/.95 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: #fff; }
 .page-close p { max-width: 30em; margin-top: 20px; color: var(--fg-soft); font-size: 18px; line-height: 1.65; }
 .page-close p.page-close__status { margin-top: 12px; color: #fff; font-weight: 600; }
-.page-close .button { gap: 18px; margin-top: 32px; background: #fff; border-color: #fff; color: var(--ink); }
-.page-close .button:hover { background: var(--pink); border-color: var(--pink); color: var(--ink); }
+.page-close .button { gap: 18px; margin-top: 32px; background: #fff; border-color: #fff; color: var(--fixed-ink); }
+.page-close .button:hover { background: var(--pink); border-color: var(--pink); color: var(--fixed-ink); }
 .page-close .button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.page-close ::selection { background: var(--pink); color: var(--ink); }
+.page-close ::selection { background: var(--pink); color: var(--fixed-ink); }
+
+[data-theme="dark"] :is(.page-hero__note, .role p, .question__answer p) { color: var(--fg-soft); }
+[data-theme="dark"] .page-art::before { background: radial-gradient(closest-side, rgb(159 174 255 / .18), transparent); }
+[data-theme="dark"] .role { --card: #2c372b; --card-edge: #4c5c45; }
+[data-theme="dark"] .role:nth-child(2) { --card: #3b3227; --card-edge: #5f5039; }
+[data-theme="dark"] .role:nth-child(3) { --card: #253a40; --card-edge: #3f5860; }
+[data-theme="dark"] .role:nth-child(4) { --card: #402d3b; --card-edge: #634857; }
+[data-theme="dark"] .question {
+  --q: hsl(var(--h, 0) 28% 20%); --q-hover: hsl(var(--h, 0) 28% 25%); --q-deep: hsl(var(--h, 0) 35% 44%);
+}
+[data-theme="dark"] .question__icon { background: var(--bg); }
 
 @media (max-width: 899px) {
   .roles { grid-template-columns: 1fr; }

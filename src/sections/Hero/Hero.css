@@ -16,15 +16,16 @@
   content: ""; position: absolute; inset: auto 0 0; z-index: 0; pointer-events: none;
   height: clamp(140px, 30svh, 300px);
   background: linear-gradient(to bottom,
-    rgb(224 224 224 / 0) 0%, rgb(224 224 224 / .08) 22%, rgb(224 224 224 / .3) 48%,
-    rgb(224 224 224 / .68) 76%, #e0e0e0 100%);
+    transparent 0%, color-mix(in srgb, var(--band-bg) 8%, transparent) 22%,
+    color-mix(in srgb, var(--band-bg) 30%, transparent) 48%,
+    color-mix(in srgb, var(--band-bg) 68%, transparent) 76%, var(--band-bg) 100%);
 }
 
 /* The perfboard behind everything. The still is the same 24px pitch in CSS. */
 .hero__field { position: absolute; inset: 0; z-index: 0; }
 .hero__field-still, .hero__field-live { position: absolute; inset: 0; }
 .hero__field-still {
-  background: radial-gradient(circle, #d2d2d2 1.3px, transparent 1.6px) 0 0 / 24px 24px;
+  background: radial-gradient(circle, var(--hero-dot, #d2d2d2) 1.3px, transparent 1.6px) 0 0 / 24px 24px;
   mask: radial-gradient(75% 80% at 50% 50%, #000 40%, transparent 100%);
 }
 
@@ -64,10 +65,10 @@
 }
 /* County map: four paper greys and hairline borders. The outer edge is drawn by .hero-art__edge. */
 .hero-art__counties { pointer-events: none; }
-.hero-art__county { fill: #fdfdfd; stroke: rgb(17 17 17 / .34); stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.hero-art__county[data-tone="1"] { fill: #f1f1f1; }
-.hero-art__county[data-tone="2"] { fill: #e6e6e6; }
-.hero-art__county[data-tone="3"] { fill: #dadada; }
+.hero-art__county { fill: var(--county-base, #fdfdfd); stroke: var(--county-line, rgb(17 17 17 / .34)); stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hero-art__county[data-tone="1"] { fill: var(--county-one, #f1f1f1); }
+.hero-art__county[data-tone="2"] { fill: var(--county-two, #e6e6e6); }
+.hero-art__county[data-tone="3"] { fill: var(--county-three, #dadada); }
 .hero-art__edge { overflow: visible; z-index: 2; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .hero-art__lift { overflow: visible; z-index: 3; pointer-events: none; }
 .hero-art__lift use {
@@ -124,6 +125,16 @@
   font-family: var(--blackletter); font-size: 318px; letter-spacing: -6px;
   fill: var(--ink); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
+[data-theme="dark"] .hero { --hero-dot: #3e4358; }
+[data-theme="dark"] .hero-art {
+  --county-base: #2b2f40; --county-one: #35384d; --county-two: #3e4056; --county-three: #474862;
+  --county-line: rgb(219 225 255 / .36);
+}
+[data-theme="dark"] .hero-art__still { fill: #292c3c; }
+[data-theme="dark"] .hero-art__edge { stroke: #959bb7; }
+[data-theme="dark"] .hero-art__bolt-trail[data-colour="blue"] { --bolt-glow: #768bff; --bolt-arc: #9caaff; --bolt-core: #647eff; }
+[data-theme="dark"] .hero-art__bolt-trail[data-colour="red"] { --bolt-glow: #ff685c; --bolt-arc: #ff9c92; --bolt-core: #ff6159; }
+[data-theme="dark"] .hero-art__bolt-trail[data-colour="green"] { --bolt-glow: #48e889; --bolt-arc: #8cfab9; --bolt-core: #3bd985; }
 
 .hero__side { position: relative; z-index: 3; display: grid; gap: 32px; justify-items: start; max-width: 440px; }
 .hero__lede { font-size: clamp(17px, min(1.4vw, 2.3svh), 21px); line-height: 1.55; color: var(--fg-soft); max-width: 22em; }

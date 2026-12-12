@@ -1,7 +1,7 @@
 /* The logo and desktop navigation, on a grey that lightens toward the page. */
 .site-header {
   position: sticky; top: 0; z-index: 50; height: var(--header);
-  background: linear-gradient(to bottom, #d6d6d6 0%, #e6e6e6 55%, #f6f6f6 100%);
+  background: var(--header-bg, linear-gradient(to bottom, #d6d6d6 0%, #e6e6e6 55%, #f6f6f6 100%));
   border-bottom: 1px solid var(--line); color: var(--fg);
 }
 .site-header__inner {
@@ -16,7 +16,7 @@
 /* The state on its black tile, then the name in the site's type. */
 .site-header__mark { display: block; width: 32px; height: 32px; transition: transform 220ms cubic-bezier(.2, .8, .2, 1); }
 .site-header__brand:hover .site-header__mark { transform: rotate(-6deg); }
-.site-header .site-header__nav { display: flex; align-items: center; min-width: 0; }
+.site-header .site-header__nav { display: flex; align-items: center; min-width: 0; margin-inline-start: auto; }
 /* Native links keep navigation instant, including before hydration. */
 .site-nav ul { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); }
 .site-nav a {
@@ -29,18 +29,51 @@
 .site-nav a:hover { color: var(--fg); text-decoration-color: var(--line); }
 .site-nav a[aria-current="page"] { color: var(--fg); text-decoration-color: var(--blue); }
 
+/* The sun and moon travel along a track with three small contact points. */
+.theme-switch {
+  display: grid; place-items: center; flex: none; width: 64px; height: 44px;
+  padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+}
+.theme-switch:disabled { visibility: hidden; }
+.theme-switch__track {
+  position: relative; width: 62px; height: 32px; border: 1px solid #83818d; border-radius: 999px;
+  background: linear-gradient(110deg, #fbefca, #e8e4dd);
+  box-shadow: inset 0 1px 4px rgb(21 20 30 / .2);
+}
+.theme-switch__track::after {
+  content: ""; position: absolute; top: 14px; right: 10px; width: 3px; height: 3px;
+  border-radius: 50%; color: #796745; background: currentColor; box-shadow: 5px -5px, -5px 5px;
+  transition: transform 420ms var(--ease-out), color 240ms ease;
+}
+.theme-switch__knob {
+  position: absolute; inset: 2px auto auto 2px; z-index: 1; display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%; background: #fff9e9; color: #794e0d;
+  box-shadow: 0 1px 4px rgb(21 20 30 / .35); transition: transform 420ms var(--ease-out), background 240ms ease, color 240ms ease;
+}
+.theme-switch__knob svg { grid-area: 1 / 1; width: 17px; height: 17px; transition: opacity 230ms ease, transform 420ms var(--ease-out); }
+.theme-switch__moon { opacity: 0; transform: rotate(-65deg) scale(.65); }
+.theme-switch:hover .theme-switch__track { border-color: var(--blue); }
+[data-theme="dark"] .theme-switch__track { background: linear-gradient(110deg, #292745, #141726); }
+[data-theme="dark"] .theme-switch__track::after { transform: translateX(-33px); color: #aaa3ef; }
+[data-theme="dark"] .theme-switch__knob { transform: translateX(30px); background: #bbb1f7; color: #231a43; }
+[data-theme="dark"] .theme-switch__sun { opacity: 0; transform: rotate(65deg) scale(.65); }
+[data-theme="dark"] .theme-switch__moon { opacity: 1; transform: none; }
+
 /* Narrow screens: the name on the first row, then the six links in two rows of three, lined up in
    columns (one row of six doesn't fit a phone). */
-@media (max-width: 619.98px) {
+@media (max-width: 699.98px) {
   :root { --header: 136px; }
   .site-header__inner { flex-wrap: wrap; align-content: center; gap: 0; }
   .site-header__brand { min-height: 52px; }
-  .site-header .site-header__nav { flex-basis: calc(100% + 2 * var(--pad)); --pad: clamp(4px, 1.6vw, 8px); margin-inline: calc(-1 * var(--pad)); overflow-x: auto; scrollbar-width: none; }
+  .site-header .site-header__nav { order: 1; flex-basis: calc(100% + 2 * var(--pad)); --pad: clamp(4px, 1.6vw, 8px); margin-inline: calc(-1 * var(--pad)); overflow-x: auto; scrollbar-width: none; }
   .site-header .site-header__nav::-webkit-scrollbar { display: none; }
   .site-nav ul { flex: 1; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; max-width: 440px; gap: 0; }
   .site-nav a { min-height: 40px; padding-inline: var(--pad); font-size: clamp(13px, 3.7vw, 14px); white-space: nowrap; text-underline-offset: 6px; }
 }
-@media (min-width: 620px) and (max-width: 899.98px) { .site-nav ul { gap: clamp(14px, 2.4vw, 24px); } }
+@media (min-width: 700px) and (max-width: 899.98px) {
+  .site-header__inner { gap: 16px; }
+  .site-nav ul { gap: clamp(14px, 2.4vw, 24px); }
+}
 @media (max-width: 339.98px) { .site-header .site-header__nav { --pad: 3px; } .site-nav a { font-size: 12.5px; } }
 /* Hide on scroll down, show on scroll up (see SiteHeader.tsx). */
 .site-header { transition: transform 320ms cubic-bezier(.2, .7, .2, 1); }
