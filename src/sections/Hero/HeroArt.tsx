@@ -61,9 +61,13 @@ export function HeroArt({ artRef }: { artRef: RefObject<HTMLElement | null> }) {
               </filter>
             )}
           </defs>
-          <use className="hero-art__bolt-glow" href="#hero-nj-circuit" />
-          <use className="hero-art__bolt-arc" href="#hero-nj-circuit" filter={crackle ? "url(#hero-crackle)" : undefined} />
-          <use className="hero-art__bolt-core" href="#hero-nj-circuit" />
+          {["blue", "red", "green"].map((colour) => (
+            <g key={colour} className="hero-art__bolt-trail" data-colour={colour}>
+              <use className="hero-art__bolt-glow" href="#hero-nj-circuit" />
+              <use className="hero-art__bolt-arc" href="#hero-nj-circuit" filter={crackle ? "url(#hero-crackle)" : undefined} />
+              <use className="hero-art__bolt-core" href="#hero-nj-circuit" />
+            </g>
+          ))}
         </svg>
       )}
       {/* Keep the hit areas in place while the visual copies lift and settle. */}

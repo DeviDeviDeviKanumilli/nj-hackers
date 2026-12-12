@@ -88,29 +88,36 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-art__lift use { transition: none; }
 }
-/* One full dash pattern fits the closed mainland path. All three strokes share a leading edge
-   at its starting point, so the colour changes there as the trail wraps into the next lap. */
+/* Each colour gets one lap. Clamp the head and tail to that lap so the new colour grows
+   from the starting point while the previous colour's tail is still catching up. */
+@property --bolt-distance { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@keyframes bolt-run { to { --bolt-distance: 3000px; } }
 .hero-art__bolt {
   overflow: visible; z-index: 2; pointer-events: none;
-  animation: bolt-in 300ms ease both, bolt-colour calc(var(--lap) * 3) step-end infinite;
+  animation: bolt-in 300ms ease both;
+}
+.hero-art__bolt-trail { animation: bolt-run calc(var(--lap) * 3) linear infinite; }
+.hero-art__bolt-trail[data-colour="blue"] { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
+.hero-art__bolt-trail[data-colour="red"] {
+  --bolt-glow: #ff685c; --bolt-arc: #f94c43; --bolt-core: #d01f1f;
+  animation-delay: calc(var(--lap) * -2);
+}
+.hero-art__bolt-trail[data-colour="green"] {
+  --bolt-glow: #48e889; --bolt-arc: #20c46a; --bolt-core: #008b46;
+  animation-delay: calc(var(--lap) * -1);
 }
 .hero-art__bolt use {
+  --head: min(var(--bolt-distance), 1000px);
+  --tail: clamp(0px, calc(var(--bolt-distance) - var(--trail)), 1000px);
+  --length: calc(var(--head) - var(--tail));
   fill: none; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: var(--trail) calc(1000px - var(--trail));
-  animation: bolt-run var(--lap) linear infinite;
+  stroke-dashoffset: calc(-1 * var(--tail));
+  stroke-dasharray: var(--length) calc(1000px - var(--length));
+  stroke-width: min(var(--bolt-width), calc(var(--length) * 10));
 }
-.hero-art__bolt-glow { --trail: 170px; stroke: var(--bolt-glow); stroke-width: 10px; stroke-opacity: .16; }
-.hero-art__bolt-arc { --trail: 190px; stroke: var(--bolt-arc); stroke-width: 2px; }
-.hero-art__bolt-core { --trail: 120px; stroke: var(--bolt-core); stroke-width: 3.2px; }
-@keyframes bolt-run {
-  from { stroke-dashoffset: var(--trail); }
-  to { stroke-dashoffset: calc(var(--trail) - 1000px); }
-}
-@keyframes bolt-colour {
-  0%, 100% { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
-  33.33333% { --bolt-glow: #ff685c; --bolt-arc: #f94c43; --bolt-core: #d01f1f; }
-  66.66667% { --bolt-glow: #48e889; --bolt-arc: #20c46a; --bolt-core: #008b46; }
-}
+.hero-art__bolt-glow { --trail: 170px; --bolt-width: 10px; stroke: var(--bolt-glow); stroke-opacity: .16; }
+.hero-art__bolt-arc { --trail: 190px; --bolt-width: 2px; stroke: var(--bolt-arc); }
+.hero-art__bolt-core { --trail: 120px; --bolt-width: 3.2px; stroke: var(--bolt-core); }
 @keyframes bolt-in { from { opacity: 0; } }
 .hero-art__mono { overflow: visible; pointer-events: none; z-index: 2; }
 .hero-art__mono text {
