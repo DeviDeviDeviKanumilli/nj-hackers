@@ -33,7 +33,8 @@ export function SiteHeader({ activeHref = "", dark = false, onThemeChange }: {
     <header ref={ref} className="site-header theme-light">
       <div className="site-header__inner">
         <a className="site-header__brand notranslate" href="/" translate="no" aria-label="NJ Hackers home">
-          <img className="site-header__mark" src="/favicon.svg" alt="" width={32} height={32} decoding="async" />
+          <img className="site-header__mark site-header__mark--dark" src="/brand/nj-mark-dark.png" alt="" width={32} height={32} decoding="async" />
+          <img className="site-header__mark site-header__mark--light" src="/brand/nj-mark-light.png" alt="" width={32} height={32} decoding="async" />
           <span>{site.name}</span>
         </a>
         {/* Every link always on show, no menu to open: beside the name on wider screens, on a

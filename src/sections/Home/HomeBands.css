@@ -139,9 +139,9 @@
 .home-logos .is-empty { background: transparent; border: 2px dashed rgb(0 0 0 / .3); }
 .home-logos .is-empty span { font-size: 15px; font-weight: 500; color: rgb(0 0 0 / .55); }
 [data-theme="dark"] :is(.home-partners, .home-sponsors) { --band-fg: var(--fg-soft); }
-[data-theme="dark"] .home-mission__points li { --tint: #473045; --tint-hover: #593852; }
-[data-theme="dark"] .home-mission__points li:nth-child(2) { --tint: #303c62; --tint-hover: #3a4972; }
-[data-theme="dark"] .home-mission__points li:nth-child(3) { --tint: #343745; --tint-hover: #414557; }
+[data-theme="dark"] .home-mission__points li { --tint: #3d2e32; --tint-hover: #4c373c; }
+[data-theme="dark"] .home-mission__points li:nth-child(2) { --tint: #2c3642; --tint-hover: #374655; }
+[data-theme="dark"] .home-mission__points li:nth-child(3) { --tint: #333; --tint-hover: #414141; }
 [data-theme="dark"] .home-mission__points h3 { color: var(--fg); }
 [data-theme="dark"] .home-mission__points p { color: var(--fg-soft); }
 [data-theme="dark"] .home-logos .is-empty { border-color: var(--line); }

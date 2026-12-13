@@ -19,7 +19,7 @@ export function Hero({ dark = false }: { dark?: boolean }) {
   return (
     <section ref={heroRef} id="top" className="band theme-light hero" aria-labelledby="hero-heading">
       <Enhance className="hero__field" aria-hidden when="mount" enabled={webgl && finePointer} fallback={<div className="hero__field-still" />}>
-        {() => <DotGrid className="hero__field-live" dotSize={2.5} gap={21.5} shape="square" baseColor={dark ? "#3e4358" : brand.dot} activeColor={dark ? "#8498ff" : brand.bolt} fade={0.6} proximity={130} strength={0.7} bounce={0.5} tension={0.4} returnDuration={0.9} shockRadius={260} shockStrength={3} swell={0.6} stretch={0.4} glow={0.6} dpr={Math.min(window.devicePixelRatio || 1, 1.25)} />}
+        {() => <DotGrid className="hero__field-live" dotSize={2.5} gap={21.5} shape="square" baseColor={dark ? "#424242" : brand.dot} activeColor={dark ? "#8498ff" : brand.bolt} fade={0.6} proximity={130} strength={0.7} bounce={0.5} tension={0.4} returnDuration={0.9} shockRadius={260} shockStrength={3} swell={0.6} stretch={0.4} glow={0.6} dpr={Math.min(window.devicePixelRatio || 1, 1.25)} />}
       </Enhance>
       <div className="hero__inner">
         <HeroTitle />

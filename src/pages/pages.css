@@ -133,13 +133,13 @@ li:hover > .item-art { transform: translateY(-8px) rotate(-2deg); }
 .page-close ::selection { background: var(--pink); color: var(--fixed-ink); }
 
 [data-theme="dark"] :is(.page-hero__note, .role p, .question__answer p) { color: var(--fg-soft); }
-[data-theme="dark"] .page-art::before { background: radial-gradient(closest-side, rgb(159 174 255 / .18), transparent); }
+[data-theme="dark"] .page-art::before { background: radial-gradient(closest-side, rgb(210 210 210 / .14), transparent); }
 [data-theme="dark"] .role { --card: #2c372b; --card-edge: #4c5c45; }
 [data-theme="dark"] .role:nth-child(2) { --card: #3b3227; --card-edge: #5f5039; }
 [data-theme="dark"] .role:nth-child(3) { --card: #253a40; --card-edge: #3f5860; }
-[data-theme="dark"] .role:nth-child(4) { --card: #402d3b; --card-edge: #634857; }
+[data-theme="dark"] .role:nth-child(4) { --card: #392e30; --card-edge: #534244; }
 [data-theme="dark"] .question {
-  --q: hsl(var(--h, 0) 28% 20%); --q-hover: hsl(var(--h, 0) 28% 25%); --q-deep: hsl(var(--h, 0) 35% 44%);
+  --q: hsl(var(--h, 0) 18% 20%); --q-hover: hsl(var(--h, 0) 18% 25%); --q-deep: hsl(var(--h, 0) 25% 44%);
 }
 [data-theme="dark"] .question__icon { background: var(--bg); }
 

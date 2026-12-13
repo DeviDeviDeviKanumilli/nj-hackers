@@ -185,7 +185,7 @@ export function HomeBands({ dark = false }: { dark?: boolean }) {
 
           {team.length > 0 && (
             <section id="team" className="home-band home-team has-rift" aria-labelledby="team-heading">
-              <Rift color={dark ? "#30303e" : "#a3a3a3"} />
+              <Rift color={dark ? "#303030" : "#a3a3a3"} />
               <div className="wrap">
                 <div className="home-band__head">
                   <h2 id="team-heading" className="home-title">{teamBand.title}</h2>

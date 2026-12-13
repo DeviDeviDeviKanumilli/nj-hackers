@@ -125,13 +125,13 @@
   font-family: var(--blackletter); font-size: 318px; letter-spacing: -6px;
   fill: var(--ink); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
-[data-theme="dark"] .hero { --hero-dot: #3e4358; }
+[data-theme="dark"] .hero { --hero-dot: #424242; }
 [data-theme="dark"] .hero-art {
-  --county-base: #2b2f40; --county-one: #35384d; --county-two: #3e4056; --county-three: #474862;
-  --county-line: rgb(219 225 255 / .36);
+  --county-base: #2c2c2c; --county-one: #353535; --county-two: #3e3e3e; --county-three: #474747;
+  --county-line: rgb(235 235 235 / .36);
 }
-[data-theme="dark"] .hero-art__still { fill: #292c3c; }
-[data-theme="dark"] .hero-art__edge { stroke: #959bb7; }
+[data-theme="dark"] .hero-art__still { fill: #292929; }
+[data-theme="dark"] .hero-art__edge { stroke: #9e9e9e; }
 [data-theme="dark"] .hero-art__bolt-trail[data-colour="blue"] { --bolt-glow: #768bff; --bolt-arc: #9caaff; --bolt-core: #647eff; }
 [data-theme="dark"] .hero-art__bolt-trail[data-colour="red"] { --bolt-glow: #ff685c; --bolt-arc: #ff9c92; --bolt-core: #ff6159; }
 [data-theme="dark"] .hero-art__bolt-trail[data-colour="green"] { --bolt-glow: #48e889; --bolt-arc: #8cfab9; --bolt-core: #3bd985; }

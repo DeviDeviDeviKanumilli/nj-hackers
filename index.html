@@ -3,21 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#101218">
+    <meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#111111">
     <meta name="description" content="NJ Hackers is a nonprofit that runs hackathons in New Jersey: weekends where people team up, learn fast, and build something real.">
     <meta property="og:title" content="NJ Hackers">
     <meta property="og:description" content="Edison built his lab here. Bell Labs built the transistor here. Your turn.">
     <meta property="og:type" content="website">
     <title>NJ Hackers</title>
-    <link id="site-icon" rel="icon" href="/favicon-light.png" data-light="/favicon-light.png" data-dark="/favicon-dark.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
     <script>
       // Restore the saved theme before the page paints, including on static routes.
       try {
         if (localStorage.getItem("nj-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
-          var icon = document.getElementById("site-icon");
           var themeColor = document.querySelector('meta[name="theme-color"]');
-          icon.href = icon.dataset.dark;
           themeColor.content = themeColor.dataset.dark;
         }
       } catch {}

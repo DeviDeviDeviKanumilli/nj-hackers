@@ -78,29 +78,28 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #101218;
-  --surface: #242733;
-  --fg: #f2f0f7;
-  --fg-soft: #c7c6d4;
-  --muted: #a8a9ba;
-  --line: rgb(227 226 255 / .2);
-  --ink: #f2f0f7;
-  --on-ink: #181520;
-  --ink-hover: #d5ccfb;
-  --ink-hover-soft: #403751;
-  --blue: #a9b6ff;
-  --blue-deep: #c6ceff;
-  --band-bg: #1a1d27;
-  --partners-bg: #252733;
-  --sponsors-bg: #30303e;
-  --slate: #22232d;
-  --header-bg: linear-gradient(to bottom, #232432, #181a24);
+  --bg: #111111;
+  --surface: #262626;
+  --fg: #f2f2f2;
+  --fg-soft: #c9c9c9;
+  --muted: #ababab;
+  --line: rgb(255 255 255 / .18);
+  --ink: #f2f2f2;
+  --on-ink: #181818;
+  --ink-hover: #d7d7d7;
+  --ink-hover-soft: #424242;
+  --blue: #a3c5ff;
+  --blue-deep: #c3daff;
+  --band-bg: #1b1b1b;
+  --partners-bg: #252525;
+  --sponsors-bg: #303030;
+  --slate: #222222;
+  --header-bg: linear-gradient(to bottom, #252525, #191919);
   color-scheme: dark;
 }
 
 /* Reveal the next palette from the switch, with the previous palette held underneath. */
-html[data-theme-transition] .site-shell *,
-html[data-theme-transition] .theme-switch__track::after { transition-duration: 0s !important; }
+html[data-theme-transition] .site-shell * { transition-duration: 0s !important; }
 html[data-theme-transition]::view-transition-old(root),
 html[data-theme-transition]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html[data-theme-transition]::view-transition-new(root) { animation: theme-reveal 620ms cubic-bezier(.35, 0, .25, 1) both; }

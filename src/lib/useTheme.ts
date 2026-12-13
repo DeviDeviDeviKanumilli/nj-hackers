@@ -16,9 +16,7 @@ export function useTheme() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     const apply = () => {
       root.dataset.theme = next;
-      const icon = document.querySelector<HTMLLinkElement>("#site-icon");
       const chrome = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-      if (icon) icon.href = icon.dataset[next] ?? icon.href;
       if (chrome) chrome.content = chrome.dataset[next] ?? chrome.content;
       try { localStorage.setItem("nj-theme", next); } catch {}
       flushSync(() => setTheme(next));
