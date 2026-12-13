@@ -68,17 +68,22 @@ const initials = (name = "") => name.split(/\s+/).map((part) => part[0]).slice(0
 function useExpandingBands() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-expanding-band"));
+    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-expanding-band"),
+      (element) => ({ element, progress: -1 }));
     let queued = 0;
     const update = () => {
       queued = 0;
       const h = window.innerHeight;
       for (const band of bands) {
-        const top = band.getBoundingClientRect().top;
+        const top = band.element.getBoundingClientRect().top;
         // 0 as its top enters at the bottom of the screen, 1 once it nears the top.
         const p = Math.min(1, Math.max(0, (h - top) / (h * 0.8)));
-        // Ease out, so it opens quickly at first and settles into place.
-        band.style.setProperty("--p", (1 - Math.pow(1 - p, 2.2)).toFixed(3));
+        // Keep the widest point reached when scrolling back up.
+        const progress = 1 - Math.pow(1 - p, 2.2);
+        if (progress > band.progress) {
+          band.progress = progress;
+          band.element.style.setProperty("--p", progress.toFixed(3));
+        }
       }
     };
     const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
@@ -89,7 +94,7 @@ function useExpandingBands() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(queued);
-      bands.forEach((band) => band.style.removeProperty("--p"));
+      bands.forEach(({ element }) => element.style.removeProperty("--p"));
     };
   }, []);
 }
