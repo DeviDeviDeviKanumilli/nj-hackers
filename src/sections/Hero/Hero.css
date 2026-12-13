@@ -73,11 +73,11 @@
 .hero-art__lift { overflow: visible; z-index: 3; pointer-events: none; }
 .hero-art__lift use {
   opacity: 0; transform-box: fill-box; transform-origin: center;
-  filter: drop-shadow(0 5px 5px rgb(17 17 17 / .32));
-  transition: transform 240ms ease-in, opacity 240ms ease-in;
+  transition: transform 240ms ease-in, opacity 240ms ease-in, filter 240ms ease-in;
 }
 .hero-art__lift use[data-raised="true"] {
   opacity: 1; transform: translateY(-9px) scale(1.035);
+  filter: drop-shadow(0 11px 7px rgb(0 0 0 / .65));
   transition-timing-function: ease-out;
 }
 .hero-art > .hero-art__label {
