@@ -73,8 +73,6 @@
 .chapter-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(40px, 6vw, 96px); align-items: end; }
 .chapter-row p { max-width: 36em; color: var(--fg-soft); line-height: 1.7; }
 .chapter-row--links { align-items: start; }
-/* The ASCII flag under "Where to start" (src/components/ascii/AsciiFlag.tsx). */
-.chapter-flag { margin-top: clamp(28px, 3vw, 44px); }
 .chapter-row--links > div p { margin-top: 16px; }
 
 /* What people build: the four projects in one row. */

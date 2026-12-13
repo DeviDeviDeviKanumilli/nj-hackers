@@ -17,13 +17,6 @@
 .ascii-state__l2 { color: #fff; }
 .ascii-state__l3 { color: var(--pink); }
 
-/* The flag, in the CTF chapter's pale blue. */
-.ascii-flag { font-size: 12px; }
-.ascii-flag__l0 { color: rgb(2 9 127 / .45); }
-:root[data-theme="dark"] .ascii-flag__l0 { color: rgb(163 197 255 / .42); } /* the dark theme's --blue */
-.ascii-flag__l1 { color: var(--ink); }
-.ascii-flag__l2 { color: var(--pink); }
-
 /* The footer wordmark: as wide as the footer, the logo's own proportions. */
 .ascii-mark { width: 100%; aspect-ratio: 5775 / 955; font-size: clamp(5px, .72vw, 10px); overflow: hidden; }
 .ascii-mark .ascii__layer { position: absolute; inset: 0; }
@@ -46,5 +39,4 @@
 
 @media (max-width: 899px) {
   .ascii-state { font-size: 5px; margin-top: 8px; }
-  .ascii-flag { font-size: 10px; }
 }

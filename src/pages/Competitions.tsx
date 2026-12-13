@@ -1,7 +1,6 @@
 import type React from "react";
 import { builtThings, competitions, howItWorks, links } from "../content";
 import photos from "../photos.json";
-import { AsciiFlag } from "../components/ascii/AsciiFlag";
 import "./competitions.css";
 
 // The Competitions page body, in two chapters: hackathons (what one is and who it's for, how it
@@ -122,7 +121,6 @@ export function Competitions() {
             <div>
               <h3 id="start-heading" className="chapter-h3">Try a CTF</h3>
               <p>{competitions.fine}</p>
-              <AsciiFlag className="chapter-flag" />
             </div>
             <OutLinks items={ctfs.links} />
           </section>

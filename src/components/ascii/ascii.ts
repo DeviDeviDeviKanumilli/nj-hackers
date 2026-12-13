@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 import { saveData } from "../../lib/media";
 
-// The shared engine behind the ASCII pieces (the state in the closing band, the CTF flag, the
+// The shared engine behind the ASCII pieces (the state in the closing band, the coin, the
 // footer wordmark). Each piece is a few stacked <pre> layers of IBM Plex Mono, one colour per
 // layer, so a cell can be dim, bright or pink without a span per character. A frame is just
 // text: every layer is rebuilt as one string and written into its <pre> only when it changed.
