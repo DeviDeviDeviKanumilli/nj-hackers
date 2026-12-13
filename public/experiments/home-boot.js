@@ -2,11 +2,11 @@
   const root = document.documentElement;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const command = "./boot-garden-state";
-  const commandStart = 140;
-  const letterTime = 9;
+  const commandStart = 210;
+  const letterTime = 13;
   const logStart = commandStart + command.length * letterTime + 34;
-  const logSpeed = 10;
-  const finishAt = 900;
+  const logSpeed = 5.4;
+  const finishAt = 1500;
   const handoffTime = 100;
 
   // Startup messages arrive in short bursts after the command, like a kernel log.
