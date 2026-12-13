@@ -67,8 +67,7 @@ export function Competitions() {
         <div className="wrap chapter__body">
           <ChapterHead id="hackathons" number="01" title={hackathons.title}>
             <p className="chapter-head__lede">{hackathons.body}</p>
-            <p>It’s for anyone curious who wants to make something with other people. Teams need coding, design, research, writing, and testing, and many hackathons welcome beginners with mentors and workshops. You can often come without a team or an idea and find both there.</p>
-            <a className="page-link" href="/faq/">More questions, answered <Arrow /></a>
+            <a className="page-link" href="/faq/">Hackathon FAQ <Arrow /></a>
           </ChapterHead>
 
           <section aria-labelledby="how-heading">
@@ -81,10 +80,7 @@ export function Competitions() {
           </section>
 
           <section aria-labelledby="builds-heading">
-            <div className="chapter-row">
-              <h3 id="builds-heading" className="chapter-h3">{howItWorks.buildsTitle}</h3>
-              <p>Apps, hardware, games, and fixes for something nearby. It doesn’t need to be finished by the demo: trying something and showing what you figured out is the point.</p>
-            </div>
+            <h3 id="builds-heading" className="chapter-h3">{howItWorks.buildsTitle}</h3>
             {/* The real thing: projects from the gallery, each labelled with what it is. */}
             <ul className="built built--row" aria-label="Things people built, from the gallery">
               {builtThings.map((thing) => {
@@ -92,7 +88,6 @@ export function Competitions() {
                 return <li key={thing.photo}>
                   <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 899px) 45vw, 300px" alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
                   <h4>{thing.label}</h4>
-                  <p>{item.caption}</p>
                 </li>;
               })}
             </ul>
@@ -102,7 +97,7 @@ export function Competitions() {
           <section className="chapter-row chapter-row--links" aria-labelledby="find-heading">
             <div>
               <h3 id="find-heading" className="chapter-h3">Find one now</h3>
-              <p>Run by their own organizers, not by NJ Hackers.</p>
+              <p>Events from other organizers.</p>
             </div>
             <OutLinks items={hackathons.links} />
           </section>

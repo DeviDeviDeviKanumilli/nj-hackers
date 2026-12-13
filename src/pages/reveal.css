@@ -25,8 +25,12 @@
   [data-r="slap"].is-in h2 { animation: snap 800ms var(--ease-out) calc(var(--stagger) + 120ms) backwards; }
   [data-r="slide"].is-in { animation: slide 620ms var(--ease-out) calc(var(--i, 0) * 45ms) backwards; }
   [data-r="draw"].is-in { animation: hold 1800ms linear; }
-  [data-r="draw"].is-in path:last-child { animation: draw 1600ms cubic-bezier(.6, 0, .2, 1) 100ms backwards; }
-  [data-r="draw"].is-in g { animation: fade 900ms ease 900ms backwards; }
+  [data-r="draw"].is-in .state-art__outline,
+  [data-r="draw"].is-in .state-art__county-fade path:last-child { animation: draw 1600ms cubic-bezier(.6, 0, .2, 1) 100ms backwards; }
+  [data-r="draw"].is-in .state-art__county-fade { animation: fade 900ms ease 900ms backwards; }
+  [data-r="draw"].is-in .state-art__county-lines path { animation: draw 760ms var(--ease-out) 700ms backwards; }
+  [data-r="draw"].is-in .state-art__county-lines path:nth-child(3n + 2) { animation-delay: 830ms; }
+  [data-r="draw"].is-in .state-art__county-lines path:nth-child(3n) { animation-delay: 960ms; }
   .steps [data-r].is-in .steps__number { animation: snap 800ms var(--ease-out) calc(var(--stagger) + 120ms) backwards; }
 }
 

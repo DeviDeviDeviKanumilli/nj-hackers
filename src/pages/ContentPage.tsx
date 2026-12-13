@@ -28,7 +28,7 @@ function roleHref(action: (typeof getInvolved.roles)[number]["action"]) {
 const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
 
 // The dark band that ends every page: one gothic line, one sentence, one button, and the state in white line.
-function PageClose({ id, title, note, status, action }: { id: string; title: string; note: string; status?: string; action: { href: string; label: string } }) {
+function PageClose({ id, title, note, status, action, drawCounties }: { id: string; title: string; note: string; status?: string; action: { href: string; label: string }; drawCounties?: boolean }) {
   const external = isExternal(action.href);
   return (
     <section className="page-close" id={id} aria-labelledby={`${id}-heading`}>
@@ -39,7 +39,7 @@ function PageClose({ id, title, note, status, action }: { id: string; title: str
           {status && <p className="page-close__status">{status}</p>}
           <a className="button" href={action.href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>{action.label}<Arrow /></a>
         </div>
-        <StateArt />
+        <StateArt drawCounties={drawCounties} />
       </div>
     </section>
   );
@@ -76,8 +76,8 @@ export function ContentPage({ page }: { page: Page }) {
 
       {isCompetitions && <>
         <Competitions />
-        <PageClose id="next-event" title="Want in on the next one?" note="Watch this site for the next NJ Hackers event, or get updates when dates are announced."
-          status="Next event: to be announced." action={{ href: links.updates, label: "Get event updates" }} />
+        <PageClose id="next-event" title="Want in on the next one?" note="Get notified when we announce our next event."
+          action={{ href: links.updates, label: "Get event updates" }} drawCounties />
       </>}
 
       {isInvolved && <>

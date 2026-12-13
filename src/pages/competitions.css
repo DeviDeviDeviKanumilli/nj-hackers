@@ -57,13 +57,12 @@
 [data-theme="dark"] .chapter--ctf .out-links a:hover { background: #30373d; }
 
 .chapter-head {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(40px, 6vw, 96px); align-items: end;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(40px, 6vw, 96px); align-items: start;
   padding-bottom: clamp(36px, 4vw, 56px); border-bottom: 2px solid var(--ink);
 }
 .chapter-head__number { font: 500 14px var(--mono); letter-spacing: .04em; color: var(--muted); }
 .chapter-head__title { margin-top: 6px; font: 400 clamp(64px, 7vw, 112px)/.85 var(--gothic); font-synthesis: none; letter-spacing: .005em; color: var(--ink); }
 .chapter-head__body p { max-width: 36em; color: var(--fg-soft); font-size: 17px; line-height: 1.7; }
-.chapter-head__body p + p { margin-top: 16px; }
 .chapter-head__body .chapter-head__lede { color: var(--ink); font-size: clamp(19px, 1.7vw, 22px); line-height: 1.55; }
 .chapter-head__body .page-link { margin-top: 12px; }
 
