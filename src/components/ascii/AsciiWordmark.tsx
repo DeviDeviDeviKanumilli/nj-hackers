@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef } from "react";
-import { AsciiGrid, RAMP, cellDistance, cellNoise, useAsciiLoop, type AsciiInput } from "./ascii";
+import { useCallback, useMemo, useRef } from "react";
+import { AsciiGrid, RAMP, cellDistance, cellNoise, codes, useAsciiLoop, type AsciiInput } from "./ascii";
+import { sampleImage, useImageGrid } from "./image";
 import "./ascii.css";
 
 // The NJ Hackers logo, big, in ASCII along the bottom of the footer. The logo SVG is sampled
@@ -7,11 +8,13 @@ import "./ascii.css";
 // and the logo's pink bar becomes a blinking terminal cursor. A glint runs across it every few
 // seconds. The pointer is a spotlight: under it the strokes spell out "HACK THE GARDEN STATE"
 // and the empty grid around them shows. A tap sends a ring out. SiteFooter loads this lazily;
-// until then, and without JavaScript or motion, the logo itself stands in the same box, dimmed.
+// until then, and when saving data or without JavaScript, the logo itself stands in the same
+// box, dimmed. For reduced motion it's drawn once and holds still.
 
-const LOGO = "/brand/nj-hackers-logo-white.svg";
-const PHRASE = Array.from("HACKTHEGARDENSTATE", (ch) => ch.charCodeAt(0));
-const RAMP_CODES = Array.from(RAMP, (ch) => ch.charCodeAt(0));
+export const LOGO = "/brand/nj-hackers-logo-white.svg";
+const URLS = [LOGO];
+const PHRASE = codes("HACKTHEGARDENSTATE");
+const RAMP_CODES = codes(RAMP);
 const SOLID = "#".charCodeAt(0);
 const DIM = 0, MID = 1, BRIGHT = 2, PINK = 3;
 const LAYERS = 4;
@@ -20,55 +23,20 @@ const GLINT_EVERY = 7, GLINT_FOR = 2.4;
 
 type Mark = { grid: AsciiGrid; kind: Uint8Array; code: Uint16Array; letter: Uint16Array };
 
-// The logo as an image with a real size (Firefox won't draw an SVG without one), loaded once.
-let logo: Promise<HTMLImageElement> | undefined;
-function loadLogo() {
-  logo ??= fetch(LOGO)
-    .then((response) => { if (!response.ok) throw new Error(`${LOGO}: ${response.status}`); return response.text(); })
-    .then(async (svg) => {
-      const [, , w, h] = (svg.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 6 1").split(/[\s,]+/).map(Number);
-      const sized = svg.replace("<svg ", `<svg width="${w}" height="${h}" `);
-      const url = URL.createObjectURL(new Blob([sized], { type: "image/svg+xml" }));
-      const img = new Image();
-      img.src = url;
-      try { await img.decode(); } finally { URL.revokeObjectURL(url); }
-      return img;
-    });
-  return logo;
-}
-
-// Sample the logo into cols x rows cells: how much of each cell it covers, and whether that's pink.
-function sampleMark(img: HTMLImageElement, cols: number, rows: number): Mark {
-  const SX = 3, SY = 5; // samples per cell, roughly a cell's 0.6 : 1 shape
-  const canvas = document.createElement("canvas");
-  canvas.width = cols * SX;
-  canvas.height = rows * SY;
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  const grid = new AsciiGrid(cols, rows, LAYERS);
-  const kind = new Uint8Array(cols * rows), code = new Uint16Array(cols * rows), letter = new Uint16Array(cols * rows);
-  if (!ctx) return { grid, kind, code, letter };
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
-      let alpha = 0, inked = 0, pink = 0;
-      for (let y = 0; y < SY; y++) {
-        for (let x = 0; x < SX; x++) {
-          const p = ((row * SY + y) * canvas.width + col * SX + x) * 4;
-          alpha += data[p + 3];
-          if (data[p + 3] < 40) continue;
-          inked++;
-          if (data[p] > 180 && data[p + 1] < 140) pink++;
-        }
-      }
-      const cover = alpha / (255 * SX * SY), i = row * cols + col;
-      if (cover < 0.12) continue;
-      kind[i] = pink > inked / 2 ? BAR : cover >= 0.6 ? FILL : EDGE;
-      code[i] = cover >= 0.6 ? SOLID : RAMP_CODES[Math.min(5, 1 + Math.floor(cover * 7))];
-      letter[i] = PHRASE[(col + row * 3) % PHRASE.length];
-    }
+// Each cell: empty, an edge (partly covered), a solid stroke, or the pink bar.
+function buildMark(img: HTMLImageElement, cols: number, rows: number): Mark {
+  const { alpha, red, green } = sampleImage(img, cols, rows);
+  const n = cols * rows;
+  const kind = new Uint8Array(n), code = new Uint16Array(n), letter = new Uint16Array(n);
+  for (let i = 0; i < n; i++) {
+    const cover = alpha[i];
+    if (cover < 0.12) continue;
+    const col = i % cols, row = (i - col) / cols;
+    kind[i] = red[i] > 0.7 && green[i] < 0.55 ? BAR : cover >= 0.6 ? FILL : EDGE;
+    code[i] = cover >= 0.6 ? SOLID : RAMP_CODES[Math.min(5, 1 + Math.floor(cover * 7))];
+    letter[i] = PHRASE[(col + row * 3) % PHRASE.length];
   }
-  return { grid, kind, code, letter };
+  return { grid: new AsciiGrid(cols, rows, LAYERS), kind, code, letter };
 }
 
 // One frame. With no time it's the still: the logo dim, the cursor on.
@@ -115,30 +83,11 @@ export default function AsciiWordmark({ className = "" }: { className?: string }
   const pres = useRef<(HTMLPreElement | null)[]>([]);
   const mark = useRef<Mark | null>(null);
 
-  // Build the grid now (SiteFooter mounts this once the footer is near), and again when its size changes.
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
-    let img: HTMLImageElement | undefined, queued = 0, gone = false;
-    const build = () => {
-      queued = 0;
-      if (!img || gone) return;
-      const size = parseFloat(getComputedStyle(el).fontSize) || 10;
-      const cols = Math.max(24, Math.floor(el.clientWidth / (size * 0.6)));
-      const rows = Math.max(4, Math.round(el.clientHeight / size));
-      if (mark.current && mark.current.grid.cols === cols && mark.current.grid.rows === rows) return;
-      mark.current = sampleMark(img, cols, rows);
-      drawMark(mark.current);
-      mark.current.grid.paint(pres.current);
-      el.dataset.ready = "";
-    };
-    Promise.all([loadLogo(), document.fonts?.load('400 10px "IBM Plex Mono"')])
-      .then(([loaded]) => { img = loaded; build(); })
-      .catch(() => { /* keep the plain logo */ });
-    const ro = new ResizeObserver(() => { if (!queued) queued = requestAnimationFrame(build); });
-    ro.observe(el);
-    return () => { gone = true; ro.disconnect(); cancelAnimationFrame(queued); };
-  }, []);
+  useImageGrid(host, URLS, useCallback(([img]: HTMLImageElement[], cols: number, rows: number) => {
+    mark.current = buildMark(img, cols, rows);
+    drawMark(mark.current);
+    mark.current.grid.paint(pres.current);
+  }, []));
 
   const frame = useMemo(() => (t: number, input: AsciiInput) => {
     const current = mark.current;
@@ -155,4 +104,3 @@ export default function AsciiWordmark({ className = "" }: { className?: string }
     </div>
   );
 }
-

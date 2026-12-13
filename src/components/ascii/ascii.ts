@@ -153,6 +153,9 @@ export function useAsciiLoop(host: RefObject<HTMLElement | null>, frame: ((t: nu
   }, [host, frame, fps]);
 }
 
+/** Char codes of a string, for writing it into a grid. */
+export const codes = (text: string) => Array.from(text, (ch) => ch.charCodeAt(0));
+
 /** Distance in CSS pixels from a cell's centre to a point given as fractions of the piece. */
 export function cellDistance(col: number, row: number, cols: number, rows: number, x: number, y: number, width: number, height: number) {
   return Math.hypot(((col + 0.5) / cols - x) * width, ((row + 0.5) / rows - y) * height);

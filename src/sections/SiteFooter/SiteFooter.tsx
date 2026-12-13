@@ -5,8 +5,8 @@ import "../../components/ascii/ascii.css";
 import "./SiteFooter.css";
 
 // The big ASCII logo along the bottom (src/components/ascii) loads only as the footer comes near.
-// Until then, and for reduced motion, saving data or no JavaScript, the logo itself stands in
-// the same box, dimmed.
+// Until then, and when saving data or without JavaScript, the logo itself stands in the same
+// box, dimmed. With reduced motion it's drawn once and holds still.
 const AsciiWordmark = lazy(() => import("../../components/ascii/AsciiWordmark"));
 const markStill = <div className="ascii ascii-mark" aria-hidden="true"><img className="ascii-mark__logo" src="/brand/nj-hackers-logo-white.svg" alt="" width={5775} height={955} loading="lazy" decoding="async" /></div>;
 
@@ -42,7 +42,7 @@ export function SiteFooter() {
         <p>© {new Date().getFullYear()} {site.name}</p>
         <p>Hack the Garden State.</p>
       </div>
-      <Enhance className="site-footer__mark" aria-hidden keep margin="600px 0px" fallback={markStill}>{() => <AsciiWordmark />}</Enhance>
+      <Enhance className="site-footer__mark" motion={false} aria-hidden keep margin="600px 0px" fallback={markStill}>{() => <AsciiWordmark />}</Enhance>
     </footer>
   );
 }

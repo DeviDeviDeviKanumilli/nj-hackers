@@ -33,6 +33,16 @@
 .ascii-mark__l2 { color: rgb(255 255 255 / .95); }
 .ascii-mark__l3 { color: var(--pink); }
 
+/* The coin, on the dark card that closes the home page. 44 x 26 cells. */
+.ascii-coin { width: calc(44 * .6em); height: 26em; margin: 0 auto clamp(18px, 2vw, 28px); font-size: 6.4px; }
+.ascii-coin .ascii__layer { position: absolute; inset: 0; }
+.ascii-coin__still { position: absolute; inset: 0; width: auto; height: 100%; margin: auto; }
+.ascii-coin[data-ready] .ascii-coin__still { display: none; }
+.ascii-coin__l0 { color: #5865f2; }
+.ascii-coin__l1 { color: rgb(255 255 255 / .62); }
+.ascii-coin__l2 { color: #fff; }
+.ascii-coin__l3 { color: var(--pink); }
+
 @media (max-width: 899px) {
   .ascii-state { font-size: 5px; margin-top: 8px; }
   .ascii-flag { font-size: 10px; }
