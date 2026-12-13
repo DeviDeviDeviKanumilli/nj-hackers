@@ -187,11 +187,11 @@ export const builtThings = [
 // organizer, not by NJ Hackers.
 export const competitions = {
   title: "Compete.",
-  note: "Find hackathons and CTFs for New Jersey high schoolers.",
+  note: "Build something over a weekend or spend an afternoon chasing a hidden flag. Find hackathons and cybersecurity competitions for New Jersey high schoolers.",
   board: { label: "Next NJ Hackers event", status: "To be announced" },
   hackathons: {
     title: "Hackathons",
-    body: "Team up, build a project over a weekend, and demo what you made. Beginners are welcome, with or without a team.",
+    body: "Bring a half-formed idea or just your curiosity. Spend a weekend building with a team, then demo whatever you got working. First-timers are welcome, even if you’re coming solo.",
     links: [
       { href: "https://hackathons.hackclub.com/", name: "High school hackathons", body: "Hack Club’s list of online and in-person high school hackathons." },
       { href: "https://www.mlh.com/events", name: "MLH events", body: "Major League Hacking’s calendar of hackathons around the world." },
@@ -199,14 +199,14 @@ export const competitions = {
   },
   ctfs: {
     title: "CTFs",
-    body: "In capture the flag, you solve cybersecurity puzzles and submit hidden flags to score points. Play solo or with a team.",
+    body: "Capture the flag is a cybersecurity scavenger hunt. Find flags hidden in photos, programs, or strings of gibberish, then submit them for points. Play solo or bring friends.",
     categories: [
-      { title: "Cryptography", body: "Decode a hidden message." },
-      { title: "Web", body: "Find a flaw in a practice website." },
-      { title: "Forensics", body: "Find clues in files or network captures." },
-      { title: "Reverse engineering", body: "Figure out what a program does." },
-      { title: "Binary exploitation", body: "Study how software bugs affect a program." },
-      { title: "The one rule", body: "Stay within the competition’s authorized targets." },
+      { title: "Cryptography", body: "That string of gibberish might be a message. Figure out what it says." },
+      { title: "Web", body: "Look around a practice website for the detail that gives the game away." },
+      { title: "Forensics", body: "Follow the clues in a file, a photo, or a network capture." },
+      { title: "Reverse engineering", body: "Take a program apart to see how it works behind the scenes." },
+      { title: "Binary exploitation", body: "See what happens when a practice program gets input its author didn’t expect." },
+      { title: "The one rule", body: "Keep your testing to the systems the organizers explicitly put in scope." },
     ],
     links: [
       { href: "https://picoctf.org/", name: "CyLab Security Academy", body: "Carnegie Mellon’s free cybersecurity learning platform, formerly picoCTF." },

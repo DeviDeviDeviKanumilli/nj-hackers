@@ -76,7 +76,7 @@ export function ContentPage({ page }: { page: Page }) {
 
       {isCompetitions && <>
         <Competitions />
-        <PageClose id="next-event" title="Want in on the next one?" note="Get notified when we announce our next event."
+        <PageClose id="next-event" title="Next up." note="We’ll share the date and sign-up details as soon as the next NJ Hackers event is on the calendar."
           action={{ href: links.updates, label: "Get event updates" }} drawCounties />
       </>}
 

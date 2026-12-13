@@ -71,7 +71,7 @@ export function Competitions() {
           </ChapterHead>
 
           <section aria-labelledby="how-heading">
-            <h3 id="how-heading" className="chapter-h3">{howItWorks.title}</h3>
+            <h3 id="how-heading" className="chapter-h3">The weekend</h3>
             <ol className="steps">
               {howItWorks.steps.map((step, index) => <li key={step.title}>
                 <span className="steps__number" aria-hidden="true">{index + 1}</span><h4>{step.title}</h4><p>{step.body}</p>
@@ -96,8 +96,8 @@ export function Competitions() {
 
           <section className="chapter-row chapter-row--links" aria-labelledby="find-heading">
             <div>
-              <h3 id="find-heading" className="chapter-h3">Find one now</h3>
-              <p>Events from other organizers.</p>
+              <h3 id="find-heading" className="chapter-h3">Find a hackathon</h3>
+              <p>See what other organizers have coming up, online or close to home.</p>
             </div>
             <OutLinks items={hackathons.links} />
           </section>
@@ -111,7 +111,7 @@ export function Competitions() {
           </ChapterHead>
 
           <section aria-labelledby="kinds-heading">
-            <h3 id="kinds-heading" className="chapter-h3">The kinds of challenges</h3>
+            <h3 id="kinds-heading" className="chapter-h3">What’s the puzzle?</h3>
             <ul className="ruled-grid ruled-grid--three">
               {ctfs.categories.map((item) => <li key={item.title} className={item.title === "The one rule" ? "is-rule" : undefined}><h4>{item.title}</h4><p>{item.body}</p></li>)}
             </ul>
@@ -119,7 +119,7 @@ export function Competitions() {
 
           <section className="chapter-row chapter-row--links" aria-labelledby="start-heading">
             <div>
-              <h3 id="start-heading" className="chapter-h3">Where to start</h3>
+              <h3 id="start-heading" className="chapter-h3">Try a CTF</h3>
               <p>{competitions.fine}</p>
             </div>
             <OutLinks items={ctfs.links} />
