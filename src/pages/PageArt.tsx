@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { NJ_PATH, NJ_VIEWBOX } from "../sections/Hero/nj-path";
 import { NJ_COUNTIES } from "../sections/Hero/nj-counties";
+import { HERO_NJ_OUTLINE, HERO_NJ_VIEWBOX, NJ_COUNTY_LINES } from "../sections/Hero/hero-map";
 
 // Art for the inner pages, from tools/planet and tools/mascot. Hackathons and the 404 get the
 // toon-shaded tiny planet; Get involved the floating New Jersey. FAQ gets a mascot sticker: a cel-shaded, brush-inked
@@ -104,12 +105,20 @@ export function MascotArt({ scene, inSection = false, className = "" }: { scene:
   );
 }
 
-// The state itself, drawn in white line on the dark closing band, with the bolt through it.
-export function StateArt() {
+// The state itself, drawn in white line on the dark closing band.
+export function StateArt({ drawCounties = false }: { drawCounties?: boolean }) {
   return (
-    <svg className="state-art" viewBox={NJ_VIEWBOX} aria-hidden="true" focusable="false" fill="none" strokeLinejoin="round">
-      <g stroke="rgb(255 255 255 / .22)" strokeWidth="2">{NJ_COUNTIES.map((county) => <path key={county.name} d={county.d} />)}</g>
-      <path d={NJ_PATH} stroke="#fff" strokeWidth="5" pathLength={1} />
+    <svg className="state-art" viewBox={drawCounties ? HERO_NJ_VIEWBOX : NJ_VIEWBOX} aria-hidden="true" focusable="false" fill="none" strokeLinejoin="round">
+      {drawCounties ? (
+        <g className="state-art__county-lines" stroke="rgb(255 255 255 / .45)" strokeWidth="2" strokeLinecap="round">
+          {NJ_COUNTY_LINES.map((line, index) => <path key={index} d={line} pathLength={1} />)}
+        </g>
+      ) : (
+        <g className="state-art__county-fade" stroke="rgb(255 255 255 / .22)" strokeWidth="2">
+          {NJ_COUNTIES.map((county) => <path key={county.name} d={county.d} />)}
+        </g>
+      )}
+      <path className="state-art__outline" d={drawCounties ? HERO_NJ_OUTLINE : NJ_PATH} stroke="#fff" strokeWidth="5" pathLength={1} />
     </svg>
   );
 }

@@ -1,7 +1,7 @@
 /* Black on every page: the logo and a line about us, then two short columns of links, then a
    thin base line. */
 .site-footer {
-  background: var(--ink);
+  background: var(--fixed-ink);
   color: #b9b9b9;
   font-size: 14px;
 }
@@ -26,7 +26,7 @@
   max-width: var(--wide); margin-inline: auto; padding: 20px var(--gutter) 28px;
   border-top: 1px solid rgb(255 255 255 / .12); color: #8a8a8a; font-size: 13px;
 }
-.site-footer ::selection { background: var(--pink); color: var(--ink); }
+.site-footer ::selection { background: var(--pink); color: var(--fixed-ink); }
 @media (max-width: 759px) {
   .site-footer__inner { grid-template-columns: 1fr 1fr; }
   .site-footer__brand { grid-column: 1 / -1; }

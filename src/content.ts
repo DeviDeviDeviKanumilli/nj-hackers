@@ -187,11 +187,11 @@ export const builtThings = [
 // organizer, not by NJ Hackers.
 export const competitions = {
   title: "Compete.",
-  note: "Hackathons and CTFs for New Jersey high schoolers who want to build, break, and learn: NJ Hackers events when they’re announced, and good ones to enter right now.",
+  note: "Build something over a weekend or spend an afternoon chasing a hidden flag. Find hackathons and cybersecurity competitions for New Jersey high schoolers.",
   board: { label: "Next NJ Hackers event", status: "To be announced" },
   hackathons: {
     title: "Hackathons",
-    body: "An event where people form small teams and build a project, often software, over a short stretch of time, usually a weekend. It ends with teams showing what they made.",
+    body: "Bring a half-formed idea or just your curiosity. Spend a weekend building with a team, then demo whatever you got working. First-timers are welcome, even if you’re coming solo.",
     links: [
       { href: "https://hackathons.hackclub.com/", name: "High school hackathons", body: "Hack Club’s list of online and in-person high school hackathons." },
       { href: "https://www.mlh.com/events", name: "MLH events", body: "Major League Hacking’s calendar of hackathons around the world." },
@@ -199,14 +199,14 @@ export const competitions = {
   },
   ctfs: {
     title: "CTFs",
-    body: "CTF stands for capture the flag. It’s a cybersecurity competition: every challenge hides a secret string, the flag. Find it, submit it, and score points. Most CTFs are online, and you can play alone or on a team.",
+    body: "Capture the flag is a cybersecurity scavenger hunt. Find flags hidden in photos, programs, or strings of gibberish, then submit them for points. Play solo or bring friends.",
     categories: [
-      { title: "Cryptography", body: "Break a code, or undo one someone made on purpose." },
-      { title: "Web", body: "Find the hole in a website: a login that trusts too much, a page that shows too much." },
-      { title: "Forensics", body: "Dig through files, images, and network recordings for what’s hidden in them." },
-      { title: "Reverse engineering", body: "Work out what a program does without its source code." },
-      { title: "Binary exploitation", body: "Make a program do something it was never meant to." },
-      { title: "The one rule", body: "Only hack what a competition gives you permission to. Everything happens inside the challenge." },
+      { title: "Cryptography", body: "That string of gibberish might be a message. Figure out what it says." },
+      { title: "Web", body: "Look around a practice website for the detail that gives the game away." },
+      { title: "Forensics", body: "Follow the clues in a file, a photo, or a network capture." },
+      { title: "Reverse engineering", body: "Take a program apart to see how it works behind the scenes." },
+      { title: "Binary exploitation", body: "See what happens when a practice program gets input its author didn’t expect." },
+      { title: "The one rule", body: "Keep your testing to the systems the organizers explicitly put in scope." },
     ],
     links: [
       { href: "https://picoctf.org/", name: "CyLab Security Academy", body: "Carnegie Mellon’s free cybersecurity learning platform, formerly picoCTF." },
@@ -214,7 +214,7 @@ export const competitions = {
       { href: "https://ctftime.org/", name: "CTFtime", body: "The calendar of upcoming CTFs around the world, with team rankings and writeups." },
     ],
   },
-  fine: "Outside hackathons and CTFs set their own registration and eligibility. Check with each organizer before signing up.",
+  fine: "Check each organizer’s eligibility rules before signing up.",
 };
 
 export const getInvolved = {

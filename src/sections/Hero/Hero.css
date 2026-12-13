@@ -16,15 +16,16 @@
   content: ""; position: absolute; inset: auto 0 0; z-index: 0; pointer-events: none;
   height: clamp(140px, 30svh, 300px);
   background: linear-gradient(to bottom,
-    rgb(224 224 224 / 0) 0%, rgb(224 224 224 / .08) 22%, rgb(224 224 224 / .3) 48%,
-    rgb(224 224 224 / .68) 76%, #e0e0e0 100%);
+    transparent 0%, color-mix(in srgb, var(--band-bg) 8%, transparent) 22%,
+    color-mix(in srgb, var(--band-bg) 30%, transparent) 48%,
+    color-mix(in srgb, var(--band-bg) 68%, transparent) 76%, var(--band-bg) 100%);
 }
 
 /* The perfboard behind everything. The still is the same 24px pitch in CSS. */
 .hero__field { position: absolute; inset: 0; z-index: 0; }
 .hero__field-still, .hero__field-live { position: absolute; inset: 0; }
 .hero__field-still {
-  background: radial-gradient(circle, #d2d2d2 1.3px, transparent 1.6px) 0 0 / 24px 24px;
+  background: radial-gradient(circle, var(--hero-dot, #d2d2d2) 1.3px, transparent 1.6px) 0 0 / 24px 24px;
   mask: radial-gradient(75% 80% at 50% 50%, #000 40%, transparent 100%);
 }
 
@@ -64,29 +65,76 @@
 }
 /* County map: four paper greys and hairline borders. The outer edge is drawn by .hero-art__edge. */
 .hero-art__counties { pointer-events: none; }
-.hero-art__counties path { fill: #fdfdfd; stroke: rgb(17 17 17 / .34); stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.hero-art__counties path[data-tone="1"] { fill: #f1f1f1; }
-.hero-art__counties path[data-tone="2"] { fill: #e6e6e6; }
-.hero-art__counties path[data-tone="3"] { fill: #dadada; }
+.hero-art__county { fill: var(--county-base, #fdfdfd); stroke: var(--county-line, rgb(17 17 17 / .34)); stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hero-art__county[data-tone="1"] { fill: var(--county-one, #f1f1f1); }
+.hero-art__county[data-tone="2"] { fill: var(--county-two, #e6e6e6); }
+.hero-art__county[data-tone="3"] { fill: var(--county-three, #dadada); }
 .hero-art__edge { overflow: visible; z-index: 2; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-/* Lightning: an electric-blue current running along the black outline's own path, all the time. A soft
-   glow trails it, and a thin arc crackles around it. The outline itself stays black. */
-.hero-art__bolt { overflow: visible; z-index: 2; pointer-events: none; animation: bolt-in 300ms ease both; }
-.hero-art__bolt path {
-  fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
-  animation: bolt-run var(--lap) linear infinite;
+.hero-art__lift { overflow: visible; z-index: 3; pointer-events: none; }
+.hero-art__lift use {
+  opacity: 0; transform-box: fill-box; transform-origin: center;
+  filter: drop-shadow(0 5px 5px rgb(17 17 17 / .32));
+  transition: transform 240ms ease-in, opacity 240ms ease-in;
 }
-.hero-art__bolt { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
-.hero-art__bolt-glow { stroke: var(--bolt-glow); stroke-width: 7px; stroke-opacity: .16; stroke-dasharray: 170 830; }
-.hero-art__bolt-arc { stroke: var(--bolt-arc); stroke-width: 1.4px; stroke-dasharray: 190 810; }
-.hero-art__bolt-core { stroke: var(--bolt-core); stroke-width: 2.2px; stroke-dasharray: 120 880; }
-@keyframes bolt-run { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+.hero-art__lift use[data-raised="true"] {
+  opacity: 1; transform: translateY(-9px) scale(1.035);
+  transition-timing-function: ease-out;
+}
+.hero-art > .hero-art__label {
+  inset: auto; z-index: 4; width: max-content; height: auto; pointer-events: none;
+  transform: translate(-50%, calc(-100% - 18px));
+  padding: 5px 9px; border-radius: 4px; background: var(--ink); color: var(--bg);
+  font: 600 13px/1.3 var(--sans);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__lift use { transition: none; }
+}
+/* Each colour gets one lap. Clamp the head and tail to that lap so the new colour grows
+   from the starting point while the previous colour's tail is still catching up. */
+@property --bolt-distance { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@keyframes bolt-run { to { --bolt-distance: 3000px; } }
+.hero-art__bolt {
+  overflow: visible; z-index: 2; pointer-events: none;
+  animation: bolt-in 300ms ease both;
+}
+.hero-art__bolt-trail { animation: bolt-run calc(var(--lap) * 3) linear infinite; }
+.hero-art__bolt-trail[data-colour="blue"] { --bolt-glow: #4d6bff; --bolt-arc: #3a5bff; --bolt-core: #1d3cff; }
+.hero-art__bolt-trail[data-colour="red"] {
+  --bolt-glow: #ff685c; --bolt-arc: #f94c43; --bolt-core: #d01f1f;
+  animation-delay: calc(var(--lap) * -2);
+}
+.hero-art__bolt-trail[data-colour="green"] {
+  --bolt-glow: #48e889; --bolt-arc: #20c46a; --bolt-core: #008b46;
+  animation-delay: calc(var(--lap) * -1);
+}
+.hero-art__bolt use {
+  --head: min(var(--bolt-distance), 1000px);
+  --tail: clamp(0px, calc(var(--bolt-distance) - var(--trail)), 1000px);
+  --length: calc(var(--head) - var(--tail));
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dashoffset: calc(-1 * var(--tail));
+  stroke-dasharray: var(--length) calc(1000px - var(--length));
+  stroke-width: min(var(--bolt-width), calc(var(--length) * 10));
+}
+.hero-art__bolt-glow { --trail: 170px; --bolt-width: 10px; stroke: var(--bolt-glow); stroke-opacity: .16; }
+.hero-art__bolt-arc { --trail: 190px; --bolt-width: 2px; stroke: var(--bolt-arc); }
+.hero-art__bolt-core { --trail: 120px; --bolt-width: 3.2px; stroke: var(--bolt-core); }
 @keyframes bolt-in { from { opacity: 0; } }
 .hero-art__mono { overflow: visible; pointer-events: none; z-index: 2; }
 .hero-art__mono text {
   font-family: var(--blackletter); font-size: 318px; letter-spacing: -6px;
   fill: var(--ink); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
+[data-theme="dark"] .hero { --hero-dot: #424242; }
+[data-theme="dark"] .hero-art {
+  --county-base: #2c2c2c; --county-one: #353535; --county-two: #3e3e3e; --county-three: #474747;
+  --county-line: rgb(235 235 235 / .36);
+}
+[data-theme="dark"] .hero-art__still { fill: #292929; }
+[data-theme="dark"] .hero-art__edge { stroke: #9e9e9e; }
+[data-theme="dark"] .hero-art__bolt-trail[data-colour="blue"] { --bolt-glow: #768bff; --bolt-arc: #9caaff; --bolt-core: #647eff; }
+[data-theme="dark"] .hero-art__bolt-trail[data-colour="red"] { --bolt-glow: #ff685c; --bolt-arc: #ff9c92; --bolt-core: #ff6159; }
+[data-theme="dark"] .hero-art__bolt-trail[data-colour="green"] { --bolt-glow: #48e889; --bolt-arc: #8cfab9; --bolt-core: #3bd985; }
 
 .hero__side { position: relative; z-index: 3; display: grid; gap: 32px; justify-items: start; max-width: 440px; }
 .hero__lede { font-size: clamp(17px, min(1.4vw, 2.3svh), 21px); line-height: 1.55; color: var(--fg-soft); max-width: 22em; }
