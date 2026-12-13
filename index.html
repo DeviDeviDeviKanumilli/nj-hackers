@@ -22,7 +22,8 @@
       }
     </script>
     <style>
-      html[data-home-boot="active"] { background: #080d0a; }
+      html[data-home-boot="active"] { background: #fff; }
+      html[data-home-boot="active"][data-theme="dark"] { background: #111; }
       html[data-home-boot="active"] #root { display: none; }
     </style>
     <script>
@@ -38,7 +39,7 @@
         const reveal = () => { delete root.dataset.homeBoot; };
         const fallback = setTimeout(reveal, 7400);
         const script = document.createElement("script");
-        script.src = "/experiments/home-boot.js?v=1";
+        script.src = "/experiments/home-boot.js?v=2";
         script.addEventListener("error", () => { clearTimeout(fallback); reveal(); }, { once: true });
         document.head.append(script);
       })();
