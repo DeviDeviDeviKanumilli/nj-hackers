@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { useReveal } from "./useReveal";
+import { TypingText } from "../experiments/heading-typing/TypingText";
 import photos from "../photos.json";
 import "./pages.css";
 import "./Photos.css";
@@ -110,9 +111,8 @@ export function Photos() {
 
   return (
     <article ref={revealRef} className="photos-page">
-      {/* No title band: the photos open the page. The heading stays for screen readers. */}
-      <h1 className="sr-only">Gallery</h1>
       <div className="wrap gallery-body">
+      <h1 className="title typing-gallery-title" aria-label="Gallery"><TypingText text="Gallery" /></h1>
       {/* A tiled wall on a grid of 4:3 cells: landscapes take one cell, portraits two stacked,
           and the opening photo plus one more take a 2×2 block. */}
       <ul className="gallery">

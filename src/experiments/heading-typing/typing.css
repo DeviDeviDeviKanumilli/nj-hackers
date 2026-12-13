@@ -1,0 +1,30 @@
+.typing-gallery-title { margin-bottom: clamp(24px, 4vw, 48px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The inner page's title normally rises in. Typing replaces that entrance. */
+  .page-hero h1:has(.typing-text) { animation: none; }
+
+  .hero-title__main { --typing-extra-step: 7ms; }
+
+  .typing-text__letter {
+    --typing-step: calc(var(--typing-interval) + var(--typing-extra-step, 0ms));
+    --typing-delay: calc(var(--typing-index) * var(--typing-step));
+    position: relative;
+    animation: typing-letter 1ms step-end var(--typing-delay) both;
+  }
+
+  .typing-text__letter::after {
+    content: ""; position: absolute; inset-inline-end: -.055em; inset-block-end: .09em;
+    width: 2px; height: .68em; background: currentColor; opacity: 0; pointer-events: none;
+    animation: typing-caret var(--typing-step) step-end calc(var(--typing-delay) + 1ms);
+  }
+}
+
+@keyframes typing-letter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes typing-caret {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

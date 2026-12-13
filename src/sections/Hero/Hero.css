@@ -73,11 +73,11 @@
 .hero-art__lift { overflow: visible; z-index: 3; pointer-events: none; }
 .hero-art__lift use {
   opacity: 0; transform-box: fill-box; transform-origin: center;
-  filter: drop-shadow(0 5px 5px rgb(17 17 17 / .32));
-  transition: transform 240ms ease-in, opacity 240ms ease-in;
+  transition: transform 240ms ease-in, opacity 240ms ease-in, filter 240ms ease-in;
 }
 .hero-art__lift use[data-raised="true"] {
   opacity: 1; transform: translateY(-9px) scale(1.035);
+  filter: drop-shadow(0 11px 7px rgb(83 49 53 / .65));
   transition-timing-function: ease-out;
 }
 .hero-art > .hero-art__label {
@@ -132,6 +132,9 @@
 }
 [data-theme="dark"] .hero-art__still { fill: #292929; }
 [data-theme="dark"] .hero-art__edge { stroke: #9e9e9e; }
+[data-theme="dark"] .hero-art__lift use[data-raised="true"] {
+  filter: drop-shadow(0 1px 1px rgb(207 225 255 / .65)) drop-shadow(0 11px 7px rgb(5 16 38 / .9));
+}
 [data-theme="dark"] .hero-art__bolt-trail[data-colour="blue"] { --bolt-glow: #768bff; --bolt-arc: #9caaff; --bolt-core: #647eff; }
 [data-theme="dark"] .hero-art__bolt-trail[data-colour="red"] { --bolt-glow: #ff685c; --bolt-arc: #ff9c92; --bolt-core: #ff6159; }
 [data-theme="dark"] .hero-art__bolt-trail[data-colour="green"] { --bolt-glow: #48e889; --bolt-arc: #8cfab9; --bolt-core: #3bd985; }

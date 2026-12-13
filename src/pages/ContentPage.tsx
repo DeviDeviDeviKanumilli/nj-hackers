@@ -1,4 +1,5 @@
 import { competitions, faq, getInvolved, links } from "../content";
+import { TypingText } from "../experiments/heading-typing/TypingText";
 import { ChapterLinks, Competitions, NextEventCard } from "./Competitions";
 import { ItemIcon, MascotArt, PageArt, type ArtScene } from "./PageArt";
 import { AsciiState } from "../components/ascii/AsciiState";
@@ -66,7 +67,7 @@ export function ContentPage({ page }: { page: Page }) {
       <header className={isMissing ? "page-hero page-hero--solo" : "page-hero"}>
         <div className={heroArt || isCompetitions ? "wrap page-hero__grid" : "wrap"}>
           <div>
-            <h1>{heading}</h1>
+            <h1 aria-label={heading}><TypingText text={heading} /></h1>
             <p className="page-hero__note">{intro}</p>
             {isMissing && <PageLink href="/">Back to NJ Hackers</PageLink>}
             {isCompetitions && <ChapterLinks />}
