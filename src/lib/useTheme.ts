@@ -1,23 +1,43 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = themeColor.dataset[theme] ?? themeColor.content;
+}
+
 export function useTheme() {
   // The HTML sets the palette before paint. Read it after hydration so the markup matches.
   const [theme, setTheme] = useState<Theme | null>(null);
+  const hasOverride = useRef(false);
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    try {
+      const saved = localStorage.getItem("nj-theme");
+      hasOverride.current = saved === "light" || saved === "dark";
+    } catch {}
+    const device = matchMedia("(prefers-color-scheme: dark)");
+    const followDevice = () => {
+      if (hasOverride.current) return;
+      const next = device.matches ? "dark" : "light";
+      applyTheme(next);
+      setTheme(next);
+    };
+    if (hasOverride.current) setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    else followDevice();
+    device.addEventListener("change", followDevice);
+    return () => device.removeEventListener("change", followDevice);
   }, []);
 
   const toggleTheme = (button: HTMLButtonElement) => {
     const root = document.documentElement;
     if (root.hasAttribute("data-theme-transition")) return;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
+    hasOverride.current = true;
     const apply = () => {
-      root.dataset.theme = next;
-      const chrome = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-      if (chrome) chrome.content = chrome.dataset[next] ?? chrome.content;
+      applyTheme(next);
       try { localStorage.setItem("nj-theme", next); } catch {}
       flushSync(() => setTheme(next));
     };
