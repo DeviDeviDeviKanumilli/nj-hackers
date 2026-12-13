@@ -64,11 +64,11 @@ function Staff() {
 const initials = (name = "") => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 
 // The home page under the landing: what we are for, who we work with, who backs us, and who we are. No effects.
-// Partners and sponsors expand out as they scroll up into view (see HomeBands.css).
+// The section backgrounds expand out as they scroll up into view (see HomeBands.css).
 function useExpandingBands() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-partners, .home-sponsors"));
+    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-expanding-band"));
     let queued = 0;
     const update = () => {
       queued = 0;
@@ -155,7 +155,7 @@ export function HomeBands() {
         </div>
       </section>
 
-      <section className="home-band home-partners" aria-labelledby="partners-heading">
+      <section className="home-band home-partners home-expanding-band" aria-labelledby="partners-heading">
         <div className="wrap">
           <div className="home-partners__head">
             <h2 id="partners-heading" className="home-title">{partnersBand.title}</h2>
@@ -166,7 +166,7 @@ export function HomeBands() {
       </section>
 
       {sponsors.length > 0 && (
-        <section className="home-band home-sponsors" aria-labelledby="sponsors-heading">
+        <section className="home-band home-sponsors home-expanding-band" aria-labelledby="sponsors-heading">
           <div className="wrap">
             <div className="home-band__head">
               <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
@@ -178,7 +178,7 @@ export function HomeBands() {
       )}
 
       {team.length > 0 && (
-        <section id="team" className="home-band home-team" aria-labelledby="team-heading">
+        <section id="team" className="home-band home-team home-expanding-band" aria-labelledby="team-heading">
           <div className="wrap">
             <div className="home-band__head">
               <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
