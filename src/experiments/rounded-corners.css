@@ -1,0 +1,34 @@
+/* Keep the established pill buttons and round portraits. Soften the square UI surfaces. */
+.site-shell {
+  --rounded-small: 8px;
+  --rounded-control: 12px;
+  --rounded-tile: 16px;
+  --rounded-panel: 22px;
+}
+
+.site-shell .skip-link,
+.site-shell .hero-art > .hero-art__label { border-radius: var(--rounded-small); }
+
+.site-shell .button,
+.site-shell .photo-viewer button,
+.out-links a { border-radius: var(--rounded-control); }
+
+.gallery a,
+.photo-viewer__image,
+.built img,
+.home-reel img,
+.home-logos li { border-radius: var(--rounded-tile); }
+
+.home-close__wall li { border-radius: var(--rounded-small); }
+.home-close__card { border-radius: var(--rounded-panel); }
+
+/* The FAQ rows form one connected panel. Keep the dividers square and round its ends. */
+.questions > .question:first-child {
+  border-start-start-radius: var(--rounded-tile);
+  border-start-end-radius: var(--rounded-tile);
+}
+.questions > .question:last-child {
+  border-end-start-radius: var(--rounded-tile);
+  border-end-end-radius: var(--rounded-tile);
+}
+.questions > .question > summary { border-radius: inherit; }
