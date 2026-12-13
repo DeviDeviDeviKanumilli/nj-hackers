@@ -1,7 +1,14 @@
-import { useEffect } from "react";
+import { lazy, useEffect } from "react";
 import { getInvolved, leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, volunteers, type Member, type Partner } from "../../content";
 import photos from "../../photos.json";
+import { Enhance } from "../../lib/Enhance";
+import "../../components/ascii/ascii.css";
 import "./HomeBands.css";
+
+// The spinning ASCII coin on the closing card (src/components/ascii), loaded as it comes near.
+// Until then, and when saving data or without JavaScript, the monogram itself stands in.
+const AsciiCoin = lazy(() => import("../../components/ascii/AsciiCoin"));
+const coinStill = <div className="ascii ascii-coin" aria-hidden="true"><img className="ascii-coin__still" src="/art/mark-nj-gothic.svg" alt="" width={512} height={512} loading="lazy" decoding="async" /></div>;
 
 const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
 
@@ -202,6 +209,7 @@ export function HomeBands() {
           </li>)}
         </ul>
         <div className="home-close__card">
+          <Enhance motion={false} keep margin="30% 0px" aria-hidden fallback={coinStill}>{() => <AsciiCoin />}</Enhance>
           <h2 id="close-heading" className="home-title">Come build with us.</h2>
           <p>{getInvolved.note}</p>
           <div className="home-close__actions">

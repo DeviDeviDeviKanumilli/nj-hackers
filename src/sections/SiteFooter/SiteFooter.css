@@ -26,6 +26,8 @@
   max-width: var(--wide); margin-inline: auto; padding: 20px var(--gutter) 28px;
   border-top: 1px solid rgb(255 255 255 / .12); color: #8a8a8a; font-size: 13px;
 }
+/* The logo again, big and in ASCII, to close the page (src/components/ascii/AsciiWordmark.tsx). */
+.site-footer__mark { max-width: var(--wide); margin-inline: auto; padding: 4px var(--gutter) clamp(20px, 3vw, 40px); }
 .site-footer ::selection { background: var(--pink); color: var(--fixed-ink); }
 @media (max-width: 759px) {
   .site-footer__inner { grid-template-columns: 1fr 1fr; }
