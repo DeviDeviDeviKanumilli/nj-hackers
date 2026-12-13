@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 // Base styles first, so section styles can override them.
 import "./styles/base.css";
 import App from "./App";
+import "./experiments/rounded-corners.css";
 
 const root = document.getElementById("root")!;
 const app = (
