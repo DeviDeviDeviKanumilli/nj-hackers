@@ -37,9 +37,9 @@
         const root = document.documentElement;
         root.dataset.homeBoot = "active";
         const reveal = () => { delete root.dataset.homeBoot; };
-        const fallback = setTimeout(reveal, 7400);
+        const fallback = setTimeout(reveal, 7750);
         const script = document.createElement("script");
-        script.src = "/experiments/home-boot.js?v=2";
+        script.src = "/experiments/home-boot.js?v=3";
         script.addEventListener("error", () => { clearTimeout(fallback); reveal(); }, { once: true });
         document.head.append(script);
       })();
