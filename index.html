@@ -22,9 +22,9 @@
       }
     </script>
     <style>
-      html[data-home-boot="active"] { background: #fff; }
-      html[data-home-boot="active"][data-theme="dark"] { background: #111; }
-      html[data-home-boot="active"] #root { display: none; }
+      html[data-home-boot] { background: #fff; }
+      html[data-home-boot][data-theme="dark"] { background: #111; }
+      html[data-home-boot] #root { display: none; }
     </style>
     <script>
       // Start before the first paint so the homepage enters after the boot sequence.
@@ -37,9 +37,9 @@
         const root = document.documentElement;
         root.dataset.homeBoot = "active";
         const reveal = () => { delete root.dataset.homeBoot; };
-        const fallback = setTimeout(reveal, 7750);
+        const fallback = setTimeout(reveal, 1300);
         const script = document.createElement("script");
-        script.src = "/experiments/home-boot.js?v=3";
+        script.src = "/experiments/home-boot.js?v=4";
         script.addEventListener("error", () => { clearTimeout(fallback); reveal(); }, { once: true });
         document.head.append(script);
       })();

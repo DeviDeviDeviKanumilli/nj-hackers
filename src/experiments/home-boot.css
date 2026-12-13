@@ -4,7 +4,7 @@ html[data-home-boot] .home-boot {
   position: fixed; z-index: 200; inset: 0; display: block;
   background: var(--bg); color: var(--fg);
   font: 400 clamp(11px, 1.2vw, 14px)/1.45 var(--mono);
-  transition: opacity 220ms ease;
+  transition: opacity 100ms ease;
 }
 html[data-home-boot="leaving"] .home-boot { opacity: 0; pointer-events: none; }
 
@@ -36,7 +36,7 @@ html[data-home-boot="leaving"] .home-boot { opacity: 0; pointer-events: none; }
 .home-boot__command { min-height: 1.45em; white-space: pre-wrap; }
 .home-boot__cursor {
   display: inline-block; width: .62em; height: 1em; vertical-align: -.13em;
-  background: var(--fg); animation: home-boot-blink 650ms step-end infinite;
+  background: var(--fg); animation: home-boot-blink 240ms step-end infinite;
 }
 .home-boot__cursor[hidden] { display: none; }
 @keyframes home-boot-blink { 50% { opacity: 0; } }

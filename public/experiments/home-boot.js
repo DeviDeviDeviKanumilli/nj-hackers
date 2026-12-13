@@ -2,10 +2,12 @@
   const root = document.documentElement;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const command = "./boot-garden-state";
-  const commandStart = 720;
-  const letterTime = 35;
-  const logStart = commandStart + command.length * letterTime + 145;
-  const finishAt = 6800;
+  const commandStart = 140;
+  const letterTime = 9;
+  const logStart = commandStart + command.length * letterTime + 34;
+  const logSpeed = 10;
+  const finishAt = 900;
+  const handoffTime = 100;
 
   // Startup messages arrive in short bursts after the command, like a kernel log.
   const burst = (phase, start, messages) => messages.map((message, index) => {
@@ -245,7 +247,7 @@
         setTimeout(() => {
           delete root.dataset.homeBoot;
           intro.remove();
-        }, 240);
+        }, handoffTime);
       } else {
         delete root.dataset.homeBoot;
         intro.remove();
@@ -271,7 +273,7 @@
       const stamp = document.createElement("span");
       stamp.className = "home-boot__stamp";
       stamp.textContent = type === "ok" ? "[ OK ]" : type === "warn" ? "[WARN]" :
-        type === "info" ? `[${((logStart + time) / 1000).toFixed(3)}]` : "";
+        type === "info" ? `[${((logStart + time / logSpeed) / 1000).toFixed(3)}]` : "";
       const text = document.createElement("span");
       text.textContent = message;
       line.append(stamp, text);
@@ -294,9 +296,10 @@
           lastTyped = typed;
         }
       }
-      if (nextLog < logs.length && elapsed >= logStart + logs[nextLog][0]) {
+      const logTime = (elapsed - logStart) * logSpeed;
+      if (nextLog < logs.length && logTime >= logs[nextLog][0]) {
         cursor.hidden = true;
-        while (nextLog < logs.length && elapsed >= logStart + logs[nextLog][0]) writeLog(logs[nextLog++]);
+        while (nextLog < logs.length && logTime >= logs[nextLog][0]) writeLog(logs[nextLog++]);
         screen.scrollTop = screen.scrollHeight;
       }
       const progress = Math.min(100, Math.floor((elapsed / finishAt) * 100));
