@@ -1,6 +1,7 @@
 import { competitions, faq, getInvolved, links } from "../content";
 import { ChapterLinks, Competitions, NextEventCard } from "./Competitions";
-import { ItemIcon, MascotArt, PageArt, StateArt, type ArtScene } from "./PageArt";
+import { ItemIcon, MascotArt, PageArt, type ArtScene } from "./PageArt";
+import { AsciiState } from "../components/ascii/AsciiState";
 import { useReveal } from "./useReveal";
 import type { Page } from "./routes";
 import "./pages.css";
@@ -27,7 +28,8 @@ function roleHref(action: (typeof getInvolved.roles)[number]["action"]) {
 
 const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
 
-// The dark band that ends every page: one gothic line, one sentence, one button, and the state in white line.
+// The dark band that ends every page: one gothic line, one sentence, one button, and the state in
+// ASCII (its county lines brighter with drawCounties).
 function PageClose({ id, title, note, status, action, drawCounties }: { id: string; title: string; note: string; status?: string; action: { href: string; label: string }; drawCounties?: boolean }) {
   const external = isExternal(action.href);
   return (
@@ -39,7 +41,7 @@ function PageClose({ id, title, note, status, action, drawCounties }: { id: stri
           {status && <p className="page-close__status">{status}</p>}
           <a className="button" href={action.href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>{action.label}<Arrow /></a>
         </div>
-        <StateArt drawCounties={drawCounties} />
+        <AsciiState drawCounties={drawCounties} />
       </div>
     </section>
   );
