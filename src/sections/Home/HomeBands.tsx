@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { getInvolved, leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, volunteers, type Member, type Partner } from "../../content";
 import photos from "../../photos.json";
-import { Rift } from "../../components/Rift";
 import "./HomeBands.css";
 
 const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
@@ -113,7 +112,7 @@ function usePauseOffscreen() {
   }, []);
 }
 
-export function HomeBands({ dark = false }: { dark?: boolean }) {
+export function HomeBands() {
   useExpandingBands();
   usePauseOffscreen();
   // Two columns of photos for the reel, dealt out alternately so each gets a mix.
@@ -166,38 +165,29 @@ export function HomeBands({ dark = false }: { dark?: boolean }) {
         </div>
       </section>
 
-      {/* Sponsors, then the team. The sponsors band carries on over the top of the team band, then
-          tears open and peels back; both bands hold still on screen for a stretch of scrolling while
-          it does (Rift.css). */}
-      <div className="rift-pin">
-        <div className="rift-pin__stage">
-          {sponsors.length > 0 && (
-            <section className="home-band home-sponsors" aria-labelledby="sponsors-heading">
-              <div className="wrap">
-                <div className="home-band__head">
-                  <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
-                  <p>{sponsorsBand.note}</p>
-                </div>
-                <Logos items={sponsors} />
-              </div>
-            </section>
-          )}
+      {sponsors.length > 0 && (
+        <section className="home-band home-sponsors" aria-labelledby="sponsors-heading">
+          <div className="wrap">
+            <div className="home-band__head">
+              <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
+              <p>{sponsorsBand.note}</p>
+            </div>
+            <Logos items={sponsors} />
+          </div>
+        </section>
+      )}
 
-          {team.length > 0 && (
-            <section id="team" className="home-band home-team has-rift" aria-labelledby="team-heading">
-              <Rift color={dark ? "#303030" : "#a3a3a3"} />
-              <div className="wrap">
-                <div className="home-band__head">
-                  <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
-                  <p>{teamBand.note}</p>
-                </div>
-                <Staff />
-              </div>
-            </section>
-          )}
-        </div>
-        {team.length > 0 && <div className="rift-pin__hold" aria-hidden="true" />}
-      </div>
+      {team.length > 0 && (
+        <section id="team" className="home-band home-team" aria-labelledby="team-heading">
+          <div className="wrap">
+            <div className="home-band__head">
+              <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
+              <p>{teamBand.note}</p>
+            </div>
+            <Staff />
+          </div>
+        </section>
+      )}
 
       {/* The close: every photo from the gallery as a wall, the invitation on a card in front. */}
       <section className="home-close" aria-labelledby="close-heading">

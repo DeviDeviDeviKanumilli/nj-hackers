@@ -64,34 +64,34 @@
 /* Reduced motion: the photos hold still. */
 @media (prefers-reduced-motion: reduce) { .home-reel__col { animation: none; } }
 
-/* Under the mission the bands step down in grey, each a shade darker than the one above, from the
-   mission's light grey to the footer's slate: partners, sponsors, then the team in white type. */
-/* The edges between them are softened: each band starts in the grey of the one above and eases
-   into its own over a short distance. The team below is black; the rift (Rift.tsx) tears into it. */
+/* Each band starts at the previous band's colour and eases into its own. */
 .home-partners { --band-fg: #2e2e2e; --from: var(--band-bg); --to: var(--partners-bg); }
 .home-sponsors { --band-fg: #1c1c1c; --from: var(--partners-bg); --to: var(--sponsors-bg); }
-/* Each band expands out as you scroll down to it: it arrives as an inset panel with rounded
-   corners, the grey of the band above showing at its sides, and opens to full width as
-   it nears the top of the screen. --p (0 to 1) is set by HomeBands.tsx; without it the
-   bands are simply full width. The band's own colour is drawn on ::before so only that is clipped. */
-.home-partners, .home-sponsors {
-  --fade: 12px;
-  --edge: min(6vw, calc(max(0px, (100vw - var(--wide)) / 2) + var(--gutter) - 8px));
-  position: relative; isolation: isolate; background: var(--from);
-}
-.home-partners::before, .home-sponsors::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  clip-path: inset(0 calc(var(--edge) * (1 - var(--p, 1))) round calc(32px * (1 - var(--p, 1))));
-}
-.home-partners::before, .home-sponsors::before {
-  background: linear-gradient(to bottom,
+.home-team { --from: var(--partners-bg); --to: var(--fixed-ink); }
+.home-sponsors + .home-team { --from: var(--sponsors-bg); }
+.home-partners, .home-sponsors, .home-team {
+  --fade: clamp(76px, 9vw, 132px);
+  --band-gradient: linear-gradient(to bottom,
     var(--from) 0,
     color-mix(in oklab, var(--from) 82%, var(--to)) calc(var(--fade) * .2),
     color-mix(in oklab, var(--from) 50%, var(--to)) calc(var(--fade) * .5),
     color-mix(in oklab, var(--from) 18%, var(--to)) calc(var(--fade) * .8),
     var(--to) var(--fade));
 }
-.home-team { --fg-soft: #b9b9b9; --focus: #fff; background: var(--fixed-ink); color: #fff; }
+/* Each band expands out as you scroll down to it: it arrives as an inset panel with rounded
+   corners, the grey of the band above showing at its sides, and opens to full width as
+   it nears the top of the screen. --p (0 to 1) is set by HomeBands.tsx; without it the
+   bands are simply full width. The band's own colour is drawn on ::before so only that is clipped. */
+.home-partners, .home-sponsors {
+  --edge: min(6vw, calc(max(0px, (100vw - var(--wide)) / 2) + var(--gutter) - 8px));
+  position: relative; isolation: isolate; background: var(--from);
+}
+.home-partners::before, .home-sponsors::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  clip-path: inset(0 calc(var(--edge) * (1 - var(--p, 1))) round calc(32px * (1 - var(--p, 1))));
+  background: var(--band-gradient);
+}
+.home-team { --fg-soft: #b9b9b9; --focus: #fff; background: var(--band-gradient); color: #fff; }
 .home-team .home-title { color: #fff; }
 .home-team ::selection { background: var(--pink); color: var(--fixed-ink); }
 /* The close: one line, the button, and the planet. */
@@ -99,6 +99,14 @@
    and a dark card in front with the invitation. Stays dark, so the black team band above and the
    black footer below don't jump to white and back. */
 .home-close { --fg-soft: #b9b9b9; position: relative; overflow: hidden; height: clamp(640px, 56vw, 900px); background: #1b1b1b; color: #fff; }
+.home-close::after {
+  --photo-fade: clamp(88px, 12vw, 176px);
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, var(--photo-fade-from, var(--fixed-ink)), transparent var(--photo-fade),
+    transparent calc(100% - var(--photo-fade)), var(--fixed-ink));
+}
+.home-sponsors + .home-close { --photo-fade-from: var(--sponsors-bg); }
+.home-partners + .home-close { --photo-fade-from: var(--partners-bg); }
 .home-close__wall { columns: 6 200px; column-gap: 6px; margin: 0; padding: 6px; list-style: none; }
 .home-close__wall li { margin-bottom: 6px; break-inside: avoid; overflow: hidden; }
 .home-close__wall img { display: block; width: 100%; height: auto; opacity: .55; transition: opacity 300ms ease; }
