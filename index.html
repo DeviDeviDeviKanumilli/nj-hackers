@@ -21,6 +21,28 @@
         themeColor.content = themeColor.dataset.dark;
       }
     </script>
+    <style>
+      html[data-home-boot="active"] { background: #080d0a; }
+      html[data-home-boot="active"] #root { display: none; }
+    </style>
+    <script>
+      // Start before the first paint so the homepage enters after the boot sequence.
+      (() => {
+        if (location.pathname !== "/" || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const replay = new URLSearchParams(location.search).get("boot") === "1";
+        try {
+          if (!replay && sessionStorage.getItem("nj-home-boot-seen")) return;
+        } catch {}
+        const root = document.documentElement;
+        root.dataset.homeBoot = "active";
+        const reveal = () => { delete root.dataset.homeBoot; };
+        const fallback = setTimeout(reveal, 7400);
+        const script = document.createElement("script");
+        script.src = "/experiments/home-boot.js?v=1";
+        script.addEventListener("error", () => { clearTimeout(fallback); reveal(); }, { once: true });
+        document.head.append(script);
+      })();
+    </script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
     <link rel="preload" href="/fonts/pirata-one-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>

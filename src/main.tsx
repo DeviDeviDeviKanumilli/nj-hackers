@@ -5,6 +5,7 @@ import "./styles/base.css";
 import App from "./App";
 import "./experiments/rounded-corners.css";
 import "./experiments/hidden-page-scrollbar.css";
+import "./experiments/home-boot.css";
 
 const root = document.getElementById("root")!;
 const app = (
