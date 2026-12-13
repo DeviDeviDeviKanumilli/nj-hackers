@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { getInvolved, leads, mission, partners, partnersBand, sponsors, sponsorsBand, team, teamBand, volunteers, type Member, type Partner } from "../../content";
 import photos from "../../photos.json";
-import { Rift } from "../../components/Rift";
 import "./HomeBands.css";
 
 const Arrow = () => <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
@@ -65,21 +64,26 @@ function Staff() {
 const initials = (name = "") => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 
 // The home page under the landing: what we are for, who we work with, who backs us, and who we are. No effects.
-// Partners and sponsors expand out as they scroll up into view (see HomeBands.css).
+// The section backgrounds expand out as they scroll up into view (see HomeBands.css).
 function useExpandingBands() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-partners, .home-sponsors"));
+    const bands = Array.from(document.querySelectorAll<HTMLElement>(".home-expanding-band"),
+      (element) => ({ element, progress: -1 }));
     let queued = 0;
     const update = () => {
       queued = 0;
       const h = window.innerHeight;
       for (const band of bands) {
-        const top = band.getBoundingClientRect().top;
+        const top = band.element.getBoundingClientRect().top;
         // 0 as its top enters at the bottom of the screen, 1 once it nears the top.
         const p = Math.min(1, Math.max(0, (h - top) / (h * 0.8)));
-        // Ease out, so it opens quickly at first and settles into place.
-        band.style.setProperty("--p", (1 - Math.pow(1 - p, 2.2)).toFixed(3));
+        // Keep the widest point reached when scrolling back up.
+        const progress = 1 - Math.pow(1 - p, 2.2);
+        if (progress > band.progress) {
+          band.progress = progress;
+          band.element.style.setProperty("--p", progress.toFixed(3));
+        }
       }
     };
     const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
@@ -90,7 +94,7 @@ function useExpandingBands() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(queued);
-      bands.forEach((band) => band.style.removeProperty("--p"));
+      bands.forEach(({ element }) => element.style.removeProperty("--p"));
     };
   }, []);
 }
@@ -113,7 +117,7 @@ function usePauseOffscreen() {
   }, []);
 }
 
-export function HomeBands({ dark = false }: { dark?: boolean }) {
+export function HomeBands() {
   useExpandingBands();
   usePauseOffscreen();
   // Two columns of photos for the reel, dealt out alternately so each gets a mix.
@@ -156,7 +160,7 @@ export function HomeBands({ dark = false }: { dark?: boolean }) {
         </div>
       </section>
 
-      <section className="home-band home-partners" aria-labelledby="partners-heading">
+      <section className="home-band home-partners home-expanding-band" aria-labelledby="partners-heading">
         <div className="wrap">
           <div className="home-partners__head">
             <h2 id="partners-heading" className="home-title">{partnersBand.title}</h2>
@@ -166,38 +170,29 @@ export function HomeBands({ dark = false }: { dark?: boolean }) {
         </div>
       </section>
 
-      {/* Sponsors, then the team. The sponsors band carries on over the top of the team band, then
-          tears open and peels back; both bands hold still on screen for a stretch of scrolling while
-          it does (Rift.css). */}
-      <div className="rift-pin">
-        <div className="rift-pin__stage">
-          {sponsors.length > 0 && (
-            <section className="home-band home-sponsors" aria-labelledby="sponsors-heading">
-              <div className="wrap">
-                <div className="home-band__head">
-                  <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
-                  <p>{sponsorsBand.note}</p>
-                </div>
-                <Logos items={sponsors} />
-              </div>
-            </section>
-          )}
+      {sponsors.length > 0 && (
+        <section className="home-band home-sponsors home-expanding-band" aria-labelledby="sponsors-heading">
+          <div className="wrap">
+            <div className="home-band__head">
+              <h2 id="sponsors-heading" className="home-title">{sponsorsBand.title}</h2>
+              <p>{sponsorsBand.note}</p>
+            </div>
+            <Logos items={sponsors} />
+          </div>
+        </section>
+      )}
 
-          {team.length > 0 && (
-            <section id="team" className="home-band home-team has-rift" aria-labelledby="team-heading">
-              <Rift color={dark ? "#303030" : "#a3a3a3"} />
-              <div className="wrap">
-                <div className="home-band__head">
-                  <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
-                  <p>{teamBand.note}</p>
-                </div>
-                <Staff />
-              </div>
-            </section>
-          )}
-        </div>
-        {team.length > 0 && <div className="rift-pin__hold" aria-hidden="true" />}
-      </div>
+      {team.length > 0 && (
+        <section id="team" className="home-band home-team home-expanding-band" aria-labelledby="team-heading">
+          <div className="wrap">
+            <div className="home-band__head">
+              <h2 id="team-heading" className="home-title">{teamBand.title}</h2>
+              <p>{teamBand.note}</p>
+            </div>
+            <Staff />
+          </div>
+        </section>
+      )}
 
       {/* The close: every photo from the gallery as a wall, the invitation on a card in front. */}
       <section className="home-close" aria-labelledby="close-heading">

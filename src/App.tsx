@@ -16,7 +16,7 @@ export default function App({ path = "/" }: { path?: string }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader activeHref={page.path === "/" ? "" : page.path} dark={dark} onThemeChange={theme ? toggleTheme : undefined} />
       <main id="main">
-        {page.path === "/" ? <><Hero dark={dark} /><HomeBands dark={dark} /></> : page.path === "/photos/" ? <Photos /> : <ContentPage page={page} />}
+        {page.path === "/" ? <><Hero dark={dark} /><HomeBands /></> : page.path === "/photos/" ? <Photos /> : <ContentPage page={page} />}
       </main>
       <SiteFooter />
     </div>
