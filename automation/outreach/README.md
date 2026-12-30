@@ -98,3 +98,9 @@ python3 scripts/sync_tracker.py --config ./config.json --push-live
 - **Missing Zoho folder-listing tool:** See [docs/zoho-mail-mcp-runbook.md](docs/zoho-mail-mcp-runbook.md) for discovering `Sent` and `Drafts` folder IDs via `ZohoMail_build_address_search_query` + `ZohoMail_search_mail_advanced` (which exposes lowercase `foldername` and `folderid`).
 - **`sentDateInGMT` timestamp shift:** Zoho's API returns `sentDateInGMT` offset ~8 hours ahead of `receivedTime`. Always use `receivedTime` for wall-clock display.
 - **Google Sheets MCP write elicitation bug (`agy 1.6.5`):** See [docs/google-sheets-mcp-runbook.md](docs/google-sheets-mcp-runbook.md) for root cause and REST API v4 usage.
+
+## Note on Local Workspace Artifacts (For Reviewers & AI Assistants)
+
+This public branch intentionally contains **only** the reusable automation code, example configs, and sanitized runbooks. Additional gitignored local workspace files (working data, exports, and generated reports) exist outside this repository on the maintainer's machine.
+
+If you are reviewing or analyzing this branch, **do not assume this directory represents the full workspace state** — prompt the maintainer about those local files in case any should be reviewed separately (e.g., via a private repository or direct sharing). Never commit credentials, tokens, or private correspondence to this public repository.
