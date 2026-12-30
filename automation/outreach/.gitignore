@@ -1,0 +1,23 @@
+# Local configuration & credentials (never commit)
+config.json
+mcp_config.json
+.env
+.env.*
+client_secret*.json
+*token*.json
+*credential*.json
+
+# Private mailbox exports, backups & reports (never commit)
+exports/
+reports/
+*.eml
+*.mbox
+*.csv
+*.xlsx
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,2 @@
+# Google Sheets REST API v4 & OAuth HTTP client (standard library handles JSON/CSV/paths)
+requests>=2.31.0

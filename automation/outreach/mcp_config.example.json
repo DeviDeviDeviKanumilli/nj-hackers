@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "zoho-mail": {
+      "disabled": false,
+      "serverUrl": "https://<YOUR_ZOHO_MCP_HOST>/mcp/<YOUR_ZOHO_MCP_TOKEN>/message"
+    },
+    "drive": {
+      "serverUrl": "https://drivemcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "<GOOGLE_OAUTH_CLIENT_ID>",
+        "clientSecret": "<GOOGLE_OAUTH_CLIENT_SECRET>"
+      }
+    },
+    "sheets": {
+      "serverUrl": "https://sheetsmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "<GOOGLE_OAUTH_CLIENT_ID>",
+        "clientSecret": "<GOOGLE_OAUTH_CLIENT_SECRET>"
+      }
+    }
+  }
+}

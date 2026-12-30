@@ -1,0 +1,37 @@
+{
+  "organization": "NJ Hackers",
+  "event": {
+    "name": "JerseyJams",
+    "dates": "January 23-30, 2027",
+    "format": "Free online student game jam",
+    "targetParticipants": "~250 students",
+    "fiscalSponsor": "Hack Club (The Hack Foundation, 501(c)(3))"
+  },
+  "zoho": {
+    "accountId": "<ZOHO_ACCOUNT_ID_STRING>",
+    "accountEmail": "<OUTREACH_EMAIL_ADDRESS>",
+    "folderIds": {
+      "Inbox": "<INBOX_FOLDER_ID_STRING>",
+      "Drafts": "<DRAFTS_FOLDER_ID_STRING>",
+      "Sent": "<SENT_FOLDER_ID_STRING>"
+    },
+    "timezoneOffsetHours": -5
+  },
+  "sheets": {
+    "spreadsheetId": "<GOOGLE_SPREADSHEET_ID>",
+    "preserveTabs": ["Drafts"],
+    "oauthClientConfigPath": "~/.gemini/config/mcp_config.json",
+    "oauthTokenPath": "~/.gemini/config/sheets_oauth_token.json",
+    "oauthRedirectUri": "https://antigravity.google/oauth-callback",
+    "oauthScope": "https://www.googleapis.com/auth/spreadsheets"
+  },
+  "paths": {
+    "exportsDir": "./exports",
+    "reportsDir": "./reports"
+  },
+  "exclusions": {
+    "quantTrading": ["hrt", "jane street", "optiver"],
+    "threeDPrinting": ["bambu lab", "elegoo", "formlabs", "creality"],
+    "custom": []
+  }
+}
